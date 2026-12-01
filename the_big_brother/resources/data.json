@@ -179,6 +179,13 @@
     "urlMain": "https://atcoder.jp/",
     "username_claimed": "ksun48"
   },
+  "DarkRadar": {
+    "errorMsg": "\"found\":false",
+    "errorType": "message",
+    "url": "https://api.darkradar.com/api/data?searchType=username&searchValue={}",
+    "urlMain": "https://darkradar.com",
+    "username_claimed": "johndoe"
+  },
   "Vjudge": {
     "errorType": "status_code",
     "url": "https://VJudge.net/user/{}",
