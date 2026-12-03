@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/banner.png" alt="The Big Brother VX.2" width="100%" />
+<img width="2172" height="724" alt="Chadi0x" src="https://github.com/user-attachments/assets/79025264-c1a4-4b08-95ea-aeaf6a825b7b" />
 
 <br />
-
-<img src="docs/assets/dashboard.jpeg" alt="The Big Brother VX.2 dashboard" width="100%" />
 
 <sub>Premium VX.2 dashboard · 158 engines · one surface</sub>
 
@@ -33,6 +31,7 @@
 ---
 
 ## At a glance
+<img src="docs/assets/dashboard.jpeg" alt="The Big Brother VX.2 dashboard" width="100%" />
 
 <table>
 <tr>
