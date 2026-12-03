@@ -46,8 +46,11 @@ jobs:
             the_big_brother/tools \
             tests/test_core.py
 
-      - name: Check the VX.2 console JavaScript
-        run: node --check the_big_brother/gui/static/v2/app.js
+      - name: Check the dashboard JavaScript
+        run: |
+          for file in the_big_brother/gui/static/js/*.js; do
+            node --check "$file"
+          done
 
       - name: Run tests
         run: python -m pytest -q

@@ -24,7 +24,9 @@ compile:
 	python3 -m compileall -q the_big_brother
 
 js:
-	node --check the_big_brother/gui/static/v2/app.js
+	@for file in the_big_brother/gui/static/js/*.js; do \
+		node --check "$$file" || exit 1; \
+	done
 
 check: test lint compile js
 
