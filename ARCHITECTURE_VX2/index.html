@@ -1,0 +1,2568 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Keyless OSINT platform with CLI, MCP, cases, watchlists and reports.">
+      
+      
+      
+        <link rel="canonical" href="https://chadi0x.github.io/TheBigBrother/ARCHITECTURE_VX2/">
+      
+      
+        <link rel="prev" href="../TOOL_CATALOG_VX2/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Architecture - The Big Brother</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vx2-target-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Big Brother" class="md-header__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Big Brother
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Big Brother" class="md-nav__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Big Brother
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VX2_ALPHA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VX.2 Alpha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECIPES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPARISONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FAQ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ROADMAP_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TOOL_CATALOG_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-current-vs-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Current vs target
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Current vs target">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Today
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-repository-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Repository layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-core-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Core contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Core contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-models-coremodelspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Models (core/models.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tool-protocol-coreregistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Tool protocol (core/registry.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tool-context-corecontextpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Tool context (core/context.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-reference-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Reference plugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-storage-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Storage model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Orchestration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Orchestration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-dag-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 DAG schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-execution-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Execution rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-sse-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 SSE stream
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-security-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Security controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Security controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-egress-guard-coreegresspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Egress guard (core/egress.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-auth-quotas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Auth &amp; quotas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-authorization-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Authorization gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-supply-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Supply chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-api-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. API v2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. API v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-routers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Routers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-run-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Run request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-run-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Run response
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-cli-bb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. CLI (bb)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-mcp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. MCP server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. MCP server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-transports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Transports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-tool-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Tool exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-frontend-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Frontend architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Frontend architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-design-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Design tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-testing-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Testing strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-docker-prod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Docker (prod)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-hosted-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Hosted demo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-one-click" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 One-click
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-migration-plan-no-big-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Migration plan (no big bang)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-performance-budgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Performance budgets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Observability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-definition-of-done-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Definition of done (architecture)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-current-vs-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Current vs target
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Current vs target">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Today
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-repository-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Repository layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-core-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Core contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Core contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-models-coremodelspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Models (core/models.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tool-protocol-coreregistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Tool protocol (core/registry.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tool-context-corecontextpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Tool context (core/context.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-reference-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Reference plugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-storage-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Storage model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Orchestration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Orchestration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-dag-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 DAG schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-execution-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Execution rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-sse-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 SSE stream
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-security-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Security controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Security controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-egress-guard-coreegresspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Egress guard (core/egress.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-auth-quotas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Auth &amp; quotas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-authorization-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Authorization gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-supply-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Supply chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-api-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. API v2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. API v2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-routers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Routers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-run-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Run request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-run-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Run response
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-cli-bb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. CLI (bb)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-mcp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. MCP server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. MCP server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-transports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Transports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-tool-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Tool exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-frontend-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Frontend architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Frontend architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-design-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Design tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-testing-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Testing strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-docker-prod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Docker (prod)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-hosted-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Hosted demo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-one-click" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 One-click
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-migration-plan-no-big-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Migration plan (no big bang)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-performance-budgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Performance budgets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Observability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-definition-of-done-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Definition of done (architecture)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="vx2-target-architecture">VX.2 Target Architecture<a class="headerlink" href="#vx2-target-architecture" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Companion to <a href="../ROADMAP_VX2/"><code>ROADMAP_VX2.md</code></a> and <a href="../TOOL_CATALOG_VX2/"><code>TOOL_CATALOG_VX2.md</code></a>.
+This document is the engineering blueprint: contracts, storage, security, testing, and migration.</p>
+</blockquote>
+<hr />
+<h2 id="1-current-vs-target">1. Current vs target<a class="headerlink" href="#1-current-vs-target" title="Permanent link">&para;</a></h2>
+<h3 id="today">Today<a class="headerlink" href="#today" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>gui/main.py (1,078 LOC)
+ ├─ ~60 hand-written routes
+ ├─ 300-line elif dispatcher
+ ├─ in-memory jobs{}
+ ├─ CORS *
+ └─ mounts static/
+modules/*.py (36 legacy, ad-hoc dicts)
+modules/arsenal/*.py (24 engines, unified envelope)
+gui/static/*.js (9,387 LOC vanilla)
+</code></pre></div>
+<p><strong>Problems:</strong> central coupling, no shared runtime, two result shapes, no persistence, no auth, no tests.</p>
+<h3 id="target">Target<a class="headerlink" href="#target" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>api/app.py ──► core/runtime ──► tools/* (150+ plugins)
+   │              │
+   │              ├─ registry (decorator + YAML + entry points)
+   │              ├─ orchestrator (DAG)
+   │              ├─ cache + rate governor
+   │              ├─ egress guard
+   │              ├─ risk engine
+   │              ├─ entity resolver + evidence graph
+   │              ├─ reporter
+   │              └─ source health
+   │
+   ├─ cli/ (bb)
+   ├─ mcp/ (stdio + HTTP)
+   ├─ sdk/
+   └─ web/ (React)
+</code></pre></div>
+<p><strong>Properties:</strong> one contract, many interfaces, plugin-first, persistent, safe, testable.</p>
+<hr />
+<h2 id="2-repository-layout">2. Repository layout<a class="headerlink" href="#2-repository-layout" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>the_big_brother/
+├── __init__.py
+├── core/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── registry.py
+│   ├── context.py
+│   ├── orchestrator.py
+│   ├── risk.py
+│   ├── entities.py
+│   ├── evidence.py
+│   ├── cache.py
+│   ├── ratelimit.py
+│   ├── egress.py
+│   ├── sources.py
+│   ├── reporting.py
+│   ├── auth.py
+│   └── storage.py
+├── tools/
+│   ├── __init__.py
+│   ├── identity/
+│   ├── email/
+│   ├── network/
+│   ├── web/
+│   ├── cloud/
+│   ├── threat/
+│   ├── appsec/
+│   ├── blockchain/
+│   ├── geoint/
+│   ├── social/
+│   ├── ai/
+│   └── defensive/
+├── api/
+│   ├── app.py
+│   ├── deps.py
+│   ├── auth.py
+│   └── routers/
+│       ├── tools.py
+│       ├── scans.py
+│       ├── cases.py
+│       ├── watchlists.py
+│       ├── reports.py
+│       ├── sources.py
+│       └── legacy.py
+├── cli/
+│   ├── main.py
+│   └── commands/
+├── mcp/
+│   └── server.py
+├── sdk/
+│   └── client.py
+├── resources/
+│   ├── sources.yaml
+│   ├── tools/
+│   │   └── dns_intel.yaml
+│   ├── rules/            # YARA, secret patterns, fingerprints
+│   └── data.json
+└── web/                  # separate build, served by FastAPI
+    ├── package.json
+    ├── vite.config.ts
+    └── src/
+</code></pre></div>
+<hr />
+<h2 id="3-core-contracts">3. Core contracts<a class="headerlink" href="#3-core-contracts" title="Permanent link">&para;</a></h2>
+<h3 id="31-models-coremodelspy">3.1 Models (<code>core/models.py</code>)<a class="headerlink" href="#31-models-coremodelspy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Status</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>
+    <span class="n">SUCCESS</span> <span class="o">=</span> <span class="s2">"success"</span>
+    <span class="n">DEGRADED</span> <span class="o">=</span> <span class="s2">"degraded"</span>   <span class="c1"># partial data / upstream failure</span>
+    <span class="n">ERROR</span> <span class="o">=</span> <span class="s2">"error"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Mode</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>
+    <span class="n">PASSIVE</span> <span class="o">=</span> <span class="s2">"passive"</span>
+    <span class="n">ACTIVE</span> <span class="o">=</span> <span class="s2">"active"</span>
+    <span class="n">LOCAL</span> <span class="o">=</span> <span class="s2">"local"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">InputField</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"textarea"</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">,</span> <span class="s2">"number"</span><span class="p">,</span> <span class="s2">"file"</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">,</span> <span class="s2">"toggle"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"text"</span>
+    <span class="n">placeholder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">required</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">options</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">hint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">monospace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ToolSpec</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">pack</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">InputField</span><span class="p">]</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="n">Mode</span> <span class="o">=</span> <span class="n">Mode</span><span class="o">.</span><span class="n">PASSIVE</span>
+    <span class="n">auth</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"byok"</span><span class="p">,</span> <span class="s2">"account"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"none"</span>
+    <span class="n">risk</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"low"</span><span class="p">,</span> <span class="s2">"medium"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"low"</span>
+    <span class="n">tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">cache_ttl</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span>
+    <span class="n">rate_limit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">requires_authorization</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">sample</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"1.0.0"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SourceRef</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"degraded"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"skipped"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ok"</span>
+    <span class="n">latency_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Evidence</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>                    <span class="c1"># http_response, dns_answer, cert, screenshot...</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">collected_at</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="n">sha256</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">raw_ref</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># path/blob key, not inline if large</span>
+    <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Finding</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">severity</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"critical"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">,</span> <span class="s2">"medium"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">]</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">detail</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">recommendation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>      <span class="c1"># 0..1</span>
+    <span class="n">evidence_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">IOC</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>                    <span class="c1"># ip, domain, url, email, hash, wallet, cve</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">first_seen</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Entity</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>                    <span class="c1"># domain, ip, email, username, org, cert...</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">attributes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Risk</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>               <span class="c1"># 0..100</span>
+    <span class="n">tier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"NOMINAL"</span>
+    <span class="n">grade</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"A"</span>
+    <span class="n">contributors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># explainability</span>
+    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ResultEnvelope</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">status</span><span class="p">:</span> <span class="n">Status</span>
+    <span class="n">tool</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">target</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">generated_at</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="n">elapsed_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">risk</span><span class="p">:</span> <span class="n">Risk</span> <span class="o">=</span> <span class="n">Risk</span><span class="p">()</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">findings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">iocs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">IOC</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">entities</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Entity</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">evidence</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Evidence</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SourceRef</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">notes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+<h3 id="32-tool-protocol-coreregistrypy">3.2 Tool protocol (<code>core/registry.py</code>)<a class="headerlink" href="#32-tool-protocol-coreregistrypy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolSpec</span><span class="p">,</span> <span class="n">ResultEnvelope</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolContext</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Tool</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">ToolSpec</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">ToolContext</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultEnvelope</span><span class="p">:</span> <span class="o">...</span>
+
+
+<span class="n">_REGISTRY</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">tool</span><span class="p">:</span> <span class="n">Tool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">tool</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">_REGISTRY</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"duplicate tool id: </span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">_REGISTRY</span><span class="p">[</span><span class="n">tool</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">tool</span>
+    <span class="k">return</span> <span class="n">tool</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">tool_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">_REGISTRY</span><span class="p">[</span><span class="n">tool_id</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">all_tools</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tool</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_REGISTRY</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">pack</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">discover</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Import every module under tools/ so decorators run."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pkgutil</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">the_big_brother</span><span class="w"> </span><span class="kn">import</span> <span class="n">tools</span> <span class="k">as</span> <span class="n">tools_pkg</span>
+    <span class="k">for</span> <span class="n">mod</span> <span class="ow">in</span> <span class="n">pkgutil</span><span class="o">.</span><span class="n">walk_packages</span><span class="p">(</span><span class="n">tools_pkg</span><span class="o">.</span><span class="n">__path__</span><span class="p">,</span> <span class="n">tools_pkg</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">+</span> <span class="s2">"."</span><span class="p">):</span>
+        <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">mod</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="33-tool-context-corecontextpy">3.3 Tool context (<code>core/context.py</code>)<a class="headerlink" href="#33-tool-context-corecontextpy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ToolContext</span><span class="p">:</span>
+    <span class="n">http</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span>
+    <span class="n">cache</span><span class="p">:</span> <span class="n">Cache</span>
+    <span class="n">limits</span><span class="p">:</span> <span class="n">RateGovernor</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">structlog</span><span class="o">.</span><span class="n">BoundLogger</span>
+    <span class="n">evidence</span><span class="p">:</span> <span class="n">EvidenceSink</span>
+    <span class="n">secrets</span><span class="p">:</span> <span class="n">SecretProvider</span>
+    <span class="n">authorized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">http_json</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">http_text</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">require_authorization</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">authorized</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">PermissionError</span><span class="p">(</span>
+                <span class="s2">"This tool targets a person or an active service. "</span>
+                <span class="s2">"Pass authorized=true and confirm you have permission."</span>
+            <span class="p">)</span>
+</code></pre></div>
+<h3 id="34-reference-plugin">3.4 Reference plugin<a class="headerlink" href="#34-reference-plugin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># tools/network/dns_intel.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">the_big_brother.core.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolSpec</span><span class="p">,</span> <span class="n">InputField</span><span class="p">,</span> <span class="n">ResultEnvelope</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">Risk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">the_big_brother.core.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">register</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DNSIntel</span><span class="p">:</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">ToolSpec</span><span class="p">(</span>
+        <span class="nb">id</span><span class="o">=</span><span class="s2">"dns_intel"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"DNS Intelligence"</span><span class="p">,</span>
+        <span class="n">pack</span><span class="o">=</span><span class="s2">"network"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Full DNS matrix, email authentication, DNSSEC and provider attribution."</span><span class="p">,</span>
+        <span class="n">inputs</span><span class="o">=</span><span class="p">[</span><span class="n">InputField</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"DOMAIN"</span><span class="p">,</span> <span class="n">placeholder</span><span class="o">=</span><span class="s2">"example.com"</span><span class="p">)],</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s2">"passive"</span><span class="p">,</span>
+        <span class="n">auth</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+        <span class="n">cache_ttl</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+        <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"dns"</span><span class="p">,</span> <span class="s2">"email-auth"</span><span class="p">,</span> <span class="s2">"passive"</span><span class="p">],</span>
+        <span class="n">sample</span><span class="o">=</span><span class="s2">"example.com"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+        <span class="n">domain</span> <span class="o">=</span> <span class="n">normalize_domain</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"target"</span><span class="p">])</span>
+        <span class="n">answers</span> <span class="o">=</span> <span class="k">await</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get_json</span><span class="p">(</span><span class="sa">f</span><span class="s2">"https://cloudflare-dns.com/dns-query?name=</span><span class="si">{</span><span class="n">domain</span><span class="si">}</span><span class="s2">&amp;type=A"</span><span class="p">)</span>
+        <span class="o">...</span>
+        <span class="k">return</span> <span class="n">ResultEnvelope</span><span class="p">(</span>
+            <span class="n">status</span><span class="o">=</span><span class="n">Status</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">,</span>
+            <span class="n">tool</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="n">target</span><span class="o">=</span><span class="n">domain</span><span class="p">,</span>
+            <span class="n">generated_at</span><span class="o">=</span><span class="n">utcnow</span><span class="p">(),</span>
+            <span class="n">risk</span><span class="o">=</span><span class="n">Risk</span><span class="p">(</span><span class="n">score</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">tier</span><span class="o">=</span><span class="s2">"GUARDED"</span><span class="p">,</span> <span class="n">grade</span><span class="o">=</span><span class="s2">"B"</span><span class="p">),</span>
+            <span class="n">summary</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span>
+            <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"records"</span><span class="p">:</span> <span class="o">...</span><span class="p">},</span>
+        <span class="p">)</span>
+
+<span class="n">register</span><span class="p">(</span><span class="n">DNSIntel</span><span class="p">())</span>
+</code></pre></div>
+<hr />
+<h2 id="4-storage-model">4. Storage model<a class="headerlink" href="#4-storage-model" title="Permanent link">&para;</a></h2>
+<p>SQLite for single-user/self-hosted; Postgres for teams. Same schema via SQLAlchemy/SQLModel.</p>
+<div class="highlight"><pre><span></span><code>cases(id, name, description, created_at, updated_at, owner)
+runs(id, case_id, tool_id, target, status, started_at, finished_at, envelope_json)
+entities(id, type, value, label, confidence, first_seen, last_seen)
+edges(id, src_entity, dst_entity, relation, confidence, run_id)
+evidence(id, run_id, kind, source, sha256, summary, raw_key, data_json)
+findings(id, run_id, severity, title, detail, recommendation, confidence)
+iocs(id, run_id, type, value, confidence)
+watchlists(id, name, target, dag_id, schedule, channels, enabled)
+snapshots(id, watchlist_id, taken_at, envelope_json, diff_json)
+sources(id, name, status, success_rate, p95_ms, last_error, tos_url)
+audit(id, actor, action, tool_id, target_hash, ts, status)
+</code></pre></div>
+<p><strong>Evidence blobs:</strong> large payloads (HTML, screenshots, PCAPs) go to <code>data/blobs/{sha256}</code> or S3-compatible storage; the DB stores the hash and metadata.</p>
+<p><strong>Graph:</strong> start with recursive SQL CTEs; adopt Kuzu (embedded graph DB) when edge count &gt; 100k. Neo4j only for hosted enterprise.</p>
+<hr />
+<h2 id="5-orchestration">5. Orchestration<a class="headerlink" href="#5-orchestration" title="Permanent link">&para;</a></h2>
+<h3 id="51-dag-schema">5.1 DAG schema<a class="headerlink" href="#51-dag-schema" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">domain_full_audit</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Full Domain Audit</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">budget_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+<span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">dns</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dns_intel</span>
+<span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> target</span><span class="p">:</span><span class="w"> </span><span class="s">"$target"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">ct</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cert_transparency</span>
+<span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> target</span><span class="p">:</span><span class="w"> </span><span class="s">"$target"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">http</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http_audit</span>
+<span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> target</span><span class="p">:</span><span class="w"> </span><span class="s">"$target"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dns</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">score</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">attack_surface</span>
+<span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> target</span><span class="p">:</span><span class="w"> </span><span class="s">"$target"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dns</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ct</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">http</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<h3 id="52-execution-rules">5.2 Execution rules<a class="headerlink" href="#52-execution-rules" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Run independent steps concurrently with a semaphore (default 8).</li>
+<li><code>needs</code> creates dependencies; <code>when</code> supports conditions on prior results.</li>
+<li>Per-step timeout + total budget; cancellation propagates.</li>
+<li>Emit events: <code>step.started</code>, <code>step.finished</code>, <code>step.failed</code>, <code>scan.finished</code>.</li>
+<li>On partial failure, continue where possible and mark the run <code>degraded</code>.</li>
+</ul>
+<h3 id="53-sse-stream">5.3 SSE stream<a class="headerlink" href="#53-sse-stream" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>event: step.started
+data: {"step":"dns","tool":"dns_intel","ts":"..."}
+
+event: finding
+data: {"severity":"high","title":"Missing DMARC enforcement"}
+
+event: scan.finished
+data: {"status":"success","risk":42,"report":"/api/v2/scans/abc/report"}
+</code></pre></div>
+<hr />
+<h2 id="6-security-controls">6. Security controls<a class="headerlink" href="#6-security-controls" title="Permanent link">&para;</a></h2>
+<h3 id="61-egress-guard-coreegresspy">6.1 Egress guard (<code>core/egress.py</code>)<a class="headerlink" href="#61-egress-guard-coreegresspy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">BLOCKED</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"0.0.0.0/8"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"10.0.0.0/8"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"100.64.0.0/10"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"127.0.0.0/8"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"169.254.0.0/16"</span><span class="p">),</span>   <span class="c1"># metadata</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"172.16.0.0/12"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"192.168.0.0/16"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"::1/128"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"fc00::/7"</span><span class="p">),</span>
+    <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"fe80::/10"</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">assert_safe_url</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">urlparse</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">parsed</span><span class="o">.</span><span class="n">scheme</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"http"</span><span class="p">,</span> <span class="s2">"https"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"only http/https allowed"</span><span class="p">)</span>
+    <span class="n">infos</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span><span class="o">.</span><span class="n">getaddrinfo</span><span class="p">(</span><span class="n">parsed</span><span class="o">.</span><span class="n">hostname</span><span class="p">,</span> <span class="n">parsed</span><span class="o">.</span><span class="n">port</span> <span class="ow">or</span> <span class="mi">443</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">infos</span><span class="p">:</span>
+        <span class="n">ip</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_address</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="mi">4</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">ip</span> <span class="ow">in</span> <span class="n">net</span> <span class="k">for</span> <span class="n">net</span> <span class="ow">in</span> <span class="n">BLOCKED</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blocked destination: </span><span class="si">{</span><span class="n">ip</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>Re-check on every redirect (the current <code>http_request</code> follows manually).</li>
+<li>Cap response size (default 256 KB), redirects (6), and total scan bytes.</li>
+<li>Deny <code>file://</code>, <code>gopher://</code>, <code>dict://</code>, <code>ftp://</code>.</li>
+<li>DNS rebinding defense: resolve, connect to the resolved IP with <code>Host</code> header preserved.</li>
+</ul>
+<h3 id="62-auth-quotas">6.2 Auth &amp; quotas<a class="headerlink" href="#62-auth-quotas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>API keys hashed with Argon2; prefix shown once.</li>
+<li>Roles: <code>viewer</code> (read runs), <code>analyst</code> (run tools, create cases), <code>admin</code> (keys, settings).</li>
+<li>Per-key quotas: requests/min, concurrent scans, daily budget.</li>
+<li>Optional OIDC for teams; local mode can disable auth.</li>
+</ul>
+<h3 id="63-authorization-gates">6.3 Authorization gates<a class="headerlink" href="#63-authorization-gates" title="Permanent link">&para;</a></h3>
+<p>Tools with <code>requires_authorization=True</code> (phone, face, voice, breach, active scans) must receive:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"authorized"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"scope_note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"client engagement #123"</span><span class="p">}</span>
+</code></pre></div>
+<p>The API records the scope note in the audit log. The UI shows a modal with a checklist.</p>
+<h3 id="64-secrets">6.4 Secrets<a class="headerlink" href="#64-secrets" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Never log request headers containing keys.</li>
+<li>Redact patterns: <code>Authorization</code>, <code>api-key</code>, <code>token=</code>, <code>password=</code>, JWT, AWS keys.</li>
+<li>BYOK vault encrypted at rest (Fernet key derived from OS keyring or <code>BB_MASTER_KEY</code>).</li>
+</ul>
+<h3 id="65-supply-chain">6.5 Supply chain<a class="headerlink" href="#65-supply-chain" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>uv.lock</code> committed; Dependabot weekly.</li>
+<li>CodeQL + Trivy + <code>pip-audit</code> in CI.</li>
+<li>Signed commits/releases (Sigstore/cosign), SBOM attached to releases.</li>
+<li>OpenSSF Scorecard badge.</li>
+</ul>
+<hr />
+<h2 id="7-api-v2">7. API v2<a class="headerlink" href="#7-api-v2" title="Permanent link">&para;</a></h2>
+<h3 id="71-routers">7.1 Routers<a class="headerlink" href="#71-routers" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>api/routers/tools.py
+  GET  /api/v2/tools
+  GET  /api/v2/tools/{id}
+  POST /api/v2/tools/{id}/run
+
+api/routers/scans.py
+  POST /api/v2/scans
+  GET  /api/v2/scans/{id}
+  GET  /api/v2/scans/{id}/stream
+  POST /api/v2/scans/{id}/cancel
+
+api/routers/cases.py
+  POST /api/v2/cases
+  GET  /api/v2/cases
+  GET  /api/v2/cases/{id}
+  GET  /api/v2/cases/{id}/graph
+  POST /api/v2/cases/{id}/entities
+  POST /api/v2/cases/{id}/report
+
+api/routers/watchlists.py
+  GET/POST /api/v2/watchlists
+  PATCH/DELETE /api/v2/watchlists/{id}
+  POST /api/v2/watchlists/{id}/run
+  GET  /api/v2/watchlists/{id}/history
+
+api/routers/sources.py
+  GET /api/v2/sources
+  GET /api/v2/sources/health
+
+api/routers/reports.py
+  GET /api/v2/reports/{id}
+  GET /api/v2/reports/{id}.{fmt}
+</code></pre></div>
+<h3 id="72-run-request">7.2 Run request<a class="headerlink" href="#72-run-request" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example.com"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"case_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"case_123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authorized"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"cache"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="73-run-response">7.3 Run response<a class="headerlink" href="#73-run-response" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run_01H..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dns_intel"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example.com"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"elapsed_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">812</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"risk"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GUARDED"</span><span class="p">,</span><span class="w"> </span><span class="nt">"grade"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,</span><span class="w"> </span><span class="nt">"contributors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">]},</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"iocs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"entities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"sources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="74-compatibility">7.4 Compatibility<a class="headerlink" href="#74-compatibility" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>/api/arsenal/{id}</code> and <code>/api/modules/{id}</code> map to <code>POST /api/v2/tools/{id}/run</code> and return the old shape.</li>
+<li>Add <code>Deprecation</code> + <code>Sunset</code> headers.</li>
+<li>Keep the old envelope fields (<code>risk_score</code>, <code>score</code>, <code>grade</code>, <code>iocs</code>) as aliases for two releases.</li>
+</ul>
+<hr />
+<h2 id="8-cli-bb">8. CLI (<code>bb</code>)<a class="headerlink" href="#8-cli-bb" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>tools<span class="w"> </span>list<span class="w"> </span>--pack<span class="w"> </span>network<span class="w"> </span>--keyless
+bb<span class="w"> </span>tools<span class="w"> </span>show<span class="w"> </span>dns_intel
+bb<span class="w"> </span>run<span class="w"> </span>dns_intel<span class="w"> </span>example.com<span class="w"> </span>--json
+bb<span class="w"> </span>scan<span class="w"> </span>domain<span class="w"> </span>example.com<span class="w"> </span>--dag<span class="w"> </span>full_domain_audit
+bb<span class="w"> </span>scan<span class="w"> </span>status<span class="w"> </span>run_123
+bb<span class="w"> </span><span class="k">case</span><span class="w"> </span>create<span class="w"> </span><span class="s2">"ACME Q4"</span><span class="w"> </span>--target<span class="w"> </span>acme.com
+bb<span class="w"> </span><span class="k">case</span><span class="w"> </span>add<span class="w"> </span>run_123<span class="w"> </span>--case<span class="w"> </span>case_123
+bb<span class="w"> </span><span class="k">case</span><span class="w"> </span>graph<span class="w"> </span>case_123<span class="w"> </span>--format<span class="w"> </span>mermaid
+bb<span class="w"> </span>report<span class="w"> </span>case_123<span class="w"> </span>--format<span class="w"> </span>pdf<span class="w"> </span>-o<span class="w"> </span>acme.pdf
+bb<span class="w"> </span>watch<span class="w"> </span>add<span class="w"> </span>acme.com<span class="w"> </span>--every<span class="w"> </span>6h<span class="w"> </span>--alert<span class="w"> </span>telegram
+bb<span class="w"> </span>sources<span class="w"> </span>health
+bb<span class="w"> </span>mcp<span class="w"> </span>serve
+</code></pre></div>
+<p>Implementation: Typer + Rich. Output modes: <code>--json</code>, <code>--jsonl</code>, <code>--table</code>, <code>--quiet</code>. Exit codes: <code>0</code> success, <code>1</code> degraded, <code>2</code> error, <code>3</code> authorization required.</p>
+<hr />
+<h2 id="9-mcp-server">9. MCP server<a class="headerlink" href="#9-mcp-server" title="Permanent link">&para;</a></h2>
+<h3 id="91-transports">9.1 Transports<a class="headerlink" href="#91-transports" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>stdio</code> (default): <code>bb mcp serve --stdio</code></li>
+<li>HTTP: <code>bb mcp serve --http --port 8765</code> (streamable HTTP)</li>
+</ul>
+<h3 id="92-tool-exposure">9.2 Tool exposure<a class="headerlink" href="#92-tool-exposure" title="Permanent link">&para;</a></h3>
+<p>Every registered tool becomes an MCP tool with a JSON schema generated from <code>ToolSpec.inputs</code>. High-level workflow tools are added manually:</p>
+<div class="highlight"><pre><span></span><code>investigate_domain(domain, depth="standard", case_id=None)
+investigate_ip(ip)
+investigate_email(email, authorized=False)
+investigate_username(username)
+investigate_person(name=None, email=None, username=None, phone=None)
+attack_surface_scorecard(domain)
+find_origin(domain)
+enumerate_subdomains(domain)
+enrich_ioc(ioc)
+lookup_cve(cve)
+create_case(name)
+add_to_case(case_id, run_id)
+get_case_graph(case_id, format="json")
+generate_report(case_id, format="markdown")
+watch_domain(domain, every="6h")
+</code></pre></div>
+<h3 id="93-safety">9.3 Safety<a class="headerlink" href="#93-safety" title="Permanent link">&para;</a></h3>
+<ul>
+<li>MCP clients must pass <code>authorized=true</code> for gated tools.</li>
+<li>The server refuses to run active scans unless the client sets <code>allow_active=true</code> at startup.</li>
+<li>All results include <code>sources</code> and <code>evidence</code> so the agent can cite.</li>
+</ul>
+<hr />
+<h2 id="10-frontend-architecture">10. Frontend architecture<a class="headerlink" href="#10-frontend-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="101-stack">10.1 Stack<a class="headerlink" href="#101-stack" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Vite + React 19 + TypeScript</li>
+<li>Tailwind CSS + shadcn/ui + Radix</li>
+<li>TanStack Query (server state) + Zustand (UI state)</li>
+<li>React Router</li>
+<li>Cytoscape.js (graph), MapLibre GL (maps), Recharts (trends)</li>
+<li>Monaco (JSON inspector), Framer Motion (subtle transitions)</li>
+</ul>
+<h3 id="102-routes">10.2 Routes<a class="headerlink" href="#102-routes" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/                     Command Center
+/tools                Tool catalog
+/tools/:id            Tool runner
+/scans/:id            Scan progress + result
+/cases                Case list
+/cases/:id            Case workspace (tabs: overview, entities, evidence, graph, timeline, report)
+/graph                Global graph
+/watchlists           Monitoring
+/sources              Source health
+/reports              Reports
+/settings             Keys, auth, retention, theme
+/legacy               Old console (temporary)
+</code></pre></div>
+<h3 id="103-design-tokens">10.3 Design tokens<a class="headerlink" href="#103-design-tokens" title="Permanent link">&para;</a></h3>
+<p>Keep the VX.1 DNA: obsidian background, champagne/jade/ice accents, mono telemetry. Replace "TOP SECRET" with honest labels: <code>PASSIVE</code>, <code>ACTIVE</code>, <code>DEGRADED</code>, <code>EVIDENCE</code>, <code>CONFIDENCE</code>.</p>
+<h3 id="104-performance">10.4 Performance<a class="headerlink" href="#104-performance" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Route-level code splitting.</li>
+<li>Virtualize long tables.</li>
+<li>Stream scan events via SSE.</li>
+<li>Cache registry and source health.</li>
+<li>Target Lighthouse &gt; 90.</li>
+</ul>
+<hr />
+<h2 id="11-testing-strategy">11. Testing strategy<a class="headerlink" href="#11-testing-strategy" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>pytest</td>
+<td>every parser, scorer, validator</td>
+</tr>
+<tr>
+<td>Async</td>
+<td>pytest-asyncio</td>
+<td>tool runners</td>
+</tr>
+<tr>
+<td>HTTP fixtures</td>
+<td>respx / vcrpy</td>
+<td>no live network in CI</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>pydantic validation</td>
+<td>every envelope</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>testcontainers (Redis/Postgres)</td>
+<td>orchestrator, storage</td>
+</tr>
+<tr>
+<td>E2E</td>
+<td>Playwright</td>
+<td>10 critical flows</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>bandit, pip-audit, CodeQL, Trivy</td>
+<td>CI gates</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>locust</td>
+<td>p95 budgets</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Golden fixtures:</strong> record real responses for 20 representative tools; CI runs offline.</p>
+<p><strong>Coverage gate:</strong> 70 % on <code>core/</code>, 60 % overall. Every new tool ships 3+ tests.</p>
+<hr />
+<h2 id="12-deployment">12. Deployment<a class="headerlink" href="#12-deployment" title="Permanent link">&para;</a></h2>
+<h3 id="121-docker-prod">12.1 Docker (prod)<a class="headerlink" href="#121-docker-prod" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="k">COPY</span><span class="w"> </span>pyproject.toml<span class="w"> </span>uv.lock<span class="w"> </span>./
+<span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>uv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-dev
+
+<span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<span class="k">RUN</span><span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>bb
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>builder<span class="w"> </span>/app/.venv<span class="w"> </span>/app/.venv
+<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
+<span class="k">USER</span><span class="w"> </span><span class="s">bb</span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/app/.venv/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<span class="k">EXPOSE</span><span class="w"> </span><span class="s">8000</span>
+<span class="k">HEALTHCHECK</span><span class="w"> </span><span class="k">CMD</span><span class="w"> </span>curl<span class="w"> </span>-f<span class="w"> </span>http://localhost:8000/api/v2/health<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"uvicorn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"the_big_brother.api.app:app"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--host"</span><span class="p">,</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--port"</span><span class="p">,</span><span class="w"> </span><span class="s2">"8000"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--workers"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2"</span><span class="p">]</span>
+</code></pre></div>
+<h3 id="122-compose">12.2 Compose<a class="headerlink" href="#122-compose" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">bb</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/chadi0x/the-big-brother:latest</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"8000:8000"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">BB_ENV</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">      </span><span class="nt">BB_DATABASE_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sqlite:////data/bb.db</span>
+<span class="w">      </span><span class="nt">BB_REDIS_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis://redis:6379/0</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"bb-data:/data"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">redis</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">redis</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis:7-alpine</span>
+<span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> bb-data</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<h3 id="123-hosted-demo">12.3 Hosted demo<a class="headerlink" href="#123-hosted-demo" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read-only, 10 runs/day/IP, no person-targeting tools.</li>
+<li>Queue with hard timeouts.</li>
+<li>Prominent "self-host for full power" CTA.</li>
+<li>Separate deployment and database; no shared secrets.</li>
+</ul>
+<h3 id="124-one-click">12.4 One-click<a class="headerlink" href="#124-one-click" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Railway / Render / Fly.io templates.</li>
+<li>GitHub Codespaces devcontainer.</li>
+<li>Helm chart for Kubernetes.</li>
+</ul>
+<hr />
+<h2 id="13-migration-plan-no-big-bang">13. Migration plan (no big bang)<a class="headerlink" href="#13-migration-plan-no-big-bang" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Freeze</strong> new features in <code>gui/main.py</code>; only bug fixes.</li>
+<li>Add <code>core/</code> + <code>api/v2</code> alongside the old app.</li>
+<li>Port Arsenal tools one by one; run old and new in parallel; compare envelopes in tests.</li>
+<li>Add adapters for legacy modules.</li>
+<li>Switch the React UI to v2; keep <code>/legacy</code> for one release.</li>
+<li>Remove the old dispatcher after two minor releases.</li>
+</ol>
+<p><strong>Compatibility guarantees:</strong> old endpoints keep working; envelope only gains fields; tool IDs never change without an alias.</p>
+<hr />
+<h2 id="14-performance-budgets">14. Performance budgets<a class="headerlink" href="#14-performance-budgets" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry load</td>
+<td>&lt; 100 ms</td>
+</tr>
+<tr>
+<td>Cached tool run</td>
+<td>&lt; 300 ms</td>
+</tr>
+<tr>
+<td>Keyless tool p95</td>
+<td>&lt; 3 s</td>
+</tr>
+<tr>
+<td>Full domain audit</td>
+<td>&lt; 60 s</td>
+</tr>
+<tr>
+<td>Graph render (1k nodes)</td>
+<td>&lt; 500 ms</td>
+</tr>
+<tr>
+<td>Report PDF (20 pages)</td>
+<td>&lt; 5 s</td>
+</tr>
+<tr>
+<td>Cold Docker start</td>
+<td>&lt; 90 s</td>
+</tr>
+</tbody>
+</table>
+<p>Techniques: connection pooling, per-host limits, parallel DAG, Redis cache, ETag, streaming, lazy imports, SQLite WAL.</p>
+<hr />
+<h2 id="15-observability">15. Observability<a class="headerlink" href="#15-observability" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Logs:</strong> structlog JSON, request/run IDs, secret redaction.</li>
+<li><strong>Metrics:</strong> Prometheus <code>/metrics</code> — run counts, latency, source health, cache hit rate, error classes.</li>
+<li><strong>Tracing:</strong> OpenTelemetry spans per tool and per HTTP call.</li>
+<li><strong>Dashboard:</strong> Grafana JSON included in <code>deploy/grafana/</code>.</li>
+<li><strong>Audit:</strong> append-only table + optional webhook.</li>
+</ul>
+<hr />
+<h2 id="16-definition-of-done-architecture">16. Definition of done (architecture)<a class="headerlink" href="#16-definition-of-done-architecture" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] All 150 tools implement <code>Tool</code> and return <code>ResultEnvelope</code>.</li>
+<li>[ ] No tool calls <code>urllib</code> directly; all HTTP goes through <code>ToolContext</code>.</li>
+<li>[ ] No route contains business logic; routers call the runtime.</li>
+<li>[ ] Every run persists a run + entities + evidence.</li>
+<li>[ ] Every gated tool checks <code>ctx.authorized</code>.</li>
+<li>[ ] Every external source is registered in <code>sources.yaml</code>.</li>
+<li>[ ] CI enforces lint, types, tests, coverage, security scans.</li>
+<li>[ ] Docker image runs as non-root with a healthcheck.</li>
+<li>[ ] MCP exposes 100 % of tools with valid schemas.</li>
+<li>[ ] OpenAPI is generated and published.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

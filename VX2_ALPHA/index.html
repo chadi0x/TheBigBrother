@@ -1,0 +1,1597 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Keyless OSINT platform with CLI, MCP, cases, watchlists and reports.">
+      
+      
+      
+        <link rel="canonical" href="https://chadi0x.github.io/TheBigBrother/VX2_ALPHA/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../CLI/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>VX.2 Alpha - The Big Brother</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vx2-alpha-what-works-today" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Big Brother" class="md-header__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Big Brother
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VX.2 Alpha
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Big Brother" class="md-nav__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Big Brother
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VX.2 Alpha
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VX.2 Alpha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-included" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is included
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-run-the-cli-without-installing-anything" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Run the CLI without installing anything
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Run the CLI without installing anything">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-use-it-from-an-ai-agent-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Use it from an AI agent (MCP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Use it from an AI agent (MCP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claude-desktop-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Desktop / Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cursor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-prompts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example prompts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-api-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. API v2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-programmatic-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Programmatic use
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-safety-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Safety behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cases-and-the-evidence-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cases and the evidence graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-production-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Production deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-watchlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Watchlists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-known-limitations-next-slices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Known limitations (next slices)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verify-the-slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Verify the slice
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECIPES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPARISONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FAQ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ROADMAP_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TOOL_CATALOG_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-included" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is included
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-run-the-cli-without-installing-anything" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Run the CLI without installing anything
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Run the CLI without installing anything">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-use-it-from-an-ai-agent-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Use it from an AI agent (MCP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Use it from an AI agent (MCP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claude-desktop-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Desktop / Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cursor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-prompts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example prompts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-api-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. API v2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-programmatic-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Programmatic use
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-safety-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Safety behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cases-and-the-evidence-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cases and the evidence graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-production-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Production deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-watchlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Watchlists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-known-limitations-next-slices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Known limitations (next slices)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verify-the-slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Verify the slice
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="vx2-alpha-what-works-today">VX.2 Alpha — What Works Today<a class="headerlink" href="#vx2-alpha-what-works-today" title="Permanent link">&para;</a></h1>
+<p>This is the first implementation slice of the <a href="../ROADMAP_VX2/">VX.2 roadmap</a>. It adds the new core runtime, CLI, MCP server, API v2, and a source registry <strong>without changing the existing VX.1 engines or web console</strong>.</p>
+<hr />
+<h2 id="what-is-included">What is included<a class="headerlink" href="#what-is-included" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core runtime</strong></td>
+<td>✅</td>
+<td>Typed <code>ToolSpec</code>, <code>ResultEnvelope</code>, registry, cache, rate limiter, SSRF/egress guard</td>
+</tr>
+<tr>
+<td><strong>Existing engines</strong></td>
+<td>✅</td>
+<td>All 24 VX.1 Arsenal tools are registered through a non-invasive adapter</td>
+</tr>
+<tr>
+<td><strong>Legacy modules</strong></td>
+<td>✅</td>
+<td>36 VX.1 tactical modules exposed via lazy adapters (identity, email, network, web, threat, blockchain, appsec, workflow, defensive)</td>
+</tr>
+<tr>
+<td><strong>Native plugins</strong></td>
+<td>✅</td>
+<td>98 native tools across DNS, identity, email, web, AppSec, cloud, threat, blockchain, AI, GEOINT and forensics — including the complete 158-tool catalog</td>
+</tr>
+<tr>
+<td><strong>Total registry</strong></td>
+<td>✅</td>
+<td><strong>158 tools across 16 packs</strong></td>
+</tr>
+<tr>
+<td><strong>CLI</strong></td>
+<td>✅</td>
+<td><code>bb version</code>, <code>bb packs</code>, <code>bb sources</code>, <code>bb tools</code>, <code>bb run</code>, <code>bb mcp serve</code>, <code>bb serve</code></td>
+</tr>
+<tr>
+<td><strong>MCP server</strong></td>
+<td>✅</td>
+<td>stdio JSON-RPC; every tool exposed with a JSON Schema</td>
+</tr>
+<tr>
+<td><strong>API v2</strong></td>
+<td>✅</td>
+<td><code>/api/v2/health</code>, <code>/packs</code>, <code>/tools</code>, <code>/tools/{id}</code>, <code>/tools/{id}/run</code>, <code>/tools/{id}/schema</code>, <code>/sources</code>, <code>/cases</code>, <code>/mcp</code></td>
+</tr>
+<tr>
+<td><strong>Source registry</strong></td>
+<td>✅</td>
+<td><code>the_big_brother/resources/sources.json</code> with auth, rate limit and usage</td>
+</tr>
+<tr>
+<td><strong>Cases + evidence graph</strong></td>
+<td>✅</td>
+<td>SQLite cases, runs, entities, edges, findings, IOCs, notes</td>
+</tr>
+<tr>
+<td><strong>Reports</strong></td>
+<td>✅</td>
+<td>Markdown, HTML, JSON, CSV, STIX 2.1, MISP, PDF with a SHA-256 evidence seal</td>
+</tr>
+<tr>
+<td><strong>Watchlists</strong></td>
+<td>✅</td>
+<td>Snapshots, structured diffs, webhook alerts, manual runs, scheduler</td>
+</tr>
+<tr>
+<td><strong>Unified dashboard</strong></td>
+<td>✅</td>
+<td>One premium console at <code>/</code> with all 158 tools merged into the legacy shell; cases, graphs, watchlists and sources. Old <code>/v2/</code> and <code>/v3/</code> URLs redirect here.</td>
+</tr>
+<tr>
+<td><strong>Legacy console</strong></td>
+<td>✅</td>
+<td>The original VX.1 console remains at <code>/</code></td>
+</tr>
+<tr>
+<td><strong>Auth + quotas</strong></td>
+<td>✅</td>
+<td>Optional <code>X-API-Key</code> auth and per-client rate limiting</td>
+</tr>
+<tr>
+<td><strong>Production Docker</strong></td>
+<td>✅</td>
+<td>Non-root, healthcheck, persistent <code>data/</code> volume, <code>docker-compose.prod.yml</code></td>
+</tr>
+<tr>
+<td><strong>Tests + CI</strong></td>
+<td>✅</td>
+<td>176 tests, ruff, compileall, JS syntax check, React build, API smoke test</td>
+</tr>
+<tr>
+<td><strong>New UI / scheduler daemon</strong></td>
+<td>⏳</td>
+<td>Next phases</td>
+</tr>
+</tbody>
+</table>
+<p>The legacy app at <code>/api/*</code>, <code>/api/arsenal/*</code>, <code>/api/modules/*</code> and the existing web console are untouched.</p>
+<hr />
+<h2 id="1-run-the-cli-without-installing-anything">1. Run the CLI without installing anything<a class="headerlink" href="#1-run-the-cli-without-installing-anything" title="Permanent link">&para;</a></h2>
+<p>From the repository root:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>the_big_brother.cli.main<span class="w"> </span>version
+python3<span class="w"> </span>-m<span class="w"> </span>the_big_brother.cli.main<span class="w"> </span>tools<span class="w"> </span>list<span class="w"> </span>--pack<span class="w"> </span>network
+python3<span class="w"> </span>-m<span class="w"> </span>the_big_brother.cli.main<span class="w"> </span>tools<span class="w"> </span>show<span class="w"> </span>dns_intel
+python3<span class="w"> </span>-m<span class="w"> </span>the_big_brother.cli.main<span class="w"> </span>run<span class="w"> </span>jwt_analyzer<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>token.txt<span class="k">)</span><span class="s2">"</span><span class="w"> </span>--json
+</code></pre></div>
+<p>After installing the package (or using the Docker image), the short form is:</p>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>version
+bb<span class="w"> </span>tools<span class="w"> </span>list
+bb<span class="w"> </span>run<span class="w"> </span>dns_intel<span class="w"> </span>example.com
+bb<span class="w"> </span>run<span class="w"> </span>exposed_files<span class="w"> </span>https://example.com<span class="w"> </span>--authorized
+</code></pre></div>
+<p>The unified dashboard is at <strong><code>http://localhost:8000/</code></strong>. The old <code>/v2/</code> and
+<code>/v3/</code> URLs redirect to it; every surface uses the same backend.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Native local tools (no network)</span>
+bb<span class="w"> </span>run<span class="w"> </span>entity_extract<span class="w"> </span><span class="s1">'Contact john.doe@example.com, 8.8.8.8, CVE-2021-44228'</span>
+bb<span class="w"> </span>run<span class="w"> </span>email_pattern_guess<span class="w"> </span><span class="s2">"John Doe"</span><span class="w"> </span>--param<span class="w"> </span><span class="nv">domain</span><span class="o">=</span>example.com
+bb<span class="w"> </span>run<span class="w"> </span>disposable_email<span class="w"> </span>test@mailinator.com
+
+<span class="c1"># Native passive tools (DNS/HTTP)</span>
+bb<span class="w"> </span>run<span class="w"> </span>email_auth_audit<span class="w"> </span>example.com
+bb<span class="w"> </span>run<span class="w"> </span>security_txt<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>subdomain_enum<span class="w"> </span>example.com<span class="w"> </span>--param<span class="w"> </span><span class="nv">resolve</span><span class="o">=</span><span class="nb">false</span>
+bb<span class="w"> </span>run<span class="w"> </span>dns_history<span class="w"> </span>example.com
+bb<span class="w"> </span>run<span class="w"> </span>favicon_hash<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>js_recon<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>openapi_audit<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>cms_audit<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>cors_csp_audit<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>oauth_oidc_audit<span class="w"> </span>https://accounts.example.com
+bb<span class="w"> </span>run<span class="w"> </span>dependency_audit<span class="w"> </span>npm:lodash@4.17.20
+bb<span class="w"> </span>run<span class="w"> </span>package_typosquat<span class="w"> </span>loadsh
+bb<span class="w"> </span>run<span class="w"> </span>dockerfile_audit<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>Dockerfile<span class="k">)</span><span class="s2">"</span>
+bb<span class="w"> </span>run<span class="w"> </span>iac_scan<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>main.tf<span class="k">)</span><span class="s2">"</span>
+bb<span class="w"> </span>run<span class="w"> </span>ci_cd_posture<span class="w"> </span>owner/repo
+bb<span class="w"> </span>run<span class="w"> </span>exposed_services<span class="w"> </span>https://example.com<span class="w"> </span>--authorized
+bb<span class="w"> </span>run<span class="w"> </span>firebase_scan<span class="w"> </span>myapp
+bb<span class="w"> </span>run<span class="w"> </span>s3_bucket_audit<span class="w"> </span>my-bucket
+bb<span class="w"> </span>run<span class="w"> </span>gcs_bucket_audit<span class="w"> </span>my-bucket
+bb<span class="w"> </span>run<span class="w"> </span>azure_blob_audit<span class="w"> </span>myaccount/mycontainer
+bb<span class="w"> </span>run<span class="w"> </span>urlhaus_lookup<span class="w"> </span>http://evil.example/payload.exe
+bb<span class="w"> </span>run<span class="w"> </span>threatfox_lookup<span class="w"> </span><span class="m">1</span>.2.3.4
+bb<span class="w"> </span>run<span class="w"> </span>urlscan_lookup<span class="w"> </span>example.com
+bb<span class="w"> </span>run<span class="w"> </span>openphish_lookup<span class="w"> </span>https://evil.example/login
+bb<span class="w"> </span>run<span class="w"> </span>cve_exploit_radar<span class="w"> </span>CVE-2024-3400
+bb<span class="w"> </span>run<span class="w"> </span>geoint_investigation<span class="w"> </span><span class="m">40</span>.7128<span class="w"> </span>--param<span class="w"> </span><span class="nv">lon</span><span class="o">=</span>-74.0060
+bb<span class="w"> </span>run<span class="w"> </span>exif_analyzer<span class="w"> </span>https://example.com/photo.jpg
+bb<span class="w"> </span>run<span class="w"> </span>binary_triage<span class="w"> </span>--file<span class="w"> </span>sample.bin
+bb<span class="w"> </span>run<span class="w"> </span>pdf_forensics<span class="w"> </span>--file<span class="w"> </span>document.pdf
+bb<span class="w"> </span>run<span class="w"> </span>office_forensics<span class="w"> </span>--file<span class="w"> </span>macro.docm
+bb<span class="w"> </span>run<span class="w"> </span>signature_scan<span class="w"> </span>--file<span class="w"> </span>sample.ps1
+bb<span class="w"> </span>run<span class="w"> </span>archive_inspector<span class="w"> </span>--file<span class="w"> </span>attachment.zip
+bb<span class="w"> </span>run<span class="w"> </span>pe_analysis<span class="w"> </span>--file<span class="w"> </span>sample.exe
+bb<span class="w"> </span>run<span class="w"> </span>elf_analysis<span class="w"> </span>--file<span class="w"> </span>sample.elf
+bb<span class="w"> </span>run<span class="w"> </span>yara_scan<span class="w"> </span>--file<span class="w"> </span>sample.bin
+
+<span class="c1"># Identity + code exposure</span>
+bb<span class="w"> </span>run<span class="w"> </span>github_identity<span class="w"> </span>octocat
+bb<span class="w"> </span>run<span class="w"> </span>github_identity<span class="w"> </span>octocat<span class="w"> </span>--param<span class="w"> </span><span class="nv">deep</span><span class="o">=</span><span class="nb">true</span>
+
+<span class="c1"># Flagship: one command, five passive domain checks</span>
+bb<span class="w"> </span>run<span class="w"> </span>domain_investigation<span class="w"> </span>example.com
+
+<span class="c1"># Authorized person workflow (email, username or phone)</span>
+bb<span class="w"> </span>run<span class="w"> </span>person_investigation<span class="w"> </span>user@example.com<span class="w"> </span>--authorized
+
+<span class="c1"># Cases and the evidence graph</span>
+bb<span class="w"> </span>cases<span class="w"> </span>create<span class="w"> </span><span class="s2">"ACME Q4"</span><span class="w"> </span>--target<span class="w"> </span>acme.com
+bb<span class="w"> </span>run<span class="w"> </span>dns_intel<span class="w"> </span>acme.com<span class="w"> </span>--case<span class="w"> </span>case_...
+bb<span class="w"> </span>cases<span class="w"> </span>show<span class="w"> </span>case_...
+bb<span class="w"> </span>cases<span class="w"> </span>graph<span class="w"> </span>case_...
+bb<span class="w"> </span>cases<span class="w"> </span>note<span class="w"> </span>case_...<span class="w"> </span><span class="s2">"reviewed the DMARC gap"</span>
+bb<span class="w"> </span>cases<span class="w"> </span>list
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span>case_...<span class="w"> </span>--format<span class="w"> </span>md
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span>case_...<span class="w"> </span>--format<span class="w"> </span>html<span class="w"> </span>-o<span class="w"> </span>report.html
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span>case_...<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span>-o<span class="w"> </span>report.json
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span>case_...<span class="w"> </span>--format<span class="w"> </span>stix<span class="w"> </span>-o<span class="w"> </span>report.stix.json
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span>case_...<span class="w"> </span>--format<span class="w"> </span>misp<span class="w"> </span>-o<span class="w"> </span>report.misp.json
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span>case_...<span class="w"> </span>--format<span class="w"> </span>pdf<span class="w"> </span>-o<span class="w"> </span>report.pdf
+
+<span class="c1"># Watchlists (monitoring + diffs)</span>
+bb<span class="w"> </span>watch<span class="w"> </span>create<span class="w"> </span><span class="s2">"ACME DNS watch"</span><span class="w"> </span>--tool<span class="w"> </span>dns_intel<span class="w"> </span>--target<span class="w"> </span>acme.com<span class="w"> </span>--interval<span class="w"> </span><span class="m">21600</span>
+bb<span class="w"> </span>watch<span class="w"> </span>run<span class="w"> </span>watch_...
+bb<span class="w"> </span>watch<span class="w"> </span><span class="nb">history</span><span class="w"> </span>watch_...
+bb<span class="w"> </span>watch<span class="w"> </span>list
+bb<span class="w"> </span>watch<span class="w"> </span>daemon<span class="w"> </span>--once
+bb<span class="w"> </span>watch<span class="w"> </span>daemon<span class="w"> </span>--poll<span class="w"> </span><span class="m">60</span>
+</code></pre></div>
+<h3 id="output-modes">Output modes<a class="headerlink" href="#output-modes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>default: human-readable summary with risk, grade, findings and data keys</li>
+<li><code>--json</code>: the full VX.2 envelope (JSON)</li>
+<li><code>--authorized</code>: required for active tools (<code>waf_fingerprint</code>, <code>exposed_files</code>, <code>attack_surface</code>, <code>origin_unmasker</code>, <code>graphql_inspector</code>)</li>
+</ul>
+<h3 id="exit-codes">Exit codes<a class="headerlink" href="#exit-codes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>success</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>error / unknown tool / authorization required</td>
+</tr>
+<tr>
+<td><code>130</code></td>
+<td>interrupted</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-use-it-from-an-ai-agent-mcp">2. Use it from an AI agent (MCP)<a class="headerlink" href="#2-use-it-from-an-ai-agent-mcp" title="Permanent link">&para;</a></h2>
+<p>Start the server:</p>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>mcp<span class="w"> </span>serve
+</code></pre></div>
+<p>or without installing:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>the_big_brother.mcp.server
+</code></pre></div>
+<h3 id="claude-desktop-claude-code">Claude Desktop / Claude Code<a class="headerlink" href="#claude-desktop-claude-code" title="Permanent link">&para;</a></h3>
+<p>Add this to your MCP config:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"the-big-brother"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bb"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mcp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"serve"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>If you have not installed the package, use:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"the-big-brother"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python3"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"-m"</span><span class="p">,</span><span class="w"> </span><span class="s2">"the_big_brother.mcp.server"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/absolute/path/to/TheBigBrother-main"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="cursor">Cursor<a class="headerlink" href="#cursor" title="Permanent link">&para;</a></h3>
+<p>Use the same JSON under <strong>Settings → MCP → Add server</strong>.</p>
+<h3 id="active-tools">Active tools<a class="headerlink" href="#active-tools" title="Permanent link">&para;</a></h3>
+<p>Active tools are blocked by default. To allow them:</p>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>mcp<span class="w"> </span>serve<span class="w"> </span>--allow-active
+</code></pre></div>
+<p>The client must still pass <code>"authorized": true</code> in the tool arguments. Only do this on targets you own or have written permission to test.</p>
+<h3 id="example-prompts">Example prompts<a class="headerlink" href="#example-prompts" title="Permanent link">&para;</a></h3>
+<ul>
+<li>"List the available OSINT tools."</li>
+<li>"Run <code>domain_investigation</code> on <code>example.com</code> and summarize the most important risks."</li>
+<li>"Run <code>dns_intel</code> on <code>example.com</code> and summarize the email-authentication posture."</li>
+<li>"Audit this JWT and explain the critical findings: <code>&lt;token&gt;</code>."</li>
+<li>"Check which CVE records mention <code>apache http server</code>."</li>
+</ul>
+<hr />
+<h2 id="3-api-v2">3. API v2<a class="headerlink" href="#3-api-v2" title="Permanent link">&para;</a></h2>
+<p>The new router is mounted alongside the legacy API:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:8000/api/v2/health
+curl<span class="w"> </span>http://localhost:8000/api/v2/tools
+curl<span class="w"> </span>http://localhost:8000/api/v2/tools/dns_intel
+curl<span class="w"> </span>http://localhost:8000/api/v2/tools/dns_intel/schema
+curl<span class="w"> </span>http://localhost:8000/api/v2/sources
+
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/tools/jwt_analyzer/run<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"target":"eyJhbGciOiJub25lIn0.eyJzdWIiOiJhZG1pbiJ9."}'</span>
+
+<span class="c1"># Cases</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/cases<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"name":"ACME Q4","target":"acme.com"}'</span>
+curl<span class="w"> </span>http://localhost:8000/api/v2/cases
+curl<span class="w"> </span>http://localhost:8000/api/v2/cases/case_.../graph
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/cases/case_.../notes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"body":"reviewed the DMARC gap"}'</span>
+curl<span class="w"> </span>-O<span class="w"> </span>http://localhost:8000/api/v2/cases/case_.../report?format<span class="o">=</span>md
+
+<span class="c1"># Watchlists</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/watchlists<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"name":"ACME DNS watch","target":"acme.com","tool":"dns_intel","interval_seconds":21600}'</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/watchlists/watch_.../run
+curl<span class="w"> </span>http://localhost:8000/api/v2/watchlists/watch_.../history
+curl<span class="w"> </span>http://localhost:8000/api/v2/watchlists/due
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/watchlists/run-due
+
+<span class="c1"># MCP over HTTP (JSON-RPC 2.0)</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/mcp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</span>
+</code></pre></div>
+<p>Response shape (VX.2 envelope, with VX.1 aliases):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jwt_analyzer"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"risk"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">72</span><span class="p">,</span><span class="w"> </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HIGH"</span><span class="p">,</span><span class="w"> </span><span class="nt">"grade"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="nt">"contributors"</span><span class="p">:</span><span class="w"> </span><span class="p">[]},</span>
+<span class="w">  </span><span class="nt">"risk_score"</span><span class="p">:</span><span class="w"> </span><span class="mi">72</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"grade"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"iocs"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"entities"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"sources"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="4-programmatic-use">4. Programmatic use<a class="headerlink" href="#4-programmatic-use" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">the_big_brother.core.bootstrap</span><span class="w"> </span><span class="kn">import</span> <span class="n">bootstrap</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">reg</span> <span class="o">=</span> <span class="n">bootstrap</span><span class="p">()</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">reg</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"dns_intel"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">"example.com"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">risk</span><span class="o">.</span><span class="n">score</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">risk</span><span class="o">.</span><span class="n">grade</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>New tools implement the protocol:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">the_big_brother.core.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">the_big_brother.core.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputField</span><span class="p">,</span> <span class="n">ResultEnvelope</span><span class="p">,</span> <span class="n">ToolSpec</span><span class="p">,</span> <span class="n">make_risk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">the_big_brother.core.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyTool</span><span class="p">:</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">ToolSpec</span><span class="p">(</span>
+        <span class="nb">id</span><span class="o">=</span><span class="s2">"my_tool"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"My Tool"</span><span class="p">,</span>
+        <span class="n">pack</span><span class="o">=</span><span class="s2">"network"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Does one useful thing."</span><span class="p">,</span>
+        <span class="n">inputs</span><span class="o">=</span><span class="p">[</span><span class="n">InputField</span><span class="p">(</span><span class="s2">"target"</span><span class="p">,</span> <span class="s2">"DOMAIN"</span><span class="p">,</span> <span class="s2">"example.com"</span><span class="p">)],</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s2">"passive"</span><span class="p">,</span>
+        <span class="n">auth</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+        <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"keyless"</span><span class="p">],</span>
+        <span class="n">sample</span><span class="o">=</span><span class="s2">"example.com"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">ToolContext</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultEnvelope</span><span class="p">:</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">http</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"https://example.com/</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ResultEnvelope</span><span class="p">(</span>
+            <span class="n">tool</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span>
+            <span class="n">risk</span><span class="o">=</span><span class="n">make_risk</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span>
+            <span class="n">summary</span><span class="o">=</span><span class="sa">f</span><span class="s2">"HTTP </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">status</span><span class="p">},</span>
+        <span class="p">)</span>
+
+<span class="n">registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">MyTool</span><span class="p">())</span>
+</code></pre></div>
+<p>Then add the import to <code>the_big_brother/core/bootstrap.py</code>. The tool automatically appears in the CLI, API v2, and MCP.</p>
+<hr />
+<h2 id="5-safety-behavior">5. Safety behavior<a class="headerlink" href="#5-safety-behavior" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>SSRF guard:</strong> <code>core/egress.py</code> blocks loopback, private, link-local, multicast, reserved and cloud-metadata destinations, plus non-HTTP schemes. The HTTP client validates every redirect.</li>
+<li><strong>Authorization gate:</strong> active and person-targeting tools return an error unless <code>authorized=true</code>.</li>
+<li><strong>No silent success:</strong> failures are returned as <code>status: error</code> or <code>status: degraded</code>, never a fake clean result.</li>
+<li><strong>No secrets in logs:</strong> the core logger is on stderr; tool output is JSON on stdout.</li>
+</ul>
+<hr />
+<h2 id="6-cases-and-the-evidence-graph">6. Cases and the evidence graph<a class="headerlink" href="#6-cases-and-the-evidence-graph" title="Permanent link">&para;</a></h2>
+<p>Cases are stored in SQLite (default <code>data/bb.db</code>, override with <code>BB_DATABASE_PATH</code>).
+A run can be attached to a case from the CLI (<code>--case</code>) or the API (<code>"case_id"</code>).
+The store records the run, entities, edges, findings, IOCs and notes, so a
+case survives restarts and can be rendered as a graph.</p>
+<p>The graph currently connects:</p>
+<ul>
+<li>the case target</li>
+<li>each run target (<code>investigates</code>)</li>
+<li>each extracted entity (<code>observed</code>)</li>
+<li>each IOC (<code>indicator</code>)</li>
+</ul>
+<p>Entity resolution is deliberately simple in this slice: <code>(case_id, type, value)</code>
+is unique, so repeated sightings update <code>last_seen</code> and confidence instead of
+creating duplicates.</p>
+<h2 id="7-production-deployment">7. Production deployment<a class="headerlink" href="#7-production-deployment" title="Permanent link">&para;</a></h2>
+<p>Local use needs no auth. For a network deployment:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">BB_API_KEYS</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.prod.yml<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>-d
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BB_ENV</code></td>
+<td><code>development</code></td>
+<td>Set to <code>production</code> for prod</td>
+</tr>
+<tr>
+<td><code>BB_REQUIRE_AUTH</code></td>
+<td><code>false</code></td>
+<td>Require <code>X-API-Key</code></td>
+</tr>
+<tr>
+<td><code>BB_API_KEYS</code></td>
+<td>empty</td>
+<td>Comma-separated valid keys</td>
+</tr>
+<tr>
+<td><code>BB_RATE_LIMIT</code></td>
+<td><code>120</code></td>
+<td>Requests per minute per key/IP</td>
+</tr>
+<tr>
+<td><code>BB_DATABASE_PATH</code></td>
+<td><code>data/bb.db</code></td>
+<td>SQLite case database</td>
+</tr>
+<tr>
+<td><code>BB_CORS_ORIGINS</code></td>
+<td><code>*</code></td>
+<td>Comma-separated allowed origins</td>
+</tr>
+<tr>
+<td><code>BB_ALLOW_ACTIVE</code></td>
+<td><code>false</code></td>
+<td>Allow active MCP tools</td>
+</tr>
+</tbody>
+</table>
+<p>The production container runs as a non-root user, writes only to <code>/app/data</code>,
+and exposes a healthcheck at <code>/api/v2/health</code> (always public so Docker/K8s
+probes work without a key).</p>
+<h2 id="8-watchlists">8. Watchlists<a class="headerlink" href="#8-watchlists" title="Permanent link">&para;</a></h2>
+<p>A watchlist is <code>(tool, target, params, interval, channels)</code>. Each manual run
+stores a snapshot and computes a structured diff against the previous one:
+added/removed entities, IOCs and findings, risk delta, and changed data keys.
+Webhook channels receive an alert only when a change is detected after the
+baseline run.</p>
+<p>Run the scheduler in the foreground with <code>bb watch daemon</code> (or <code>--once</code> from
+cron). The API also exposes <code>/watchlists/due</code> and <code>/watchlists/run-due</code> for an
+external scheduler. Runtime tool counters are available from
+<code>GET /api/v2/health</code> and <code>GET /api/v2/sources/health</code>.</p>
+<h2 id="9-known-limitations-next-slices">9. Known limitations (next slices)<a class="headerlink" href="#9-known-limitations-next-slices" title="Permanent link">&para;</a></h2>
+<ol>
+<li>The VX.1 engines are adapters and still use the VX.1 transport internally; the 13 native plugins cover the newest workflows.</li>
+<li>The evidence graph is a first pass: no cross-case entity resolution, timeline UI, or advanced graph layout yet.</li>
+<li>MCP is available over stdio and JSON-RPC HTTP; full streamable-HTTP/SSE parity is next.</li>
+<li>Reports are Markdown/HTML/JSON/CSV/STIX 2.1/MISP/PDF; more export formats (SARIF, DOCX) are future work.</li>
+<li>The tool registry is explicit; YAML/entry-point discovery comes with the plugin phase.</li>
+<li>The dashboard is served at <code>/</code>; <code>/v2/</code> and <code>/v3/</code> are kept as redirects for old bookmarks.</li>
+<li>The scheduler is a foreground poller; run it under systemd/supervisord or call <code>/watchlists/run-due</code> from cron.</li>
+<li>Runtime health counters are in-process; persistent Prometheus/OpenTelemetry metrics are next.</li>
+</ol>
+<hr />
+<h2 id="10-verify-the-slice">10. Verify the slice<a class="headerlink" href="#10-verify-the-slice" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+python3<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>the_big_brother/core<span class="w"> </span>the_big_brother/cli<span class="w"> </span>the_big_brother/mcp<span class="w"> </span>the_big_brother/api<span class="w"> </span>the_big_brother/tools<span class="w"> </span>tests/test_core.py
+python3<span class="w"> </span>-m<span class="w"> </span>compileall<span class="w"> </span>-q<span class="w"> </span>the_big_brother
+</code></pre></div>
+<p>Expected: <strong>176 tests pass</strong>, ruff clean, compileall clean, JS syntax clean, React build clean.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

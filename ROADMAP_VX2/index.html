@@ -1,0 +1,2890 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Keyless OSINT platform with CLI, MCP, cases, watchlists and reports.">
+      
+      
+      
+        <link rel="canonical" href="https://chadi0x.github.io/TheBigBrother/ROADMAP_VX2/">
+      
+      
+        <link rel="prev" href="../BENCHMARKS/">
+      
+      
+        <link rel="next" href="../TOOL_CATALOG_VX2/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Roadmap - The Big Brother</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-big-brother-vx2-master-upgrade-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Big Brother" class="md-header__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Big Brother
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Roadmap
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Big Brother" class="md-nav__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Big Brother
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VX2_ALPHA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VX.2 Alpha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECIPES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPARISONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FAQ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-engineering-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Engineering Audit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Engineering Audit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-what-is-genuinely-strong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 What is genuinely strong
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-what-blocks-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 What blocks growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-trust-safety-risks-to-fix-before-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Trust &amp; safety risks to fix before launch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-baseline-metrics-to-measure-beforeafter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Baseline metrics to measure before/after
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-positioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Positioning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Positioning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-one-liner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The one-liner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-who-it-is-for-in-priority-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Who it is for (in priority order)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-competitive-matrix-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Competitive matrix (2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-product-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Product principles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-target-architecture-vx2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Target Architecture (VX.2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Target Architecture (VX.2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-package-layout-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Package layout (target)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-core-contracts-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Core contracts (sketch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-api-v2-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 API v2 surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-mcp-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 MCP surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-new-logic-systems-the-brain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. New Logic Systems (the brain)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. New Logic Systems (the brain)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-plugin-registry-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Plugin registry v2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-result-envelope-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Result envelope v2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-source-health-fallback-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Source health &amp; fallback chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-cache-rate-governor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Cache + rate governor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-egress-guard-ssrf-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Egress guard / SSRF protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-orchestration-dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Orchestration DAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-evidence-graph-entity-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Evidence graph &amp; entity resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-risk-engine-v2-explainable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Risk engine v2 (explainable)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#49-watchlist-diff-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Watchlist &amp; diff engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#410-report-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Report engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#411-agent-planner-optional-local-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Agent planner (optional, local-first)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#412-byok-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 BYOK vault
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#413-auth-rbac-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 Auth, RBAC, audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tool-expansion-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tool Expansion Plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Tool Expansion Plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-priority-tiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Priority tiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-tool-quality-bar-definition-of-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Tool quality bar (definition of done)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-roadmap-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Roadmap &amp; Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Roadmap &amp; Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-0-credibility-safety-week-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0 — Credibility &amp; Safety (Week 0–1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-platform-core-week-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1 — Platform Core (Week 2–5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-evidence-reports-monitoring-week-69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2 — Evidence, Reports, Monitoring (Week 6–9)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-tool-explosion-week-814-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3 — Tool Explosion (Week 8–14, parallel)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-frontend-ux-week-1015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4 — Frontend &amp; UX (Week 10–15)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-agent-intelligence-week-1418" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5 — Agent &amp; Intelligence (Week 14–18)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-scale-community-week-1624" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6 — Scale &amp; Community (Week 16–24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-frontend-plan-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Frontend Plan (detail)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-github-growth-plan-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. GitHub Growth Plan (summary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-risks-mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Risks &amp; Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-first-10-actions-this-week" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. First 10 Actions (this week)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-file-level-work-breakdown-first-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A — File-level work breakdown (first sprint)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-compatibility-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B — Compatibility strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-definition-of-most-advanced-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix C — Definition of "most advanced version"
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TOOL_CATALOG_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. TL;DR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-engineering-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Engineering Audit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Engineering Audit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-what-is-genuinely-strong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 What is genuinely strong
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-what-blocks-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 What blocks growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-trust-safety-risks-to-fix-before-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Trust &amp; safety risks to fix before launch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-baseline-metrics-to-measure-beforeafter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Baseline metrics to measure before/after
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-positioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Positioning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Positioning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-one-liner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The one-liner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-who-it-is-for-in-priority-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Who it is for (in priority order)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-competitive-matrix-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Competitive matrix (2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-product-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Product principles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-target-architecture-vx2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Target Architecture (VX.2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Target Architecture (VX.2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-package-layout-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Package layout (target)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-core-contracts-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Core contracts (sketch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-api-v2-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 API v2 surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-mcp-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 MCP surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-new-logic-systems-the-brain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. New Logic Systems (the brain)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. New Logic Systems (the brain)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-plugin-registry-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Plugin registry v2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-result-envelope-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Result envelope v2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-source-health-fallback-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Source health &amp; fallback chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-cache-rate-governor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Cache + rate governor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-egress-guard-ssrf-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Egress guard / SSRF protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-orchestration-dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Orchestration DAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-evidence-graph-entity-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Evidence graph &amp; entity resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-risk-engine-v2-explainable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Risk engine v2 (explainable)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#49-watchlist-diff-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Watchlist &amp; diff engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#410-report-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Report engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#411-agent-planner-optional-local-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Agent planner (optional, local-first)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#412-byok-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 BYOK vault
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#413-auth-rbac-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 Auth, RBAC, audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tool-expansion-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tool Expansion Plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Tool Expansion Plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-priority-tiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Priority tiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-tool-quality-bar-definition-of-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Tool quality bar (definition of done)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-roadmap-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Roadmap &amp; Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Roadmap &amp; Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-0-credibility-safety-week-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0 — Credibility &amp; Safety (Week 0–1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-platform-core-week-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1 — Platform Core (Week 2–5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-evidence-reports-monitoring-week-69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2 — Evidence, Reports, Monitoring (Week 6–9)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-tool-explosion-week-814-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3 — Tool Explosion (Week 8–14, parallel)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-frontend-ux-week-1015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4 — Frontend &amp; UX (Week 10–15)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-agent-intelligence-week-1418" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5 — Agent &amp; Intelligence (Week 14–18)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-scale-community-week-1624" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6 — Scale &amp; Community (Week 16–24)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-frontend-plan-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Frontend Plan (detail)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-github-growth-plan-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. GitHub Growth Plan (summary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-risks-mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Risks &amp; Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-first-10-actions-this-week" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. First 10 Actions (this week)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-file-level-work-breakdown-first-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A — File-level work breakdown (first sprint)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-compatibility-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B — Compatibility strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-definition-of-most-advanced-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix C — Definition of "most advanced version"
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="the-big-brother-vx2-master-upgrade-plan">The Big Brother VX.2 — Master Upgrade Plan<a class="headerlink" href="#the-big-brother-vx2-master-upgrade-plan" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status:</strong> VX.2 shipped · <strong>Owner:</strong> CHADI0X · <strong>Next:</strong> VX.3 research</p>
+<p>[!NOTE]
+This document preserves the original VX.2 engineering plan. The shipped release
+now contains <strong>158 tools, 16 packs, 98 native plugins, 60 legacy adapters, 157
+keyless tools, a unified dashboard, CLI, API v2, MCP, cases, watchlists and reports</strong>.
+Sections below are kept as roadmap history; future-looking items remain proposals.
+<strong>Codename:</strong> <code>NEXUS</code> (platform) → <code>ORACLE</code> (agent) → <code>CONSTELLATION</code> (cloud/community)
+<strong>Companion docs:</strong> <a href="../TOOL_CATALOG_VX2/"><code>TOOL_CATALOG_VX2.md</code></a> · <a href="../ARCHITECTURE_VX2/"><code>ARCHITECTURE_VX2.md</code></a> · <a href="./LAUNCH_PLAYBOOK.md"><code>LAUNCH_PLAYBOOK.md</code></a></p>
+</blockquote>
+<hr />
+<h2 id="0-tldr">0. TL;DR<a class="headerlink" href="#0-tldr" title="Permanent link">&para;</a></h2>
+<p>The Big Brother already has something most OSINT repos do not: <strong>24 working keyless engines, a unified result envelope, a registry-driven UI, and a flagship orchestrator</strong>. That is a real product skeleton.</p>
+<p>What it does <strong>not</strong> have is the layer that turns a demo into a daily-driver platform:</p>
+<table>
+<thead>
+<tr>
+<th>Missing layer</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MCP server</strong></td>
+<td>In 2026 the fastest-growing distribution channel for security tooling is agent integration (Claude, Cursor, Codex, local Ollama). Competitors like <code>osint-mcp</code>, <code>OpenOSINT</code>, <code>HexStrike AI</code> are winning stars on exactly this.</td>
+</tr>
+<tr>
+<td><strong>CLI + SDK</strong></td>
+<td>Power users, CI pipelines, and bug-bounty workflows do not want to open a browser.</td>
+</tr>
+<tr>
+<td><strong>Persistence + evidence graph</strong></td>
+<td>Every serious investigation needs cases, timelines, notes, pivots, and export. In-memory-only is a toy constraint.</td>
+</tr>
+<tr>
+<td><strong>Tests + CI + releases</strong></td>
+<td>A security tool with no CI, no lockfile, and one test file is not trusted by contributors.</td>
+</tr>
+<tr>
+<td><strong>Auth, rate limits, SSRF guard</strong></td>
+<td>The current API is open, CORS <code>*</code>, in-memory, and accepts arbitrary URLs. That blocks any hosted/multi-user future.</td>
+</tr>
+<tr>
+<td><strong>Honest evidence model</strong></td>
+<td>"TOP SECRET" labels and unverified mock-like claims actively reduce trust with senior practitioners. Evidence, provenance, and confidence win.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The plan in one sentence:</strong> rebuild the core into a typed, plugin-based engine platform; ship MCP + CLI + API v2; add <strong>116 new tools in 11 packs</strong>; add an evidence graph, monitoring, reports, and an optional local-AI analyst; then relaunch with a credibility-first README, demo, docs site, and a coordinated community launch.</p>
+<p><strong>Target after 18 weeks</strong></p>
+<ul>
+<li><strong>150+ tools</strong> (from 60 indexed / 24 arsenal)</li>
+<li><strong>MCP-native</strong>, <strong>CLI-first</strong>, <strong>Docker one-liner</strong>, <strong>PyPI package</strong></li>
+<li><strong>Persistent cases + evidence graph + PDF/Markdown/STIX export</strong></li>
+<li><strong>Watchlists + scheduled scans + diff alerts</strong></li>
+<li><strong>CI green, coverage &gt; 70 %, signed releases, SBOM</strong></li>
+<li><strong>A launch kit that can realistically reach GitHub Trending</strong></li>
+</ul>
+<hr />
+<h2 id="1-engineering-audit">1. Engineering Audit<a class="headerlink" href="#1-engineering-audit" title="Permanent link">&para;</a></h2>
+<h3 id="11-what-is-genuinely-strong">1.1 What is genuinely strong<a class="headerlink" href="#11-what-is-genuinely-strong" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Keyless-first Arsenal.</strong> <code>the_big_brother/modules/arsenal/</code> is pure-stdlib transport (DoH, manual redirects, bounded bodies) and degrades gracefully. This is the right philosophy and a real differentiator against API-key graveyards like SpiderFoot.</li>
+<li><strong>Unified result envelope.</strong> <code>common.py::envelope()</code> already gives every tool a consistent contract: <code>risk_score</code>, <code>risk_tier</code>, <code>grade</code>, <code>findings</code>, <code>iocs</code>, <code>data</code>, <code>sources</code>. This is the seed of a real platform.</li>
+<li><strong>Registry-driven UI.</strong> <code>arsenal/registry.py</code> drives forms and cards from metadata. Adding a tool needs no HTML edit — excellent foundation for a plugin marketplace.</li>
+<li><strong>Flagship orchestration.</strong> <code>attack_surface</code> already runs six engines in parallel and merges findings. That is the correct product direction: <strong>workflows, not isolated lookups</strong>.</li>
+<li><strong>Breadth of legacy modules.</strong> 36 legacy modules cover identity, breach, crypto, GEOINT, media forensics, and threat intel. The raw material for a graph is already there.</li>
+<li><strong>Visual ambition.</strong> The UI is distinctive and screenshot-friendly — a real asset for GitHub traffic.</li>
+</ol>
+<h3 id="12-what-blocks-growth">1.2 What blocks growth<a class="headerlink" href="#12-what-blocks-growth" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gap</th>
+<th>Evidence in repo</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>No MCP server</strong></td>
+<td>Nothing under <code>the_big_brother/</code> exposes MCP</td>
+<td>Loses the dominant 2026 distribution channel</td>
+<td><code>the_big_brother/mcp/server.py</code> with every tool as an MCP tool</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>No CLI for the platform</strong></td>
+<td><code>__main__.py</code> only launches the legacy username scanner</td>
+<td>Power users cannot script it</td>
+<td><code>bb</code> CLI (Typer + Rich), JSON/JSONL output</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Monolithic API</strong></td>
+<td><code>gui/main.py</code> is 1,078 lines with ~60 hand-written routes and a 300-line <code>elif</code> dispatcher</td>
+<td>Every new tool touches central code; easy to break</td>
+<td>Routers + plugin <code>Tool.run()</code> dispatch</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>No persistence</strong></td>
+<td><code>jobs: dict[str, JobState] = {}</code></td>
+<td>Results vanish on restart; no cases</td>
+<td>SQLite/Postgres + evidence store</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>No auth / rate limits / SSRF guard</strong></td>
+<td><code>allow_origins=["*"]</code>, arbitrary <code>target</code> URLs fetched</td>
+<td>Cannot host safely; abuse risk</td>
+<td>API keys, quotas, egress guard, private-IP block</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Inconsistent result contracts</strong></td>
+<td>Legacy modules return ad-hoc dicts; Arsenal returns envelope</td>
+<td>Graph/report code needs per-module hacks</td>
+<td>Adapter layer + envelope v2 for all</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Tests/CI absent</strong></td>
+<td>One <code>tests/test_arsenal.py</code>; no <code>.github/workflows</code></td>
+<td>Contributors cannot trust changes</td>
+<td>Pytest, Ruff, MyPy, CodeQL, coverage, release workflow</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Fragile packaging</strong></td>
+<td>No lockfile; Playwright pinned only in <code>requirements.txt</code>; Python version claims diverge (<code>&gt;=3.9</code> vs README <code>3.10+</code>)</td>
+<td>Install failures kill first impressions</td>
+<td><code>uv</code>/<code>pip-tools</code> lock, Python <code>&gt;=3.10</code>, extras groups</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Dev Docker in prod</strong></td>
+<td><code>--reload</code>, bind mount <code>.</code></td>
+<td>Unsafe and slow</td>
+<td>Multi-stage prod image, non-root, healthcheck</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Marketing &gt; evidence</strong></td>
+<td>"TOP SECRET // NOFORN", "military-grade", unverified "76 engines" in UI</td>
+<td>Senior users discount the project</td>
+<td>Evidence-first copy; every claim testable</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Legal/ethical ambiguity</strong></td>
+<td>HLR/SIM, hash cracking, face matching, stealer parsing, breach data</td>
+<td>GitHub/community risk; provider ToS risk</td>
+<td>Scope gates, authorized-use flags, lab-only quarantine</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>No docs site</strong></td>
+<td>README only, no changelog</td>
+<td>Poor discoverability/SEO</td>
+<td>MkDocs Material site + recipes + API reference</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>No release discipline</strong></td>
+<td><code>VERSION</code> file, no releases/changelog automation</td>
+<td>No recurring launch moments</td>
+<td>Semantic release + GitHub Releases + changelog</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-trust-safety-risks-to-fix-before-launch">1.3 Trust &amp; safety risks to fix before launch<a class="headerlink" href="#13-trust-safety-risks-to-fix-before-launch" title="Permanent link">&para;</a></h3>
+<p>These are not optional if the goal is a credible, long-lived GitHub project:</p>
+<ul>
+<li><strong>Person-targeting tools</strong> (phone/HLR, face match, voice print, breach lookup) must require an explicit <code>authorized=true</code> flag and display a scope notice.</li>
+<li><strong>Credential-adjacent tools</strong> (hash cracking, stealer logs) must be local-only, rate-limited, and clearly framed as <em>defensive auditing of your own data</em>.</li>
+<li><strong>Network tools</strong> must default to passive; active probes require a second confirmation and respect <code>robots.txt</code> where applicable.</li>
+<li><strong>No provider ToS violations</strong> in default paths. Maintain a <code>sources.yaml</code> registry with auth model, rate limit, ToS URL, and attribution.</li>
+<li><strong>No fabricated results.</strong> If a source is down, return <code>status: degraded</code> with the upstream error — never <code>clean</code>.</li>
+<li><strong>Privacy:</strong> redact secrets/tokens from logs; never persist plaintext passwords; add data-retention controls.</li>
+</ul>
+<h3 id="14-baseline-metrics-to-measure-beforeafter">1.4 Baseline metrics to measure before/after<a class="headerlink" href="#14-baseline-metrics-to-measure-beforeafter" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Current (est.)</th>
+<th>VX.2 target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indexed tools</td>
+<td>60</td>
+<td>150+</td>
+</tr>
+<tr>
+<td>Keyless tools</td>
+<td>24</td>
+<td>90+</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>10 assertions / 1 file</td>
+<td>300+ tests, &gt;70 % coverage</td>
+</tr>
+<tr>
+<td>Time to first result (Docker)</td>
+<td>3–10 min</td>
+<td>&lt; 90 s</td>
+</tr>
+<tr>
+<td>API p95 for keyless tool</td>
+<td>unknown</td>
+<td>&lt; 3 s (cached &lt; 300 ms)</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>none</td>
+<td>required, green</td>
+</tr>
+<tr>
+<td>MCP tools</td>
+<td>0</td>
+<td>150+</td>
+</tr>
+<tr>
+<td>Stars</td>
+<td>~800</td>
+<td>5k+ (stretch)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-positioning">2. Positioning<a class="headerlink" href="#2-positioning" title="Permanent link">&para;</a></h2>
+<h3 id="21-the-one-liner">2.1 The one-liner<a class="headerlink" href="#21-the-one-liner" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>The Big Brother is the keyless-first OSINT &amp; attack-surface platform that plugs into your terminal, your browser, and your AI agent.</strong></p>
+</blockquote>
+<p>Alternative taglines to A/B test:</p>
+<ul>
+<li>"150+ OSINT tools. Zero API keys. One evidence graph. Works with Claude, Cursor, and Ollama."</li>
+<li>"From a domain to a dossier in one command — self-hosted, keyless, agent-native."</li>
+<li>"The open-source OSINT operating system."</li>
+</ul>
+<h3 id="22-who-it-is-for-in-priority-order">2.2 Who it is for (in priority order)<a class="headerlink" href="#22-who-it-is-for-in-priority-order" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Bug-bounty hunters &amp; pentesters</strong> — fast recon, one-click ASM scorecard, CLI piping.</li>
+<li><strong>SOC / CTI analysts</strong> — IOC enrichment, CVE/KEV/EPSS, leak monitoring, reports.</li>
+<li><strong>OSINT investigators &amp; journalists</strong> — identity graph, archives, media forensics, exports.</li>
+<li><strong>Defenders / SMB IT</strong> — external exposure checks, watchlists, hardening quick wins.</li>
+<li><strong>AI builders</strong> — MCP server + SDK to wire OSINT into agents.</li>
+</ol>
+<h3 id="23-competitive-matrix-2026">2.3 Competitive matrix (2026)<a class="headerlink" href="#23-competitive-matrix-2026" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>The Big Brother (target)</th>
+<th>SpiderFoot</th>
+<th>theHarvester</th>
+<th>Sherlock/Maigret</th>
+<th>Amass</th>
+<th>OpenOSINT / osint-mcp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyless default</td>
+<td><strong>Yes, 90+</strong></td>
+<td>Partial</td>
+<td>Partial</td>
+<td>Yes</td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td><strong>Yes, premium</strong></td>
+<td>Basic</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Basic</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td><strong>Yes</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>MCP / agent-native</td>
+<td><strong>Yes, first-class</strong></td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Evidence graph</td>
+<td><strong>Yes</strong></td>
+<td>Partial</td>
+<td>No</td>
+<td>No</td>
+<td>Graph</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>Attack-surface scorecard</td>
+<td><strong>Yes</strong></td>
+<td>Partial</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Case management / reports</td>
+<td><strong>Yes</strong></td>
+<td>Partial</td>
+<td>No</td>
+<td>Dossier</td>
+<td>No</td>
+<td>Reports</td>
+</tr>
+<tr>
+<td>Monitoring / diff alerts</td>
+<td><strong>Yes</strong></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Maintained in 2026</td>
+<td><strong>Yes</strong></td>
+<td>Slow</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Visual polish</td>
+<td><strong>Best-in-class</strong></td>
+<td>Dated</td>
+<td>CLI</td>
+<td>CLI</td>
+<td>CLI</td>
+<td>Basic</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wedge:</strong> <em>the only project that combines a beautiful self-hosted console, keyless breadth, an evidence graph, and a first-class MCP server.</em></p>
+<h3 id="24-product-principles">2.4 Product principles<a class="headerlink" href="#24-product-principles" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Keyless first, BYOK second.</strong> Every core workflow must work with zero keys.</li>
+<li><strong>Evidence over adjectives.</strong> Every claim links to a source, timestamp, and raw payload.</li>
+<li><strong>No false all-clear.</strong> <code>degraded</code> is a first-class status.</li>
+<li><strong>Agent-native, not agent-dependent.</strong> Works with no LLM; gets better with one.</li>
+<li><strong>Local-first &amp; private.</strong> Self-host by default; no telemetry without opt-in.</li>
+<li><strong>Authorized-use by design.</strong> Scope gates on person-targeting tools.</li>
+<li><strong>Beautiful by default.</strong> The UI is part of the product, not an afterthought.</li>
+<li><strong>Composable.</strong> Every tool is callable from CLI, API, Python, and MCP with the same contract.</li>
+</ol>
+<hr />
+<h2 id="3-target-architecture-vx2">3. Target Architecture (VX.2)<a class="headerlink" href="#3-target-architecture-vx2" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>┌──────────────────────────────────────────────────────────────────────────────┐
+│                              CLIENTS                                        │
+│  Web Console (Vite/React)   CLI (`bb`)   Python SDK   MCP   REST/OpenAPI     │
+└───────────────────────────────┬──────────────────────────────────────────────┘
+                                │
+┌───────────────────────────────▼──────────────────────────────────────────────┐
+│                         API GATEWAY (FastAPI)                                │
+│  auth · quotas · validation · SSRF guard · idempotency · OpenAPI · events     │
+└───────────────────────────────┬──────────────────────────────────────────────┘
+                                │
+┌───────────────────────────────▼──────────────────────────────────────────────┐
+│                         CORE RUNTIME                                         │
+│  ToolRegistry · ToolContext · Orchestrator (DAG) · Cache · RateGovernor      │
+│  SourceHealth · RiskEngine · EntityResolver · EvidenceGraph · Reporter        │
+└───────────────────────────────┬──────────────────────────────────────────────┘
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+┌───────────────┐      ┌────────────────┐      ┌──────────────────┐
+│  10 TOOL PACKS │      │  STORAGE       │      │  INTEGRATIONS     │
+│  150+ plugins  │      │ SQLite/Postgres│      │ Slack/Telegram    │
+│  keyless+BYOK  │      │ Redis cache    │      │ Webhooks/Email    │
+└───────────────┘      │ Evidence store │      │ STIX/MISP/SIEM    │
+                       └────────────────┘      └──────────────────┘
+</code></pre></div>
+<h3 id="31-package-layout-target">3.1 Package layout (target)<a class="headerlink" href="#31-package-layout-target" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>the_big_brother/
+├── core/
+│   ├── models.py          # ToolSpec, ResultEnvelope, Finding, IOC, Evidence
+│   ├── registry.py        # decorator + entry-point plugin discovery
+│   ├── context.py         # ToolContext (http, cache, limits, logger)
+│   ├── orchestrator.py    # DAG runner, budgets, parallelism
+│   ├── risk.py            # explainable scoring v2
+│   ├── entities.py        # entity extraction + resolution
+│   ├── evidence.py        # graph store + queries
+│   ├── cache.py           # Redis/memory, ETag, TTL
+│   ├── ratelimit.py       # per-source token buckets
+│   ├── egress.py          # SSRF/private-IP/redirect guard
+│   ├── sources.py         # source registry + health
+│   └── reporting.py       # JSON/MD/HTML/PDF/STIX/MISP
+├── tools/
+│   ├── identity/          # username, email, phone, github, dossier
+│   ├── network/           # dns, subdomains, takeover, asn, ports
+│   ├── web/               # http, js, api, graphql, cms
+│   ├── cloud/             # buckets, firebase, k8s, docker
+│   ├── threat/            # cve, ioc, malware, ransomware
+│   ├── appsec/            # deps, sbom, secrets, iac, ci
+│   ├── blockchain/        # evm, sol, btc, sanctions
+│   ├── geoint/            # exif, media, maps, flights, ships
+│   ├── social/            # bsky, reddit, discord, telegram, hn
+│   ├── defensive/         # watchlists, canaries, monitoring
+│   └── ai/                # planner, summarizer, prompt-injection
+├── api/
+│   ├── app.py             # create_app()
+│   ├── routers/           # tools, cases, scans, reports, watchlists
+│   ├── auth.py
+│   └── deps.py
+├── cli/
+│   └── main.py            # `bb`
+├── mcp/
+│   └── server.py          # stdio + streamable HTTP
+├── sdk/
+│   └── client.py          # Python client
+├── web/                   # Vite + React + TS + Tailwind + shadcn/ui
+├── resources/
+│   ├── sources.yaml
+│   ├── tools/*.yaml       # declarative tool manifests
+│   └── data.json
+└── legacy/                # quarantined old modules, adapted
+</code></pre></div>
+<h3 id="32-core-contracts-sketch">3.2 Core contracts (sketch)<a class="headerlink" href="#32-core-contracts-sketch" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ToolSpec</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">pack</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">InputField</span><span class="p">]</span>
+    <span class="n">outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"passive"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">]</span>
+    <span class="n">auth</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"byok"</span><span class="p">,</span> <span class="s2">"account"</span><span class="p">]</span>
+    <span class="n">risk</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"low"</span><span class="p">,</span> <span class="s2">"medium"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">]</span>
+    <span class="n">cache_ttl</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span>
+    <span class="n">rate_limit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">requires_authorization</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ToolContext</span><span class="p">:</span>
+    <span class="n">http</span><span class="p">:</span> <span class="n">AsyncClient</span>
+    <span class="n">cache</span><span class="p">:</span> <span class="n">Cache</span>
+    <span class="n">limits</span><span class="p">:</span> <span class="n">RateGovernor</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span>
+    <span class="n">evidence</span><span class="p">:</span> <span class="n">EvidenceSink</span>
+    <span class="n">secrets</span><span class="p">:</span> <span class="n">SecretProvider</span>
+    <span class="n">authorized</span><span class="p">:</span> <span class="nb">bool</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Tool</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">ToolSpec</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">ToolContext</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultEnvelope</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ResultEnvelope</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"success"</span><span class="p">,</span> <span class="s2">"degraded"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">]</span>
+    <span class="n">tool</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">target</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">generated_at</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="n">elapsed_ms</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">risk</span><span class="p">:</span> <span class="n">Risk</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">findings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]</span>
+    <span class="n">iocs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">IOC</span><span class="p">]</span>
+    <span class="n">entities</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Entity</span><span class="p">]</span>
+    <span class="n">evidence</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Evidence</span><span class="p">]</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SourceRef</span><span class="p">]</span>
+    <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span>
+    <span class="n">error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+<h3 id="33-api-v2-surface">3.3 API v2 surface<a class="headerlink" href="#33-api-v2-surface" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>GET    /api/v2/tools                    # registry + JSON schema
+POST   /api/v2/tools/{id}/run           # run one tool
+POST   /api/v2/scans                    # orchestrated scan (DAG)
+GET    /api/v2/scans/{id}               # status + events
+GET    /api/v2/scans/{id}/stream        # SSE
+POST   /api/v2/cases                    # create case
+GET    /api/v2/cases/{id}/graph         # evidence graph
+POST   /api/v2/cases/{id}/report        # md/html/pdf/stix/misp
+GET    /api/v2/watchlists               # CRUD + history
+POST   /api/v2/watchlists/{id}/run      # trigger + diff
+GET    /api/v2/sources/health           # source status
+GET    /api/v2/openapi.json             # typed spec
+</code></pre></div>
+<h3 id="34-mcp-surface">3.4 MCP surface<a class="headerlink" href="#34-mcp-surface" title="Permanent link">&para;</a></h3>
+<p>Expose every tool plus high-level workflows:</p>
+<ul>
+<li><code>list_tools</code>, <code>describe_tool</code>, <code>run_tool</code></li>
+<li><code>investigate_domain</code>, <code>investigate_ip</code>, <code>investigate_email</code>, <code>investigate_username</code>, <code>investigate_person</code></li>
+<li><code>attack_surface_scorecard</code>, <code>find_origin</code>, <code>enumerate_subdomains</code></li>
+<li><code>enrich_ioc</code>, <code>lookup_cve</code>, <code>map_to_attack</code></li>
+<li><code>create_case</code>, <code>add_evidence</code>, <code>get_case_graph</code>, <code>generate_report</code></li>
+<li><code>watch_domain</code>, <code>diff_since</code></li>
+</ul>
+<p>Transport: stdio (default) + streamable HTTP. Publish to the MCP registry and PyPI.</p>
+<hr />
+<h2 id="4-new-logic-systems-the-brain">4. New Logic Systems (the brain)<a class="headerlink" href="#4-new-logic-systems-the-brain" title="Permanent link">&para;</a></h2>
+<h3 id="41-plugin-registry-v2">4.1 Plugin registry v2<a class="headerlink" href="#41-plugin-registry-v2" title="Permanent link">&para;</a></h3>
+<p>Decorator + entry points + YAML manifests. A tool becomes a folder with <code>spec.yaml</code> and <code>tool.py</code>; <code>bb tools list</code> discovers it. No central <code>elif</code> chain.</p>
+<h3 id="42-result-envelope-v2">4.2 Result envelope v2<a class="headerlink" href="#42-result-envelope-v2" title="Permanent link">&para;</a></h3>
+<p>Adds <code>confidence</code>, <code>provenance</code>, <code>entities</code>, <code>evidence</code>, <code>source_health</code>, and <code>partial</code> status. All legacy modules are wrapped by adapters so the graph and reporter work uniformly.</p>
+<h3 id="43-source-health-fallback-chains">4.3 Source health &amp; fallback chains<a class="headerlink" href="#43-source-health-fallback-chains" title="Permanent link">&para;</a></h3>
+<p>Every external source has a health record (success rate, p95, last error). Tools declare fallback chains, e.g. DNS: Cloudflare → Google → system. UI shows a <strong>Source Health</strong> board. If all fail: <code>degraded</code>, never <code>clean</code>.</p>
+<h3 id="44-cache-rate-governor">4.4 Cache + rate governor<a class="headerlink" href="#44-cache-rate-governor" title="Permanent link">&para;</a></h3>
+<p>Redis (or in-memory) with per-tool TTL, ETag/If-None-Match, stale-while-revalidate. Per-host token buckets derived from each provider's published limits. A global scan budget prevents runaway fan-out.</p>
+<h3 id="45-egress-guard-ssrf-protection">4.5 Egress guard / SSRF protection<a class="headerlink" href="#45-egress-guard-ssrf-protection" title="Permanent link">&para;</a></h3>
+<p>Resolve hostnames before connect; block private, loopback, link-local, multicast, and metadata ranges; re-check every redirect; cap body size and redirects; deny non-HTTP schemes. This is mandatory before any hosted deployment.</p>
+<h3 id="46-orchestration-dag">4.6 Orchestration DAG<a class="headerlink" href="#46-orchestration-dag" title="Permanent link">&para;</a></h3>
+<p>Replace <code>asyncio.gather</code> blocks with a declarative DAG:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">full_domain_audit</span>
+<span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">dns</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> tool</span><span class="p">:</span><span class="w"> </span><span class="nv">dns_intel</span><span class="p p-Indicator">,</span><span class="nt"> input</span><span class="p">:</span><span class="w"> </span><span class="s">"$target"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">ct</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">{</span><span class="nt"> tool</span><span class="p">:</span><span class="w"> </span><span class="nv">cert_transparency</span><span class="p p-Indicator">,</span><span class="nt"> input</span><span class="p">:</span><span class="w"> </span><span class="s">"$target"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">http:{ tool</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http_audit, input</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"$target"</span><span class="err">,</span><span class="w"> </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dns</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="err">}</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">score:{ tool</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">risk_engine, needs</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dns</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ct</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">http</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="err">}</span>
+</code></pre></div>
+<p>Supports <code>needs</code>, <code>when</code>, <code>retry</code>, <code>timeout</code>, <code>budget</code>, and emits SSE events.</p>
+<h3 id="47-evidence-graph-entity-resolution">4.7 Evidence graph &amp; entity resolution<a class="headerlink" href="#47-evidence-graph-entity-resolution" title="Permanent link">&para;</a></h3>
+<p>Every result emits typed entities (<code>domain</code>, <code>ip</code>, <code>email</code>, <code>username</code>, <code>wallet</code>, <code>certificate</code>, <code>cve</code>, <code>phone</code>, <code>org</code>) and relations (<code>resolves_to</code>, <code>issued_by</code>, <code>mentions</code>, <code>owns</code>, <code>linked_to</code>). Store in SQLite/Kuzu/Neo4j. UI renders the graph and auto-suggests pivots.</p>
+<h3 id="48-risk-engine-v2-explainable">4.8 Risk engine v2 (explainable)<a class="headerlink" href="#48-risk-engine-v2-explainable" title="Permanent link">&para;</a></h3>
+<p>Replace ad-hoc sums with a transparent model:</p>
+<div class="highlight"><pre><span></span><code>risk = 100 * (1 - Π(1 - w_i * s_i))
+</code></pre></div>
+<ul>
+<li><code>s_i</code> = normalized signal strength (0–1)</li>
+<li><code>w_i</code> = category weight (exposure, credential, threat, hygiene)</li>
+<li>Every point shows its contributor and evidence link.</li>
+<li>Grades map to actionable SLAs (e.g. F = fix within 24 h).</li>
+</ul>
+<h3 id="49-watchlist-diff-engine">4.9 Watchlist &amp; diff engine<a class="headerlink" href="#49-watchlist-diff-engine" title="Permanent link">&para;</a></h3>
+<p>Schedule any tool/DAG (hourly → weekly). Store snapshots; diff structured JSON; alert on new subdomains, certs, open ports, CVEs, breach hits, or score changes. Channels: email, Slack, Discord, Telegram, webhook, RSS.</p>
+<h3 id="410-report-engine">4.10 Report engine<a class="headerlink" href="#410-report-engine" title="Permanent link">&para;</a></h3>
+<p>One evidence model → many outputs: Markdown, HTML, PDF (WeasyPrint), JSON, CSV, STIX 2.1, MISP, SARIF (for code findings). Branded templates, executive summary, appendix, SHA-256 chain-of-custody seal.</p>
+<h3 id="411-agent-planner-optional-local-first">4.11 Agent planner (optional, local-first)<a class="headerlink" href="#411-agent-planner-optional-local-first" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Provider abstraction: Ollama (default local), OpenAI-compatible, Anthropic.</li>
+<li>Planner sees <code>list_tools</code> + schemas, emits a DAG, executes via orchestrator, then summarizes <strong>only from tool outputs</strong> with citations.</li>
+<li>Prompt-injection defense: treat all scraped content as untrusted; strip instructions; never let page content choose tools.</li>
+<li>"Explain this result" and "what should I pivot to?" actions in the UI.</li>
+</ul>
+<h3 id="412-byok-vault">4.12 BYOK vault<a class="headerlink" href="#412-byok-vault" title="Permanent link">&para;</a></h3>
+<p>Encrypted local store (Fernet/OS keyring) for optional keys: Shodan, VirusTotal, Censys, HIBP, GitHub, AbuseIPDB, GreyNoise, SecurityTrails. Never logged; masked in UI.</p>
+<h3 id="413-auth-rbac-audit">4.13 Auth, RBAC, audit<a class="headerlink" href="#413-auth-rbac-audit" title="Permanent link">&para;</a></h3>
+<p>API keys + optional OIDC; roles <code>viewer/analyst/admin</code>; per-key quotas; audit log of every tool run (who, what, when, target hash). Required for any hosted demo.</p>
+<hr />
+<h2 id="5-tool-expansion-plan">5. Tool Expansion Plan<a class="headerlink" href="#5-tool-expansion-plan" title="Permanent link">&para;</a></h2>
+<p>Full catalog: <a href="../TOOL_CATALOG_VX2/"><code>TOOL_CATALOG_VX2.md</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Pack</th>
+<th style="text-align: right;">Tools</th>
+<th>Headline additions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Identity &amp; People</strong></td>
+<td style="text-align: right;">15</td>
+<td>Username enumerator (500+ sites), email account map, GitHub/GitLab identity, person dossier, phone intel, sanctions/PEP</td>
+</tr>
+<tr>
+<td><strong>Email &amp; Credentials</strong></td>
+<td style="text-align: right;">12</td>
+<td>Email auth audit, PGP/WKD, breach catalog, credential-reuse risk, phishing email analyzer</td>
+</tr>
+<tr>
+<td><strong>Network &amp; DNS</strong></td>
+<td style="text-align: right;">19</td>
+<td>Subdomain enum, DNS history, ASN/BGP, port scan, favicon/JARM, RPKI, brand monitor</td>
+</tr>
+<tr>
+<td><strong>Web &amp; AppSec</strong></td>
+<td style="text-align: right;">21</td>
+<td>JS recon, source-map hunter, OpenAPI audit, OAuth/SAML audit, CMS audit, CI/CD posture</td>
+</tr>
+<tr>
+<td><strong>Cloud &amp; Exposure</strong></td>
+<td style="text-align: right;">13</td>
+<td>Firebase/Supabase, K8s/Docker/Elasticsearch/Redis exposure, cloud asset inventory</td>
+</tr>
+<tr>
+<td><strong>Threat Intel &amp; Malware</strong></td>
+<td style="text-align: right;">23</td>
+<td>CVE exploit radar, URLhaus/ThreatFox, VirusTotal/Shodan/Censys BYOK, YARA, PE/ELF/Office/PDF analysis, STIX/MISP</td>
+</tr>
+<tr>
+<td><strong>Blockchain</strong></td>
+<td style="text-align: right;">9</td>
+<td>Multi-chain trace, sanctions screen, token security, wallet clustering, exchange attribution</td>
+</tr>
+<tr>
+<td><strong>GEOINT &amp; Media</strong></td>
+<td style="text-align: right;">15</td>
+<td>Image forensics, deepfake detect, OCR, shadow/sun solver, Overpass, AIS ships, satellite</td>
+</tr>
+<tr>
+<td><strong>Social &amp; Code</strong></td>
+<td style="text-align: right;">12</td>
+<td>Mastodon, Hacker News, GitHub code/secret search, repo anomaly, YouTube</td>
+</tr>
+<tr>
+<td><strong>AI &amp; Agent</strong></td>
+<td style="text-align: right;">8</td>
+<td>MCP, planner, grounded summarizer, prompt-injection scanner, shadow-AI discovery</td>
+</tr>
+<tr>
+<td><strong>Defensive &amp; Monitoring</strong></td>
+<td style="text-align: right;">11</td>
+<td>Watchlists, diff alerts, canaries, asset inventory, risk trends, SIEM export</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>158</strong></td>
+<td><strong>116 new + 42 ported/upgraded</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-priority-tiers">5.1 Priority tiers<a class="headerlink" href="#51-priority-tiers" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>P0 (ship in VX.2, weeks 1–10):</strong> MCP, CLI, plugin core, subdomain enum, DNS history, email auth, username enum, email account map, GitHub identity, CVE exploit radar, IOC enrichment upgrade, JS recon, OpenAPI audit, dependency/SBOM, cloud exposure, watchlists, reports, evidence graph.</li>
+<li><strong>P1 (VX.2.x, weeks 11–18):</strong> blockchain pack, GEOINT pack, malware static analysis, OAuth/SAML, CI/CD posture, agent planner, PDF/STIX exports.</li>
+<li><strong>P2 (VX.3):</strong> deepfake/face/voice, satellite/AIS, social scrapers with ToS review, enterprise RBAC/OIDC, hosted multi-tenant.</li>
+</ul>
+<h3 id="52-tool-quality-bar-definition-of-done">5.2 Tool quality bar (definition of done)<a class="headerlink" href="#52-tool-quality-bar-definition-of-done" title="Permanent link">&para;</a></h3>
+<p>Every new tool must ship with:</p>
+<ol>
+<li><code>spec.yaml</code> (inputs, mode, auth, risk, tags, sample).</li>
+<li><code>run()</code> returning envelope v2.</li>
+<li>3+ unit tests with recorded HTTP fixtures.</li>
+<li>Graceful <code>degraded</code> path when upstream fails.</li>
+<li>Source entry in <code>sources.yaml</code> with ToS + rate limit.</li>
+<li>UI auto-render (no custom HTML).</li>
+<li>CLI + MCP exposure for free.</li>
+<li>One docs page + one example command.</li>
+</ol>
+<hr />
+<h2 id="6-roadmap-phases">6. Roadmap &amp; Phases<a class="headerlink" href="#6-roadmap-phases" title="Permanent link">&para;</a></h2>
+<h3 id="phase-0-credibility-safety-week-01">Phase 0 — Credibility &amp; Safety (Week 0–1)<a class="headerlink" href="#phase-0-credibility-safety-week-01" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> make the repo trustworthy before asking for attention.</p>
+<ul>
+<li>[ ] Add <code>ruff</code>, <code>mypy</code>, <code>pytest</code>, <code>pytest-asyncio</code>, <code>pytest-cov</code>, <code>respx</code>.</li>
+<li>[ ] Add CI: lint, type-check, tests, coverage gate, Docker build.</li>
+<li>[ ] Add <code>uv.lock</code>; set Python <code>&gt;=3.10</code>; split deps into <code>[server]</code>, <code>[cli]</code>, <code>[mcp]</code>, <code>[media]</code>.</li>
+<li>[ ] Add <code>SECURITY.md</code> threat model, <code>CODEOWNERS</code>, <code>CHANGELOG.md</code>, issue templates.</li>
+<li>[ ] Add egress guard + private-IP block + body/redirect caps.</li>
+<li>[ ] Add <code>authorized=true</code> gate to person-targeting tools.</li>
+<li>[ ] Replace "TOP SECRET" UI labels with evidence-first labels (keep the aesthetic, drop the false classification).</li>
+<li>[ ] Fix <code>docker-compose</code> (no <code>--reload</code>, non-root, healthcheck) and add <code>docker-compose.prod.yml</code>.</li>
+</ul>
+<p><strong>Exit:</strong> <code>pytest</code> green in CI, Docker boots in &lt; 90 s, no open SSRF, safety gates documented.</p>
+<h3 id="phase-1-platform-core-week-25">Phase 1 — Platform Core (Week 2–5)<a class="headerlink" href="#phase-1-platform-core-week-25" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> one runtime, three interfaces.</p>
+<ul>
+<li>[ ] Implement <code>core/models.py</code>, <code>core/registry.py</code>, <code>core/context.py</code>, <code>core/cache.py</code>, <code>core/ratelimit.py</code>, <code>core/egress.py</code>.</li>
+<li>[ ] Port all 24 Arsenal tools to the plugin protocol (behavior preserved).</li>
+<li>[ ] Add adapters for the 36 legacy modules.</li>
+<li>[ ] Build <code>api/v2</code> routers; keep <code>/api/arsenal/*</code> as a compatibility shim.</li>
+<li>[ ] Ship <code>bb</code> CLI: <code>bb tools</code>, <code>bb run</code>, <code>bb scan</code>, <code>bb case</code>, <code>bb report</code>.</li>
+<li>[ ] Ship Python SDK client.</li>
+<li>[ ] Ship MCP server (stdio + HTTP) with all tools and <code>investigate_*</code> workflows.</li>
+<li>[ ] Publish to PyPI (<code>the-big-brother</code>), Docker Hub/GHCR.</li>
+<li>[ ] Add OpenAPI docs + examples.</li>
+</ul>
+<p><strong>Exit:</strong> <code>pip install the-big-brother &amp;&amp; bb run dns_intel example.com</code> works; MCP connects in Claude/Cursor; API v2 documented.</p>
+<h3 id="phase-2-evidence-reports-monitoring-week-69">Phase 2 — Evidence, Reports, Monitoring (Week 6–9)<a class="headerlink" href="#phase-2-evidence-reports-monitoring-week-69" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> turn lookups into investigations.</p>
+<ul>
+<li>[ ] SQLite schema for cases, runs, entities, edges, evidence, watchlists.</li>
+<li>[ ] Evidence graph store + <code>/cases/{id}/graph</code>.</li>
+<li>[ ] Entity extraction/resolution across all tools.</li>
+<li>[ ] Risk engine v2 with contributor breakdown.</li>
+<li>[ ] Report engine: MD/HTML/PDF/JSON/CSV/STIX.</li>
+<li>[ ] Watchlists + scheduler + diff engine + alerts (email/webhook/Slack/Telegram).</li>
+<li>[ ] SSE scan stream + job progress.</li>
+<li>[ ] Redis cache + source health dashboard.</li>
+</ul>
+<p><strong>Exit:</strong> A user can run a scan, open a case, see a graph, schedule monitoring, and export a PDF.</p>
+<h3 id="phase-3-tool-explosion-week-814-parallel">Phase 3 — Tool Explosion (Week 8–14, parallel)<a class="headerlink" href="#phase-3-tool-explosion-week-814-parallel" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> 116 new tools, 90+ keyless.</p>
+<p>Ship P0/P1 packs in this order: Network → Identity → Web/AppSec → Cloud → Threat → Defensive → Blockchain → GEOINT → Social → AI. Each pack has its own milestone and tests.</p>
+<p><strong>Exit:</strong> 150+ registered tools, 90+ keyless, all with tests and docs.</p>
+<h3 id="phase-4-frontend-ux-week-1015">Phase 4 — Frontend &amp; UX (Week 10–15)<a class="headerlink" href="#phase-4-frontend-ux-week-1015" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> a console that converts visitors into users.</p>
+<ul>
+<li>[ ] New <code>web/</code> app: Vite + React + TS + Tailwind + shadcn/ui.</li>
+<li>[ ] Layouts: Command Center, Tools, Case Workspace, Graph, Watchlists, Sources, Reports, Settings.</li>
+<li>[ ] Command palette (<code>⌘K</code>), global target input with type detection, recent runs.</li>
+<li>[ ] Tool catalog with filters (pack, mode, keyless, risk) and instant forms from schema.</li>
+<li>[ ] Result view: summary, risk ring, findings, entities, IOCs, evidence, raw JSON, pivots.</li>
+<li>[ ] Graph canvas (Cytoscape) + map (MapLibre) + timeline.</li>
+<li>[ ] Dark/light, mobile/PWA, keyboard-first.</li>
+<li>[ ] Keep the current UI as <code>/legacy</code> during migration.</li>
+</ul>
+<p><strong>Exit:</strong> Lighthouse &gt; 90, mobile usable, every tool runnable in ≤ 3 clicks.</p>
+<h3 id="phase-5-agent-intelligence-week-1418">Phase 5 — Agent &amp; Intelligence (Week 14–18)<a class="headerlink" href="#phase-5-agent-intelligence-week-1418" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> the "wow" layer.</p>
+<ul>
+<li>[ ] Ollama/OpenAI/Anthropic provider abstraction.</li>
+<li>[ ] Planner → DAG → executor → grounded summary with citations.</li>
+<li>[ ] <code>investigate &lt;target&gt;</code> natural-language workflow in CLI + web + MCP.</li>
+<li>[ ] Prompt-injection scanner for scraped content.</li>
+<li>[ ] "Explain / pivot / report" actions on every result.</li>
+<li>[ ] Optional AI red-team pack (LLM endpoint audit).</li>
+</ul>
+<p><strong>Exit:</strong> Local agent investigates a domain end-to-end and produces a cited report without cloud keys.</p>
+<h3 id="phase-6-scale-community-week-1624">Phase 6 — Scale &amp; Community (Week 16–24)<a class="headerlink" href="#phase-6-scale-community-week-1624" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Helm chart, Terraform module, one-click deploy buttons.</li>
+<li>[ ] Hosted read-only demo with quotas.</li>
+<li>[ ] Plugin marketplace + <code>bb plugin install</code>.</li>
+<li>[ ] Benchmark suite + public leaderboard of source reliability.</li>
+<li>[ ] Contributor program, good-first-issues, monthly releases.</li>
+<li>[ ] VX.3 <code>ORACLE</code> release.</li>
+</ul>
+<hr />
+<h2 id="7-frontend-plan-detail">7. Frontend Plan (detail)<a class="headerlink" href="#7-frontend-plan-detail" title="Permanent link">&para;</a></h2>
+<p><strong>VX.2:</strong> keep the current visual DNA (obsidian, champagne/jade, mono telemetry) but rebuild in React for maintainability.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Purpose</th>
+<th>Key components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command Center</td>
+<td>Overview, vitals, recent runs, threat wire</td>
+<td>Hero, stat cards, activity feed, quick launch</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Browse/run 150+ tools</td>
+<td>Pack filters, search, schema forms, favorites</td>
+</tr>
+<tr>
+<td>Case Workspace</td>
+<td>Investigation home</td>
+<td>Entities, evidence, timeline, notes, graph, report</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Relationship canvas</td>
+<td>Cytoscape, layouts, filters, pivot menu</td>
+</tr>
+<tr>
+<td>Watchlists</td>
+<td>Monitoring</td>
+<td>Schedules, diffs, alert channels, history</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>Reliability</td>
+<td>Health, latency, error rates, ToS</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Export center</td>
+<td>Templates, preview, download, share link</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Keys, auth, retention, theme</td>
+<td>BYOK vault, API keys, audit log</td>
+</tr>
+</tbody>
+</table>
+<p>UX rules: one global target bar; every result has "pivot", "add to case", "export"; never show a dead end; empty states teach the next step.</p>
+<hr />
+<h2 id="8-github-growth-plan-summary">8. GitHub Growth Plan (summary)<a class="headerlink" href="#8-github-growth-plan-summary" title="Permanent link">&para;</a></h2>
+<p>Full playbook: <a href="./LAUNCH_PLAYBOOK.md"><code>LAUNCH_PLAYBOOK.md</code></a>.</p>
+<p>The short version:</p>
+<ol>
+<li><strong>Repo is the landing page.</strong> One-line pitch, demo GIF above the fold, 60-second quickstart, real screenshots, comparison table, legal section, star CTA.</li>
+<li><strong>Ship the MCP server early.</strong> Submit to MCP registries and awesome-MCP lists; publish "Use The Big Brother from Claude/Cursor" tutorials.</li>
+<li><strong>Win the comparison keywords.</strong> Publish honest pages: "vs SpiderFoot", "vs theHarvester", "vs Sherlock", "SpiderFoot alternative", "keyless OSINT".</li>
+<li><strong>Docs site</strong> (MkDocs Material) with recipes and an API reference — ranks in search and feeds AI answers.</li>
+<li><strong>Coordinated launch week:</strong> Show HN, r/OSINT, r/cybersecurity, r/netsec, r/selfhosted, r/Python, Product Hunt, X/Bluesky/LinkedIn, dev.to — same day, founder present in comments.</li>
+<li><strong>Awesome lists:</strong> <code>awesome-osint</code>, <code>awesome-security</code>, <code>awesome-selfhosted</code>, <code>awesome-mcp-servers</code>, <code>awesome-pentest</code>.</li>
+<li><strong>Recurring releases:</strong> monthly, with a changelog and a demo GIF. Each release is a new launch moment.</li>
+<li><strong>Community:</strong> Discussions, good-first-issues, contributor shoutouts, public roadmap.</li>
+<li><strong>Credibility signals:</strong> CI badge, coverage, OpenSSF Scorecard, signed releases, SBOM, security policy.</li>
+<li><strong>Measure:</strong> GitHub Traffic → referrers; PyPI downloads; MCP installs; weekly active cases.</li>
+</ol>
+<hr />
+<h2 id="9-metrics">9. Metrics<a class="headerlink" href="#9-metrics" title="Permanent link">&para;</a></h2>
+<p><strong>North star:</strong> weekly <em>investigations completed</em> (a scan/case that produces a report), not stars.</p>
+<table>
+<thead>
+<tr>
+<th>Funnel</th>
+<th>Metric</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover</td>
+<td>repo views, referrers</td>
+<td>50k/mo</td>
+</tr>
+<tr>
+<td>Try</td>
+<td>Docker pulls + PyPI installs</td>
+<td>10k/mo</td>
+</tr>
+<tr>
+<td>Activate</td>
+<td>first successful tool run</td>
+<td>60 % of installs</td>
+</tr>
+<tr>
+<td>Retain</td>
+<td>weekly returning users</td>
+<td>25 %</td>
+</tr>
+<tr>
+<td>Expand</td>
+<td>MCP/agent installs</td>
+<td>2k/mo</td>
+</tr>
+<tr>
+<td>Community</td>
+<td>contributors / month</td>
+<td>10+</td>
+</tr>
+</tbody>
+</table>
+<p>Guardrails: p95 latency, error rate, source degradation rate, abuse reports, security findings.</p>
+<hr />
+<h2 id="10-risks-mitigations">10. Risks &amp; Mitigations<a class="headerlink" href="#10-risks-mitigations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope creep across 150 tools</td>
+<td>High</td>
+<td>High</td>
+<td>Pack-based milestones, definition of done, P0 only for VX.2</td>
+</tr>
+<tr>
+<td>Upstream APIs break/rate-limit</td>
+<td>High</td>
+<td>Medium</td>
+<td>Source health, fallbacks, caching, degraded status</td>
+</tr>
+<tr>
+<td>Legal/ToS complaints</td>
+<td>Medium</td>
+<td>High</td>
+<td>Authorized-use gates, source registry, passive defaults, takedown process</td>
+</tr>
+<tr>
+<td>Security vuln in the app</td>
+<td>Medium</td>
+<td>High</td>
+<td>SSRF guard, auth, dependency scanning, pen-test before hosted demo</td>
+</tr>
+<tr>
+<td>Solo-maintainer burnout</td>
+<td>High</td>
+<td>High</td>
+<td>Template-driven tools, codegen, contributors, narrow MVP</td>
+</tr>
+<tr>
+<td>"Just another OSINT list" perception</td>
+<td>Medium</td>
+<td>High</td>
+<td>MCP + graph + monitoring + polish; ship workflows, not lists</td>
+</tr>
+<tr>
+<td>GitHub policy flags</td>
+<td>Low</td>
+<td>High</td>
+<td>Remove surveillance/abuse framing; keep defensive/authorized language</td>
+</tr>
+<tr>
+<td>UI rewrite delays launch</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Keep legacy UI; ship React incrementally behind a flag</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-first-10-actions-this-week">11. First 10 Actions (this week)<a class="headerlink" href="#11-first-10-actions-this-week" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>git init</code> + push a clean history; add branch protection.</li>
+<li>Add <code>.github/workflows/ci.yml</code> (ruff, mypy, pytest, docker build).</li>
+<li>Add <code>core/models.py</code> + <code>core/registry.py</code> and port <code>dns_intel</code> as the reference plugin.</li>
+<li>Add <code>bb</code> CLI skeleton with <code>bb tools</code> and <code>bb run dns_intel</code>.</li>
+<li>Add <code>mcp/server.py</code> exposing the existing 24 tools.</li>
+<li>Add egress guard and wire it into <code>common.http_request</code>.</li>
+<li>Add <code>sources.yaml</code> for the 24 Arsenal sources.</li>
+<li>Rewrite README hero: one-liner, GIF, 60-second quickstart, MCP section.</li>
+<li>Create <code>docs/</code> site skeleton + 5 recipes.</li>
+<li>Tag <code>v10.2.0-alpha.1</code> and publish a PyPI pre-release.</li>
+</ol>
+<hr />
+<h2 id="appendix-a-file-level-work-breakdown-first-sprint">Appendix A — File-level work breakdown (first sprint)<a class="headerlink" href="#appendix-a-file-level-work-breakdown-first-sprint" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>version <code>11.0.0a1</code>, Python <code>&gt;=3.10</code>, extras, entry points <code>bb</code>, <code>the-big-brother-mcp</code></td>
+</tr>
+<tr>
+<td><code>the_big_brother/core/models.py</code></td>
+<td>New: ToolSpec, envelope v2, Finding, IOC, Entity, Evidence</td>
+</tr>
+<tr>
+<td><code>the_big_brother/core/registry.py</code></td>
+<td>New: decorator + discovery + YAML manifests</td>
+</tr>
+<tr>
+<td><code>the_big_brother/core/context.py</code></td>
+<td>New: http/cache/limits/logger/evidence</td>
+</tr>
+<tr>
+<td><code>the_big_brother/core/egress.py</code></td>
+<td>New: SSRF guard</td>
+</tr>
+<tr>
+<td><code>the_big_brother/tools/network/dns_intel.py</code></td>
+<td>Port of Arsenal DNS as reference plugin</td>
+</tr>
+<tr>
+<td><code>the_big_brother/api/app.py</code></td>
+<td>New <code>create_app()</code>; mount v2 + legacy</td>
+</tr>
+<tr>
+<td><code>the_big_brother/api/routers/tools.py</code></td>
+<td>New: list/describe/run</td>
+</tr>
+<tr>
+<td><code>the_big_brother/cli/main.py</code></td>
+<td>New: Typer CLI</td>
+</tr>
+<tr>
+<td><code>the_big_brother/mcp/server.py</code></td>
+<td>New: MCP stdio/HTTP</td>
+</tr>
+<tr>
+<td><code>the_big_brother/sdk/client.py</code></td>
+<td>New: Python client</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_registry.py</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_egress.py</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td><code>.github/workflows/ci.yml</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>New MkDocs site</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-b-compatibility-strategy">Appendix B — Compatibility strategy<a class="headerlink" href="#appendix-b-compatibility-strategy" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Keep <code>/api/arsenal/{tool}</code> and <code>/api/modules/{id}</code> working through adapters for at least two minor releases.</li>
+<li>Keep the current UI at <code>/legacy</code> until the React console reaches feature parity.</li>
+<li>Deprecate with headers (<code>Sunset</code>, <code>Deprecation</code>) and a migration guide.</li>
+<li>Never break the envelope: add fields, don't remove them.</li>
+</ul>
+<h2 id="appendix-c-definition-of-most-advanced-version">Appendix C — Definition of "most advanced version"<a class="headerlink" href="#appendix-c-definition-of-most-advanced-version" title="Permanent link">&para;</a></h2>
+<p>A version is "most advanced" when:</p>
+<ol>
+<li>A new user gets a real result in <strong>under 90 seconds</strong> with <strong>zero keys</strong>.</li>
+<li>An analyst can go from <strong>target → evidence graph → report</strong> without leaving the app.</li>
+<li>An AI agent can call <strong>every tool</strong> through MCP with typed schemas.</li>
+<li>A defender can <strong>schedule, diff, and alert</strong> on their external surface.</li>
+<li>Contributors can add a tool in <strong>one folder + one YAML</strong> and get tests, UI, CLI, and MCP for free.</li>
+<li>Every claim in the README is <strong>reproducible</strong> and every failure is <strong>honest</strong>.</li>
+</ol>
+<p>That is the bar. Build to it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

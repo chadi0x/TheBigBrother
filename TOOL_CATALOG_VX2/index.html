@@ -1,0 +1,2937 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Keyless OSINT platform with CLI, MCP, cases, watchlists and reports.">
+      
+      
+      
+        <link rel="canonical" href="https://chadi0x.github.io/TheBigBrother/TOOL_CATALOG_VX2/">
+      
+      
+        <link rel="prev" href="../ROADMAP_VX2/">
+      
+      
+        <link rel="next" href="../ARCHITECTURE_VX2/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Tool Catalog - The Big Brother</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vx2-tool-catalog-158-tools" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Big Brother" class="md-header__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Big Brother
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tool Catalog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Big Brother" class="md-nav__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Big Brother
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VX2_ALPHA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VX.2 Alpha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RECIPES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPARISONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FAQ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ROADMAP_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Catalog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pack-1-identity-people-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 1 — Identity &amp; People (15)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-2-email-credentials-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 2 — Email &amp; Credentials (12)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-3-network-dns-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 3 — Network &amp; DNS (19)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-4-web-appsec-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 4 — Web &amp; AppSec (21)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-5-cloud-exposure-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 5 — Cloud &amp; Exposure (13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-6-threat-intelligence-malware-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 6 — Threat Intelligence &amp; Malware (23)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-7-blockchain-financial-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 7 — Blockchain &amp; Financial (9)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-8-geoint-media-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 8 — GEOINT &amp; Media (15)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-9-social-code-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 9 — Social &amp; Code (12)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-10-ai-agent-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 10 — AI &amp; Agent (8)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-11-defensive-monitoring-platform-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 11 — Defensive, Monitoring &amp; Platform (11)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#existing-tools-to-portupgrade-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing tools to port/upgrade (mapping)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-count-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool count summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pack-1-identity-people-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 1 — Identity &amp; People (15)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-2-email-credentials-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 2 — Email &amp; Credentials (12)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-3-network-dns-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 3 — Network &amp; DNS (19)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-4-web-appsec-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 4 — Web &amp; AppSec (21)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-5-cloud-exposure-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 5 — Cloud &amp; Exposure (13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-6-threat-intelligence-malware-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 6 — Threat Intelligence &amp; Malware (23)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-7-blockchain-financial-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 7 — Blockchain &amp; Financial (9)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-8-geoint-media-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 8 — GEOINT &amp; Media (15)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-9-social-code-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 9 — Social &amp; Code (12)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-10-ai-agent-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 10 — AI &amp; Agent (8)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pack-11-defensive-monitoring-platform-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack 11 — Defensive, Monitoring &amp; Platform (11)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#existing-tools-to-portupgrade-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing tools to port/upgrade (mapping)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-count-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool count summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="vx2-tool-catalog-158-tools">VX.2 Tool Catalog — 158 Tools<a class="headerlink" href="#vx2-tool-catalog-158-tools" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Every tool below is proposed for the plugin platform described in <a href="../ROADMAP_VX2/"><code>ROADMAP_VX2.md</code></a>.
+<strong>Legend:</strong> <code>NEW</code> = not in the repo · <code>UP</code> = upgrade an existing module · <code>PORT</code> = move an existing Arsenal tool to the new plugin protocol.
+<strong>Mode:</strong> <code>P</code> passive · <code>A</code> active (touches target) · <code>L</code> local-only.
+<strong>Key:</strong> <code>K</code> keyless · <code>B</code> BYOK optional · <code>A</code> account/API key required.
+<strong>Priority:</strong> <code>P0</code> VX.2 launch · <code>P1</code> VX.2.x · <code>P2</code> VX.3.
+<strong>Effort:</strong> <code>S</code> ≤ 1 day · <code>M</code> 2–4 days · <code>L</code> 1–2 weeks.</p>
+<p>[!CAUTION]
+Tools marked <code>A</code> (active) or covering people (phone, face, voice, breach, stealer logs) must ship with an explicit <code>authorized=true</code> gate, an audit record, and a scope notice. They are intended for authorized security testing, defensive exposure checks, and lawful investigations only. Never ship a person-targeting tool enabled by default.</p>
+<p>[!NOTE]
+<strong>Status: complete.</strong> The registry now exposes <strong>158 tools across 16 packs</strong>
+(98 native VX.2 plugins + 60 adapted VX.1 modules), with 176 tests. Some
+catalog entries map to an existing tool under a different id (for example
+<code>takeover_auditor</code>, <code>graphql_inspector</code>, <code>http_audit</code>); the platform tools
+(<code>mcp_server</code>, <code>report_generator</code>, <code>audit_log</code>, <code>source_health</code>,
+<code>watchlist_monitor</code>, <code>change_diff</code>, <code>stix_export</code>, <code>misp_export</code>) are
+implemented in the API/CLI rather than as standalone registry entries.</p>
+</blockquote>
+<hr />
+<h2 id="pack-1-identity-people-15">Pack 1 — Identity &amp; People (15)<a class="headerlink" href="#pack-1-identity-people-15" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username_enum</code></td>
+<td>Username Enumerator</td>
+<td>username</td>
+<td>500+ site registry (Sherlock/Maigret-class), confidence scoring, profile metadata, avatar hash, cross-links.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>email_account_map</code></td>
+<td>Email Account Map</td>
+<td>email</td>
+<td>Holehe-class reset-flow checks across 120+ services; Gravatar/Epieos-style artifacts; confidence tiers.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>google_account_osint</code></td>
+<td>Google Account OSINT</td>
+<td>email / GAIA ID</td>
+<td>Public Google profile artifacts: maps reviews, photos, calendar exposure, YouTube channel (GHunt-class; public only).</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>github_identity</code></td>
+<td>GitHub Identity</td>
+<td>username</td>
+<td>Profile, orgs, repos, languages, commit emails, SSH/GPG keys, contribution graph, star anomaly, leaked secrets.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>gitlab_identity</code></td>
+<td>GitLab Identity</td>
+<td>username</td>
+<td>Profile, projects, groups, commit emails, CI config exposure.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>code_host_identity</code></td>
+<td>Code Host Pivot</td>
+<td>email</td>
+<td>Search GitHub/GitLab/Gitea for commits, gists, issues, and package ownership.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>person_dossier</code></td>
+<td>Person Dossier</td>
+<td>name/email/username/phone</td>
+<td>Correlates all identity tools into one confidence-scored dossier + graph.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>phone_intel</code></td>
+<td>Phone Intelligence</td>
+<td>E.164 number</td>
+<td>libphonenumber parse, carrier, region, timezone, line type, social presence checks (opt-in).</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>phone_breach</code></td>
+<td>Phone Exposure</td>
+<td>phone</td>
+<td>Breach/stealer exposure metadata, carrier leak signals, public paste mentions.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>public_records</code></td>
+<td>Public Records Pivot</td>
+<td>name/company</td>
+<td>OpenCorporates, SEC EDGAR, ICIJ Offshore Leaks, UK Companies House, GLEIF links.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>sanctions_pep</code></td>
+<td>Sanctions &amp; PEP Screen</td>
+<td>name/company/wallet</td>
+<td>OpenSanctions, OFAC SDN, EU/UK consolidated lists, PEP flags.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>avatar_fingerprint</code></td>
+<td>Avatar Fingerprint</td>
+<td>image/URL</td>
+<td>Perceptual hash, reverse-image links, cross-profile matching, AI-generation hints.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>face_match</code></td>
+<td>Face Match (consent gate)</td>
+<td>2 images</td>
+<td>Local embedding similarity; requires <code>authorized=true</code>; never uploads.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>voice_print</code></td>
+<td>Voice Print (consent gate)</td>
+<td>2 audio files</td>
+<td>Local speaker similarity + ENF; requires authorization.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>resume_forensics</code></td>
+<td>Resume / CV Forensics</td>
+<td>PDF/DOCX</td>
+<td>Metadata, authors, employers, emails, hidden text, revision history.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-2-email-credentials-12">Pack 2 — Email &amp; Credentials (12)<a class="headerlink" href="#pack-2-email-credentials-12" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email_auth_audit</code></td>
+<td>Email Authentication Audit</td>
+<td>domain</td>
+<td>SPF flattening, DKIM selector discovery, DMARC policy/alignment, BIMI, MTA-STS, TLS-RPT, CAA.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>email_breach</code></td>
+<td>Breach Exposure</td>
+<td>email</td>
+<td>XposedOrNot keyless + HIBP BYOK; data classes, timelines, severity, paste refs.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>stealer_log_lookup</code></td>
+<td>Infostealer Exposure</td>
+<td>email/domain</td>
+<td>Hudson Rock-compatible public telemetry; malware family, infection date, credentials count (metadata only).</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>password_audit</code></td>
+<td>Password Audit</td>
+<td>password</td>
+<td>Local entropy/pattern model + HIBP k-anonymity; plaintext never leaves process.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>email_header_forensics</code></td>
+<td>Email Header Forensics</td>
+<td>raw headers</td>
+<td>SPF/DKIM/DMARC results, relay hops, spoofing signals, phishing indicators, attachment hashes.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>email_pattern_guess</code></td>
+<td>Email Pattern Generator</td>
+<td>name + domain</td>
+<td>Generates likely formats, validates MX, optionally SMTP RCPT (authorized only).</td>
+<td>P/A</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>disposable_email</code></td>
+<td>Disposable Email Check</td>
+<td>email/domain</td>
+<td>Detect throwaway providers, aliases, forwarding, role accounts.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>pgp_key_lookup</code></td>
+<td>PGP / WKD Lookup</td>
+<td>email</td>
+<td>keys.openpgp.org, WKD, Keybase; key age, UIDs, revocations.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>paste_search</code></td>
+<td>Paste &amp; Dump Search</td>
+<td>email/domain/username</td>
+<td>psbdmp, Pastebin search links, DDoSecrets index metadata.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>credential_reuse_risk</code></td>
+<td>Credential Reuse Risk</td>
+<td>domain</td>
+<td>Aggregates breach + stealer signals per domain; ranks accounts by exposure.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>phishing_email_analyzer</code></td>
+<td>Phishing Email Analyzer</td>
+<td>.eml</td>
+<td>Header + URL + attachment analysis, brand impersonation, urgency language, auth failures.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>dork_generator</code></td>
+<td>Dork Studio</td>
+<td>target/domain</td>
+<td>Expanded operator matrix across Google, GitHub, Shodan, Censys, FOFA, VT, Pastebin, LinkedIn.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-3-network-dns-19">Pack 3 — Network &amp; DNS (19)<a class="headerlink" href="#pack-3-network-dns-19" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dns_intel</code></td>
+<td>DNS Intelligence</td>
+<td>domain</td>
+<td>A/AAAA/MX/NS/TXT/SOA/CAA/SRV/CAA, DNSSEC, wildcard, provider attribution.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>subdomain_enum</code></td>
+<td>Subdomain Enumeration</td>
+<td>domain</td>
+<td>CT logs + passive DNS + optional wordlist/permutation; resolves live hosts; dedupe + diff.</td>
+<td>P/A</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>dns_history</code></td>
+<td>DNS History</td>
+<td>domain</td>
+<td>Historical A/MX/NS/TXT from OTX, HackerTarget, SecurityTrails BYOK; timeline.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>dns_zone_audit</code></td>
+<td>DNS Zone Audit</td>
+<td>domain</td>
+<td>AXFR attempt against authoritative NS, DNSSEC chain, CAA, NS redundancy, lame delegation.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>cert_transparency</code></td>
+<td>Certificate Transparency</td>
+<td>domain</td>
+<td>crt.sh + Cert Spotter; subdomains, wildcards, issuers, first/last seen, stale hosts.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>takeover_audit</code></td>
+<td>Subdomain Takeover</td>
+<td>domain</td>
+<td>60+ fingerprints (GitHub, S3, Heroku, Azure, Shopify, Fastly, Ghost, Surge, Vercel, Netlify…).</td>
+<td>P/A</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>origin_unmasker</code></td>
+<td>Origin IP Unmasker</td>
+<td>domain</td>
+<td>Historical DNS + CT + MX + Host-header validation; confidence scoring.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>reverse_ip</code></td>
+<td>Reverse IP / Co-hosting</td>
+<td>IP</td>
+<td>PTR, HackerTarget, OTX passive DNS, certificate SAN pivots to sibling domains.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>asn_intel</code></td>
+<td>ASN &amp; BGP Intelligence</td>
+<td>IP/ASN</td>
+<td>BGPView/RIPEstat/PeeringDB; prefixes, peers, upstreams, IRR, RPKI validity.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>port_scan</code></td>
+<td>Port &amp; Service Scan</td>
+<td>host/IP</td>
+<td>Configurable TCP connect scan, banner grab, service guess; authorized only.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>service_fingerprint</code></td>
+<td>Service Fingerprint</td>
+<td>host</td>
+<td>Banner, TLS, favicon, JARM, HTTP title, protocol hints.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>favicon_hash</code></td>
+<td>Favicon Hash Pivot</td>
+<td>URL</td>
+<td>mmh3 favicon hash; Shodan/Censys pivot links; shared infrastructure.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>jarm_fingerprint</code></td>
+<td>JARM Fingerprint</td>
+<td>host</td>
+<td>TLS server fingerprint; cluster hosts by JARM; known-malware JARM DB.</td>
+<td>A</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>tls_audit</code></td>
+<td>TLS Posture Audit</td>
+<td>host:port</td>
+<td>Protocol/cipher/key analysis, chain validation, expiry, HSTS preload, forward secrecy.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>http_audit</code></td>
+<td>HTTP Security Audit</td>
+<td>URL</td>
+<td>Headers, CSP, cookies, CORS, redirects, server disclosure, tech hints.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>waf_fingerprint</code></td>
+<td>WAF &amp; CDN Fingerprint</td>
+<td>URL</td>
+<td>Cloudflare/Akamai/Imperva/F5/Sucuri/AWS/Azure/Fastly/Vercel/Netlify/Bunny + canary.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>security_txt</code></td>
+<td>security.txt / Well-Known</td>
+<td>domain</td>
+<td><code>/.well-known/security.txt</code>, <code>/.well-known/*</code>, <code>robots.txt</code>, sitemap, change detection.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>dns_reputation</code></td>
+<td>DNS Reputation</td>
+<td>domain/IP</td>
+<td>DNSBL, Spamhaus, SURBL, Tor exit, new-domain feeds, phishing feeds.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>brand_monitor</code></td>
+<td>Brand &amp; Typosquat Monitor</td>
+<td>brand/domain</td>
+<td>Permutations, homographs, cert issuance, DNS resolution, screenshot diff, takedown pack.</td>
+<td>P/A</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-4-web-appsec-21">Pack 4 — Web &amp; AppSec (21)<a class="headerlink" href="#pack-4-web-appsec-21" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tech_fingerprint</code></td>
+<td>Technology Fingerprint</td>
+<td>URL</td>
+<td>CMS, frameworks, servers, analytics, CDN, JS libs, versions; Wappalyzer-style rules.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>js_recon</code></td>
+<td>JavaScript Recon</td>
+<td>URL</td>
+<td>Extract endpoints, API paths, secrets patterns, cloud keys, source maps, comments.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>source_map_hunter</code></td>
+<td>Source Map Hunter</td>
+<td>URL</td>
+<td>Discover <code>.map</code> files, reconstruct source tree, flag exposed credentials/comments.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>openapi_audit</code></td>
+<td>OpenAPI / Swagger Audit</td>
+<td>URL</td>
+<td>Discover specs, inventory endpoints/auth, flag unauthenticated admin and PII routes.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>api_discovery</code></td>
+<td>API Discovery</td>
+<td>domain/URL</td>
+<td><code>/api</code>, GraphQL, gRPC-gateway, versioning, well-known paths, JS-derived routes.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>graphql_inspector</code></td>
+<td>GraphQL Inspector</td>
+<td>URL</td>
+<td>Introspection, schema inventory, sensitive fields, destructive mutations, batching/GET/GraphiQL.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>jwt_analyzer</code></td>
+<td>JWT Analyzer</td>
+<td>token</td>
+<td>Decode, exp/nbf, alg=none, jku/x5u, PII, HMAC dictionary audit (local).</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>oauth_oidc_audit</code></td>
+<td>OAuth / OIDC Audit</td>
+<td>URL/domain</td>
+<td>Discovery doc, redirect URI checks, PKCE, token leakage, scope overreach, misconfig.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>saml_audit</code></td>
+<td>SAML Audit</td>
+<td>URL/metadata</td>
+<td>Metadata parsing, signature requirements, audience, ACS validation, XML wrapping signals.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>cors_csp_audit</code></td>
+<td>CORS &amp; CSP Audit</td>
+<td>URL</td>
+<td>Wildcard origins, credentials, null origin, CSP bypass patterns, report-only.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>cookie_audit</code></td>
+<td>Cookie Audit</td>
+<td>URL</td>
+<td>Secure/HttpOnly/SameSite/prefixes/scope/expiry, session fixation hints.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>exposed_files</code></td>
+<td>Exposed Files Hunter</td>
+<td>URL</td>
+<td>80+ high-signal paths (.git, .env, keys, dumps, actuators, maps, backups), content validated.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>git_exposure</code></td>
+<td>Git Exposure</td>
+<td>URL</td>
+<td><code>.git/config</code>, HEAD, refs, pack files, reconstruct repo, secrets.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>backup_hunter</code></td>
+<td>Backup Hunter</td>
+<td>URL</td>
+<td><code>.zip/.sql/.bak/.old</code>, config backups, directory listings, content signatures.</td>
+<td>A</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>cms_audit</code></td>
+<td>CMS Audit</td>
+<td>URL</td>
+<td>WordPress/Drupal/Joomla version, plugins, exposed admin, XML-RPC, user enumeration.</td>
+<td>P/A</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>dependency_audit</code></td>
+<td>Dependency Audit</td>
+<td>manifest/lockfile</td>
+<td>OSV.dev, GitHub Advisory, npm audit, PyPI; CVSS/EPSS/KEV, fix versions, reachability hints.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>sbom_generator</code></td>
+<td>SBOM Generator</td>
+<td>repo/image</td>
+<td>CycloneDX + SPDX from lockfiles/containers; license inventory.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>secrets_scan</code></td>
+<td>Secrets Scanner</td>
+<td>repo/text</td>
+<td>100+ rules (AWS, GCP, Azure, Stripe, GitHub, Slack, private keys), entropy, allowlists.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>ci_cd_posture</code></td>
+<td>CI/CD Posture</td>
+<td>GitHub/GitLab repo</td>
+<td>Workflow permissions, unpinned actions, secret exposure, PR-target risks, OIDC usage.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>iac_scan</code></td>
+<td>IaC Scan</td>
+<td>Terraform/K8s/Docker</td>
+<td>Misconfig rules: public buckets, open SGs, privileged pods, root containers, plaintext secrets.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>supply_chain_audit</code></td>
+<td>Supply Chain Auditor</td>
+<td>npm/PyPI</td>
+<td>Typosquat, install scripts, deprecation, provenance, sdist execution primitives.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-5-cloud-exposure-13">Pack 5 — Cloud &amp; Exposure (13)<a class="headerlink" href="#pack-5-cloud-exposure-13" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bucket_hunter</code></td>
+<td>Cloud Bucket Hunter</td>
+<td>brand/domain</td>
+<td>AWS S3, GCS, Azure Blob; public listing, private existence, region, permissions hints.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>firebase_scan</code></td>
+<td>Firebase Exposure</td>
+<td>domain/brand</td>
+<td>Realtime DB, Firestore, Storage rules, project IDs, public read/write checks.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>supabase_scan</code></td>
+<td>Supabase Exposure</td>
+<td>domain/brand</td>
+<td>Public anon key, RLS misconfig signals, storage buckets, auth settings.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>cloud_metadata_probe</code></td>
+<td>Cloud Metadata Probe</td>
+<td>URL</td>
+<td>SSRF-safe checks for metadata endpoints via authorized proxy; defensive only.</td>
+<td>A</td>
+<td>K</td>
+<td>P2</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>k8s_api_exposure</code></td>
+<td>Kubernetes API Exposure</td>
+<td>host</td>
+<td><code>/version</code>, <code>/api</code>, anonymous auth, dashboard, kubelet, metrics; read-only.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>docker_api_exposure</code></td>
+<td>Docker API Exposure</td>
+<td>host</td>
+<td><code>/version</code>, <code>/containers/json</code>, <code>/info</code>; read-only detection.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>elasticsearch_exposure</code></td>
+<td>Elasticsearch Exposure</td>
+<td>host</td>
+<td><code>_cat/indices</code>, cluster health, index names, doc counts; no data exfiltration.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>mongodb_exposure</code></td>
+<td>MongoDB Exposure</td>
+<td>host</td>
+<td>Handshake + <code>listDatabases</code> metadata only if unauthenticated; read-only.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>redis_exposure</code></td>
+<td>Redis Exposure</td>
+<td>host</td>
+<td><code>PING</code>/<code>INFO</code> on unauthenticated Redis; no writes.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>jenkins_exposure</code></td>
+<td>Jenkins Exposure</td>
+<td>host</td>
+<td><code>/api/json</code>, script console, anonymous read, job names.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>grafana_exposure</code></td>
+<td>Grafana Exposure</td>
+<td>host</td>
+<td>Version, anonymous access, dashboards, datasource leakage.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>cloud_asset_inventory</code></td>
+<td>Cloud Asset Inventory</td>
+<td>domain/org</td>
+<td>Merge DNS, CT, buckets, ASN, cloud ranges into one inventory with ownership confidence.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>attack_surface</code></td>
+<td>Attack Surface Scorecard</td>
+<td>domain</td>
+<td>Orchestrates DNS, CT, HTTP, WAF, exposed files, buckets into weighted index.</td>
+<td>A</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-6-threat-intelligence-malware-23">Pack 6 — Threat Intelligence &amp; Malware (23)<a class="headerlink" href="#pack-6-threat-intelligence-malware-23" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cve_intel</code></td>
+<td>CVE Intelligence</td>
+<td>CVE/keyword</td>
+<td>NVD, MITRE, CISA KEV, EPSS, ransomware use, CWE, affected products.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>cve_exploit_radar</code></td>
+<td>Exploit Radar</td>
+<td>CVE</td>
+<td>Exploit-DB, GitHub PoC search, Metasploit modules, Nuclei templates, patch diff links.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>kev_epss_watch</code></td>
+<td>KEV / EPSS Watch</td>
+<td>—</td>
+<td>Daily delta of newly exploited CVEs, top EPSS movers, watchlist matches.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>ioc_enrich</code></td>
+<td>IOC Enrichment</td>
+<td>IP/domain/URL/hash</td>
+<td>OTX, URLhaus, ThreatFox, MalwareBazaar, AbuseIPDB, GreyNoise, VT BYOK; verdict + confidence.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>urlhaus_lookup</code></td>
+<td>URLhaus Lookup</td>
+<td>URL/domain</td>
+<td>Malware URL records, tags, payload hashes, first/last seen.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>threatfox_lookup</code></td>
+<td>ThreatFox Lookup</td>
+<td>IOC</td>
+<td>Malware family, confidence, first seen, reporter.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>malwarebazaar_lookup</code></td>
+<td>MalwareBazaar Lookup</td>
+<td>hash</td>
+<td>Sample metadata, family, tags, YARA, delivery URLs.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>virustotal_lookup</code></td>
+<td>VirusTotal Lookup</td>
+<td>IOC/file</td>
+<td>70+ engine verdicts, relations, behaviours (BYOK).</td>
+<td>P</td>
+<td>B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>shodan_lookup</code></td>
+<td>Shodan Lookup</td>
+<td>IP/query</td>
+<td>Ports, banners, vulns, hostnames (BYOK; InternetDB keyless fallback).</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>censys_lookup</code></td>
+<td>Censys Lookup</td>
+<td>IP/domain</td>
+<td>Hosts, services, certificates (BYOK).</td>
+<td>P</td>
+<td>B</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>urlscan_lookup</code></td>
+<td>urlscan Lookup</td>
+<td>URL/domain</td>
+<td>Public scans, DOM, requests, screenshots, verdicts.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>phishtank_lookup</code></td>
+<td>PhishTank / OpenPhish</td>
+<td>URL</td>
+<td>Phishing feed membership, brand, submission date.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>safe_browsing</code></td>
+<td>Safe Browsing Check</td>
+<td>URL</td>
+<td>Google Safe Browsing / Yandex (BYOK).</td>
+<td>P</td>
+<td>B</td>
+<td>P2</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>ransomware_leak_tracker</code></td>
+<td>Ransomware Leak Tracker</td>
+<td>org/domain</td>
+<td>ransomware.live, leak-site index, group, claims, date, files.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>mitre_attack_mapper</code></td>
+<td>MITRE ATT&amp;CK Mapper</td>
+<td>findings</td>
+<td>Map techniques, tactics, detections, mitigations; export Navigator layer.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>d3fend_recommendations</code></td>
+<td>D3FEND Recommendations</td>
+<td>findings</td>
+<td>Defensive technique recommendations tied to findings.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>yara_scan</code></td>
+<td>YARA Scanner</td>
+<td>file/hash</td>
+<td>Local YARA rules (built-in + user), match metadata.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>pe_analysis</code></td>
+<td>PE Static Analysis</td>
+<td>.exe/.dll</td>
+<td>Headers, sections, imports, entropy, packer hints, signer, rich header.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>elf_analysis</code></td>
+<td>ELF Static Analysis</td>
+<td>binary</td>
+<td>Headers, symbols, imports, sections, hardening flags.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>office_macro_analysis</code></td>
+<td>Office Macro Analysis</td>
+<td>doc/xls</td>
+<td>VBA extraction, auto-exec, suspicious APIs, IOCs.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>pdf_forensics</code></td>
+<td>PDF Forensics</td>
+<td>PDF</td>
+<td>Objects, JS, launch actions, embedded files, metadata, incremental updates.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>stix_export</code></td>
+<td>STIX 2.1 Export</td>
+<td>case</td>
+<td>Bundles entities, indicators, relationships, sightings.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>misp_export</code></td>
+<td>MISP Export</td>
+<td>case</td>
+<td>Events, attributes, galaxies, tags.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-7-blockchain-financial-9">Pack 7 — Blockchain &amp; Financial (9)<a class="headerlink" href="#pack-7-blockchain-financial-9" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evm_trace</code></td>
+<td>EVM Tracer</td>
+<td>address</td>
+<td>Balances, txs, tokens, approvals, contracts, risk tags (Ethereum/Polygon/BSC/Base/Arbitrum).</td>
+<td>P</td>
+<td>K/B</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>sol_trace</code></td>
+<td>Solana Tracer</td>
+<td>address</td>
+<td>SOL/token flows, programs, NFT, risk tags.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>btc_trace</code></td>
+<td>Bitcoin Tracer</td>
+<td>address</td>
+<td>UTXOs, txs, clustering, mixer proximity, sanctions.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>crypto_sanctions</code></td>
+<td>Crypto Sanctions Screen</td>
+<td>address</td>
+<td>OFAC SDN crypto list, chain analytics labels.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>token_security</code></td>
+<td>Token Security</td>
+<td>contract</td>
+<td>Honeypot, buy/sell tax, mint, pause, blacklist, owner privileges, liquidity lock.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>wallet_clustering</code></td>
+<td>Wallet Clustering</td>
+<td>address set</td>
+<td>Common-input/output heuristics, funding source, exchange attribution.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>exchange_attribution</code></td>
+<td>Exchange Attribution</td>
+<td>address</td>
+<td>Known exchange/hot-wallet labels, deposit patterns.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>ens_lookup</code></td>
+<td>ENS / Name Service</td>
+<td>name/address</td>
+<td>ENS, Unstoppable, Lens; reverse resolution, records, socials.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>dex_arbitrage</code></td>
+<td>DEX / MEV Trace</td>
+<td>tx/address</td>
+<td>Swap paths, sandwich/MEV hints, profit estimate.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>UP</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-8-geoint-media-15">Pack 8 — GEOINT &amp; Media (15)<a class="headerlink" href="#pack-8-geoint-media-15" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exif_analyzer</code></td>
+<td>EXIF Analyzer</td>
+<td>image/URL</td>
+<td>GPS, camera, lens, software, timestamps, hashes, risk verdict.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>image_forensics</code></td>
+<td>Image Forensics</td>
+<td>image</td>
+<td>ELA, noise, clone detection, JPEG ghosts, metadata consistency.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>reverse_image</code></td>
+<td>Reverse Image Search</td>
+<td>image/URL</td>
+<td>Google Lens, Yandex, Bing, TinEye links + result parsing where allowed.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>deepfake_detect</code></td>
+<td>Deepfake / AI Image Detect</td>
+<td>image</td>
+<td>Frequency/artifact heuristics + optional model; confidence, not verdict.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>ocr_extract</code></td>
+<td>OCR Extract</td>
+<td>image/PDF</td>
+<td>Text, language, bounding boxes, entities.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>object_detect</code></td>
+<td>Object / Landmark Detect</td>
+<td>image</td>
+<td>Local model labels + landmark candidates; feeds geolocation.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>shadow_sun_solver</code></td>
+<td>Shadow &amp; Sun Solver</td>
+<td>image + time</td>
+<td>Estimate location band from shadow length/azimuth and sun position.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>overpass_poi</code></td>
+<td>Overpass POI</td>
+<td>lat/lon/name</td>
+<td>Nearby POIs, businesses, infrastructure; corroborate geolocation.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>satellite_imagery</code></td>
+<td>Satellite Imagery</td>
+<td>lat/lon/date</td>
+<td>Sentinel/Landsat links, change detection, NDVI/NDBI hints.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>flight_radar</code></td>
+<td>Flight Radar</td>
+<td>lat/lon/radius</td>
+<td>ADS-B, aircraft metadata, emergency squawks, military/VIP heuristics.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>ship_tracker</code></td>
+<td>AIS Ship Tracker</td>
+<td>lat/lon/MMSI</td>
+<td>AIS positions, vessel metadata, port calls, dark-ship gaps.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>webcam_discovery</code></td>
+<td>Webcam Discovery</td>
+<td>lat/lon/domain</td>
+<td>Public cam indexes, RTSP/MJPEG hints; authorized/defensive only.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>geoint_spy</code></td>
+<td>GEOINT Composite</td>
+<td>lat/lon</td>
+<td>Map, POIs, weather, flights, ships, imagery, timezone, elevation.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>steg_hunter</code></td>
+<td>Steganography Hunter</td>
+<td>image/audio</td>
+<td>LSB, trailing data, zlib/zip signatures, entropy.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>doc_autopsy</code></td>
+<td>Document Autopsy</td>
+<td>PDF/DOCX/XLSX</td>
+<td>Metadata, hidden sheets, macros, embedded objects, redaction failures.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-9-social-code-12">Pack 9 — Social &amp; Code (12)<a class="headerlink" href="#pack-9-social-code-12" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bluesky_intel</code></td>
+<td>Bluesky Intelligence</td>
+<td>handle/DID</td>
+<td>Profile, age, follow ratio, posting rhythm, hashtags, labels, scam signals.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>reddit_intel</code></td>
+<td>Reddit Intelligence</td>
+<td>username</td>
+<td>Karma, age, posts/comments, subreddits, histogram, bot signals.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>discord_intel</code></td>
+<td>Discord Invite Intel</td>
+<td>invite</td>
+<td>Server identity, members/online, verification, features, inviter, scam signals.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>telegram_intel</code></td>
+<td>Telegram Intelligence</td>
+<td>username/URL</td>
+<td>Public channel/profile, subscribers, posts, links, scam signals.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>PORT</td>
+</tr>
+<tr>
+<td><code>mastodon_intel</code></td>
+<td>Mastodon Intelligence</td>
+<td>handle/instance</td>
+<td>Profile, followers, posts, hashtags, instance reputation.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>hackernews_intel</code></td>
+<td>Hacker News Intel</td>
+<td>username/keyword</td>
+<td>Karma, submissions, comments, domains, sentiment.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>youtube_intel</code></td>
+<td>YouTube Channel Intel</td>
+<td>channel/video</td>
+<td>Metadata, upload cadence, links, transcript, entities.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>github_code_search</code></td>
+<td>GitHub Code Search</td>
+<td>query/org</td>
+<td>Code, commits, issues, gists; secret patterns; requires token for high volume.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>github_secret_scan</code></td>
+<td>GitHub Secret Scan</td>
+<td>user/org/repo</td>
+<td>Repo history, gists, actions logs hints; validated secret patterns.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>repo_anomaly</code></td>
+<td>Repo Star Anomaly</td>
+<td>repo</td>
+<td>Star history, fake-star signals, fork/contributor ratio, sudden bursts.</td>
+<td>P</td>
+<td>K/B</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>forum_search</code></td>
+<td>Forum &amp; Community Search</td>
+<td>keyword</td>
+<td>Stack Exchange, Reddit, HN, Discourse, security forums.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>social_link_graph</code></td>
+<td>Social Link Graph</td>
+<td>profile/domain</td>
+<td>Extract outbound links, shared domains, cross-platform handles.</td>
+<td>P</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-10-ai-agent-8">Pack 10 — AI &amp; Agent (8)<a class="headerlink" href="#pack-10-ai-agent-8" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mcp_server</code></td>
+<td>MCP Server</td>
+<td>—</td>
+<td>Exposes all tools + workflows over stdio/HTTP; typed schemas; registry-ready.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>agent_planner</code></td>
+<td>Investigation Planner</td>
+<td>natural language</td>
+<td>Plans tool DAG from target; executes; summarizes only from outputs.</td>
+<td>L</td>
+<td>K/B</td>
+<td>P1</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>grounded_summarizer</code></td>
+<td>Grounded Summarizer</td>
+<td>case/result</td>
+<td>Cited executive summary; refuses unsupported claims.</td>
+<td>L</td>
+<td>K/B</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>prompt_injection_scan</code></td>
+<td>Prompt Injection Scan</td>
+<td>web content</td>
+<td>Detect instruction-like text, hidden HTML, zero-width, tool-call bait.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>shadow_ai_discovery</code></td>
+<td>Shadow AI Discovery</td>
+<td>domain</td>
+<td>Exposed LLM APIs, vector DBs, Ollama, Gradio, Streamlit, LangServe.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>llm_endpoint_audit</code></td>
+<td>LLM Endpoint Audit</td>
+<td>URL</td>
+<td>Auth, rate limits, model disclosure, prompt leakage, tool exposure.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>model_inversion</code></td>
+<td>Model Inversion Probe</td>
+<td>prompt</td>
+<td>Membership/leakage heuristics; authorized research only.</td>
+<td>P</td>
+<td>K</td>
+<td>P2</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>case_memory</code></td>
+<td>Case Memory (RAG)</td>
+<td>case</td>
+<td>Local embeddings over evidence; ask questions with citations.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>L</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pack-11-defensive-monitoring-platform-11">Pack 11 — Defensive, Monitoring &amp; Platform (11)<a class="headerlink" href="#pack-11-defensive-monitoring-platform-11" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Input</th>
+<th>What it does / sources</th>
+<th>Mode</th>
+<th>Key</th>
+<th>Pri</th>
+<th>Eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>watchlist_monitor</code></td>
+<td>Watchlist Monitor</td>
+<td>target + schedule</td>
+<td>Runs DAG on interval; snapshots; diffs; alert routing.</td>
+<td>P/A</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>change_diff</code></td>
+<td>Change Diff</td>
+<td>two snapshots</td>
+<td>Structured diff of DNS, certs, ports, headers, CVEs, breach hits.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>alert_router</code></td>
+<td>Alert Router</td>
+<td>event</td>
+<td>Email, Slack, Discord, Telegram, generic webhook, RSS.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>asset_inventory</code></td>
+<td>Asset Inventory</td>
+<td>org/domain</td>
+<td>Deduplicated assets with ownership confidence and last-seen.</td>
+<td>P</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>risk_trend</code></td>
+<td>Risk Trend</td>
+<td>case/watchlist</td>
+<td>Score history, contributors, SLA status, regression alerts.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>report_generator</code></td>
+<td>Report Generator</td>
+<td>case</td>
+<td>MD/HTML/PDF/JSON/CSV/STIX/MISP; branded; chain-of-custody seal.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>canary_tokens</code></td>
+<td>Canary Tokens</td>
+<td>label/type</td>
+<td>Web bug, DNS, AWS key, document; hit tracking + alerts.</td>
+<td>L</td>
+<td>K</td>
+<td>P1</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>tripwire_vault</code></td>
+<td>Decoy Asset Vault</td>
+<td>type</td>
+<td>Honeytokens and decoy credentials with usage telemetry.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>UP</td>
+</tr>
+<tr>
+<td><code>siem_export</code></td>
+<td>SIEM Export</td>
+<td>case</td>
+<td>CEF/LEEF/ECS JSON lines; webhook streaming.</td>
+<td>L</td>
+<td>K</td>
+<td>P2</td>
+<td>M</td>
+</tr>
+<tr>
+<td><code>audit_log</code></td>
+<td>Audit Log</td>
+<td>—</td>
+<td>Every run: actor, tool, target hash, params hash, timestamp, result status.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>source_health</code></td>
+<td>Source Health Board</td>
+<td>—</td>
+<td>Success rate, p95, error classes, last failure, ToS links.</td>
+<td>L</td>
+<td>K</td>
+<td>P0</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="existing-tools-to-portupgrade-mapping">Existing tools to port/upgrade (mapping)<a class="headerlink" href="#existing-tools-to-portupgrade-mapping" title="Permanent link">&para;</a></h2>
+<p>The current Arsenal (24) becomes the first <strong>reference pack</strong>; the legacy modules are adapted behind the same envelope.</p>
+<table>
+<thead>
+<tr>
+<th>Existing</th>
+<th>New home</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dns_intel</code>, <code>cert_transparency</code>, <code>typosquat_radar</code>, <code>http_audit</code>, <code>waf_fingerprint</code>, <code>ip_intel</code>, <code>bucket_hunter</code>, <code>exposed_files</code>, <code>link_forensics</code></td>
+<td><code>tools/network</code>, <code>tools/web</code>, <code>tools/cloud</code></td>
+<td>PORT + add tests</td>
+</tr>
+<tr>
+<td><code>jwt_analyzer</code>, <code>password_pwned</code>, <code>gravatar_intel</code>, <code>vin_decoder</code>, <code>bin_lookup</code></td>
+<td><code>tools/identity</code></td>
+<td>PORT + consent gates</td>
+</tr>
+<tr>
+<td><code>cve_intel</code>, <code>ioc_enrich</code></td>
+<td><code>tools/threat</code></td>
+<td>PORT + exploit radar + OSV</td>
+</tr>
+<tr>
+<td><code>bluesky_intel</code>, <code>reddit_intel</code>, <code>discord_intel</code>, <code>telegram_intel</code></td>
+<td><code>tools/social</code></td>
+<td>PORT + rate limits</td>
+</tr>
+<tr>
+<td><code>attack_surface</code>, <code>origin_unmasker</code>, <code>graphql_inspector</code>, <code>supply_chain_audit</code></td>
+<td><code>tools/network</code>, <code>tools/web</code>, <code>tools/appsec</code></td>
+<td>PORT + DAG</td>
+</tr>
+<tr>
+<td>36 legacy modules (<code>phantom_id</code>, <code>breach_vault</code>, <code>chain_tracer</code>, <code>exif_analyzer</code>, <code>flight_radar</code>, <code>doc_autopsy</code>, …)</td>
+<td>matching packs</td>
+<td>Adapter + envelope v2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tool-count-summary">Tool count summary<a class="headerlink" href="#tool-count-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pack</th>
+<th style="text-align: right;">New</th>
+<th style="text-align: right;">Port/Upgrade</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity &amp; People</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Email &amp; Credentials</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Network &amp; DNS</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>Web &amp; AppSec</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>Cloud &amp; Exposure</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Threat &amp; Malware</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>Blockchain</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>GEOINT &amp; Media</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Social &amp; Code</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>AI &amp; Agent</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Defensive &amp; Platform</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>116</strong></td>
+<td style="text-align: right;"><strong>42</strong></td>
+<td style="text-align: right;"><strong>158</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Goal: <strong>150+ registered tools</strong>, of which <strong>90+ keyless</strong>, each with spec, tests, docs, CLI, API, and MCP exposure.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

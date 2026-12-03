@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-label="The Big Brother VX.2 banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="55%" stop-color="#080b10"/>
+      <stop offset="100%" stop-color="#030405"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#64D2FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <style>
+      .eyebrow { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; font-size: 13px; letter-spacing: 3px; fill: #6E6E73; font-weight: 600; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; font-size: 82px; font-weight: 700; letter-spacing: -4px; fill: #F5F5F7; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; fill: #0A84FF; }
+      .copy { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; font-size: 21px; letter-spacing: -0.3px; fill: #A1A1A6; }
+      .chip { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 1.2px; fill: #A1A1A6; }
+      .chipStrong { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 1.1px; fill: #64D2FF; font-weight: 600; }
+      .repo { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.6px; fill: #6E6E73; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="420" fill="url(#bg)"/>
+  <rect width="1600" height="420" fill="url(#grid)"/>
+  <circle cx="1360" cy="190" r="330" fill="url(#glowA)" filter="url(#soft)"/>
+  <circle cx="1010" cy="360" r="250" fill="url(#glowB)" filter="url(#soft)"/>
+
+  <line x1="0" y1="419" x2="1600" y2="419" stroke="#FFFFFF" stroke-opacity="0.10"/>
+
+  <text x="78" y="78" class="eyebrow">SELF-HOSTED · KEYLESS-FIRST · OPEN SOURCE</text>
+  <text x="74" y="176" class="title">The Big Brother</text>
+  <text x="78" y="228" class="sub">VX.2 // Intelligence Platform</text>
+  <text x="78" y="278" class="copy">158 engines. 16 packs. 157 keyless. One surface.</text>
+
+  <g transform="translate(78, 318)">
+    <rect width="112" height="30" rx="15" fill="#0A84FF" fill-opacity="0.12" stroke="#0A84FF" stroke-opacity="0.35"/>
+    <text x="16" y="20" class="chipStrong">DASHBOARD</text>
+    <rect x="124" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="143" y="20" class="chip">CLI</text>
+    <rect x="206" width="82" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="225" y="20" class="chip">API V2</text>
+    <rect x="300" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="319" y="20" class="chip">MCP</text>
+    <rect x="382" width="92" height="30" rx="15" fill="#30D158" fill-opacity="0.10" stroke="#30D158" stroke-opacity="0.30"/>
+    <text x="398" y="20" class="chipStrong">KEYLESS</text>
+  </g>
+
+  <text x="1522" y="78" text-anchor="end" class="repo">github.com/chadi0x/TheBigBrother</text>
+
+  <g transform="translate(1340, 196)">
+    <circle r="132" fill="none" stroke="#0A84FF" stroke-opacity="0.16"/>
+    <circle r="104" fill="none" stroke="#64D2FF" stroke-opacity="0.12" stroke-dasharray="4 8"/>
+    <circle r="72" fill="none" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <circle r="54" fill="#0A0D11" stroke="#0A84FF" stroke-opacity="0.38"/>
+    <text y="6" text-anchor="middle" fill="#F5F5F7" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;font-size:34px;font-weight:700;letter-spacing:-2px;">158</text>
+    <text y="26" text-anchor="middle" fill="#6E6E73" style="font-family:'SF Mono',monospace;font-size:8px;letter-spacing:2px;">ENGINES</text>
+    <circle cx="0" cy="-132" r="4" fill="#64D2FF"/>
+    <circle cx="104" cy="0" r="4" fill="#0A84FF"/>
+    <circle cx="-72" cy="0" r="3" fill="#30D158"/>
+    <text x="112" y="36" class="chip">16 PACKS</text>
+    <text x="-166" y="-16" class="chip">157 KEYLESS</text>
+  </g>
+</svg>

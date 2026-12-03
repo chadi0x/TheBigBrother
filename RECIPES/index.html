@@ -1,0 +1,1090 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Keyless OSINT platform with CLI, MCP, cases, watchlists and reports.">
+      
+      
+      
+        <link rel="canonical" href="https://chadi0x.github.io/TheBigBrother/RECIPES/">
+      
+      
+        <link rel="prev" href="../MCP/">
+      
+      
+        <link rel="next" href="../COMPARISONS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Recipes - The Big Brother</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#recipes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Big Brother" class="md-header__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Big Brother
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Recipes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Big Brother" class="md-nav__button md-logo" aria-label="The Big Brother" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Big Brother
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chadi0x/TheBigBrother" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chadi0x/TheBigBrother
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VX2_ALPHA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VX.2 Alpha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-full-passive-domain-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Full passive domain audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-email-security-posture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Email security posture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-authorized-person-investigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Authorized person investigation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cloud-storage-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cloud storage exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-appsec-supply-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. AppSec / supply chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-malware-document-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Malware / document triage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-threat-intel-on-an-ioc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Threat intel on an IOC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-case-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Case + report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-watchlist-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Watchlist monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-mcp-agent-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. MCP agent workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-raw-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Raw API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-docker-with-auth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Docker with auth
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPARISONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FAQ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BENCHMARKS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ROADMAP_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TOOL_CATALOG_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE_VX2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-full-passive-domain-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Full passive domain audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-email-security-posture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Email security posture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-authorized-person-investigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Authorized person investigation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cloud-storage-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cloud storage exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-appsec-supply-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. AppSec / supply chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-malware-document-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Malware / document triage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-threat-intel-on-an-ioc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Threat intel on an IOC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-case-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Case + report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-watchlist-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Watchlist monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-mcp-agent-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. MCP agent workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-raw-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Raw API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-docker-with-auth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Docker with auth
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="recipes">Recipes<a class="headerlink" href="#recipes" title="Permanent link">&para;</a></h1>
+<p>Practical workflows with the CLI, API, or MCP. Use only on assets you own or
+have written permission to assess.</p>
+<h2 id="1-full-passive-domain-audit">1. Full passive domain audit<a class="headerlink" href="#1-full-passive-domain-audit" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>domain_investigation<span class="w"> </span>example.com
+</code></pre></div>
+<p>Runs DNS, email authentication, subdomains, security.txt and HTTP posture in
+parallel and merges the findings into one envelope.</p>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>domain_investigation<span class="w"> </span>example.com<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>domain.json
+</code></pre></div>
+<h2 id="2-email-security-posture">2. Email security posture<a class="headerlink" href="#2-email-security-posture" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>email_auth_audit<span class="w"> </span>example.com
+</code></pre></div>
+<p>Checks SPF, DMARC, DKIM selectors, MTA-STS, BIMI, CAA, MX and NS.</p>
+<h2 id="3-authorized-person-investigation">3. Authorized person investigation<a class="headerlink" href="#3-authorized-person-investigation" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>person_investigation<span class="w"> </span>analyst@example.com<span class="w"> </span>--authorized
+</code></pre></div>
+<p>Detects email/username/phone, runs the relevant public-source tools, and merges
+the result. Person-targeting tools require authorization.</p>
+<h2 id="4-cloud-storage-exposure">4. Cloud storage exposure<a class="headerlink" href="#4-cloud-storage-exposure" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>s3_bucket_audit<span class="w"> </span>my-bucket
+bb<span class="w"> </span>run<span class="w"> </span>gcs_bucket_audit<span class="w"> </span>my-bucket
+bb<span class="w"> </span>run<span class="w"> </span>azure_blob_audit<span class="w"> </span>myaccount/mycontainer
+bb<span class="w"> </span>run<span class="w"> </span>firebase_scan<span class="w"> </span>myapp
+</code></pre></div>
+<p>Checks public listing, ACLs/policies, uniform access, public access prevention
+and Firebase surfaces.</p>
+<h2 id="5-appsec-supply-chain">5. AppSec / supply chain<a class="headerlink" href="#5-appsec-supply-chain" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>dependency_audit<span class="w"> </span>npm:lodash@4.17.20
+bb<span class="w"> </span>run<span class="w"> </span>package_typosquat<span class="w"> </span>loadsh
+bb<span class="w"> </span>run<span class="w"> </span>ci_cd_posture<span class="w"> </span>owner/repo
+bb<span class="w"> </span>run<span class="w"> </span>dockerfile_audit<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>Dockerfile<span class="k">)</span><span class="s2">"</span>
+bb<span class="w"> </span>run<span class="w"> </span>iac_scan<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>main.tf<span class="k">)</span><span class="s2">"</span>
+bb<span class="w"> </span>run<span class="w"> </span>js_recon<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>openapi_audit<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>cors_csp_audit<span class="w"> </span>https://example.com
+bb<span class="w"> </span>run<span class="w"> </span>oauth_oidc_audit<span class="w"> </span>https://accounts.example.com
+</code></pre></div>
+<h2 id="6-malware-document-triage">6. Malware / document triage<a class="headerlink" href="#6-malware-document-triage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>binary_triage<span class="w"> </span>--file<span class="w"> </span>sample.bin
+bb<span class="w"> </span>run<span class="w"> </span>pe_analysis<span class="w"> </span>--file<span class="w"> </span>sample.exe
+bb<span class="w"> </span>run<span class="w"> </span>elf_analysis<span class="w"> </span>--file<span class="w"> </span>sample.elf
+bb<span class="w"> </span>run<span class="w"> </span>yara_scan<span class="w"> </span>--file<span class="w"> </span>sample.bin
+bb<span class="w"> </span>run<span class="w"> </span>pdf_forensics<span class="w"> </span>--file<span class="w"> </span>document.pdf
+bb<span class="w"> </span>run<span class="w"> </span>office_forensics<span class="w"> </span>--file<span class="w"> </span>macro.docm
+bb<span class="w"> </span>run<span class="w"> </span>signature_scan<span class="w"> </span>--file<span class="w"> </span>sample.ps1
+bb<span class="w"> </span>run<span class="w"> </span>archive_inspector<span class="w"> </span>--file<span class="w"> </span>attachment.zip
+</code></pre></div>
+<p>All file tools accept base64 through the API and a file picker in the unified dashboard at <code>/</code>.
+Nothing is uploaded to a third party.</p>
+<h2 id="7-threat-intel-on-an-ioc">7. Threat intel on an IOC<a class="headerlink" href="#7-threat-intel-on-an-ioc" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>run<span class="w"> </span>urlhaus_lookup<span class="w"> </span>http://evil.example/payload.exe
+bb<span class="w"> </span>run<span class="w"> </span>threatfox_lookup<span class="w"> </span><span class="m">1</span>.2.3.4
+bb<span class="w"> </span>run<span class="w"> </span>urlscan_lookup<span class="w"> </span>example.com
+bb<span class="w"> </span>run<span class="w"> </span>openphish_lookup<span class="w"> </span>https://evil.example/login
+bb<span class="w"> </span>run<span class="w"> </span>cve_exploit_radar<span class="w"> </span>CVE-2024-3400
+</code></pre></div>
+<h2 id="8-case-report">8. Case + report<a class="headerlink" href="#8-case-report" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nv">CASE</span><span class="o">=</span><span class="k">$(</span>bb<span class="w"> </span>cases<span class="w"> </span>create<span class="w"> </span><span class="s2">"ACME Q4"</span><span class="w"> </span>--target<span class="w"> </span>acme.com<span class="w"> </span>--json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span>.id<span class="k">)</span>
+bb<span class="w"> </span>run<span class="w"> </span>domain_investigation<span class="w"> </span>acme.com<span class="w"> </span>--case<span class="w"> </span><span class="s2">"</span><span class="nv">$CASE</span><span class="s2">"</span>
+bb<span class="w"> </span>cases<span class="w"> </span>graph<span class="w"> </span><span class="s2">"</span><span class="nv">$CASE</span><span class="s2">"</span>
+bb<span class="w"> </span>cases<span class="w"> </span>note<span class="w"> </span><span class="s2">"</span><span class="nv">$CASE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"reviewed the DMARC gap"</span>
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span><span class="s2">"</span><span class="nv">$CASE</span><span class="s2">"</span><span class="w"> </span>--format<span class="w"> </span>pdf<span class="w"> </span>-o<span class="w"> </span>acme.pdf
+bb<span class="w"> </span>cases<span class="w"> </span>report<span class="w"> </span><span class="s2">"</span><span class="nv">$CASE</span><span class="s2">"</span><span class="w"> </span>--format<span class="w"> </span>stix<span class="w"> </span>-o<span class="w"> </span>acme.stix.json
+</code></pre></div>
+<h2 id="9-watchlist-monitoring">9. Watchlist monitoring<a class="headerlink" href="#9-watchlist-monitoring" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bb<span class="w"> </span>watch<span class="w"> </span>create<span class="w"> </span><span class="s2">"ACME DNS"</span><span class="w"> </span>--tool<span class="w"> </span>dns_intel<span class="w"> </span>--target<span class="w"> </span>acme.com<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--interval<span class="w"> </span><span class="m">21600</span><span class="w"> </span>--channel<span class="w"> </span>https://hooks.slack.com/services/...
+bb<span class="w"> </span>watch<span class="w"> </span>run<span class="w"> </span>&lt;watch-id&gt;
+bb<span class="w"> </span>watch<span class="w"> </span><span class="nb">history</span><span class="w"> </span>&lt;watch-id&gt;
+bb<span class="w"> </span>watch<span class="w"> </span>daemon<span class="w"> </span>--once
+</code></pre></div>
+<p>The first run is the baseline. Later runs alert only when the diff changes.</p>
+<h2 id="10-mcp-agent-workflow">10. MCP agent workflow<a class="headerlink" href="#10-mcp-agent-workflow" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"the-big-brother"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bb"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mcp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"serve"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Prompt examples:</p>
+<ul>
+<li>"Run <code>domain_investigation</code> on <code>example.com</code> and summarize the top risks."</li>
+<li>"Audit this JWT and explain the critical findings: <code>&lt;token&gt;</code>."</li>
+<li>"Create a case called ACME Q4 and add the next run to it."</li>
+<li>"Scan this file with YARA and tell me which rules matched."</li>
+</ul>
+<h2 id="11-raw-api">11. Raw API<a class="headerlink" href="#11-raw-api" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/tools/dns_intel/run<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"target":"example.com"}'</span>
+</code></pre></div>
+<p>With a case:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/v2/tools/dns_intel/run<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"target":"example.com","case_id":"case_..."}'</span>
+</code></pre></div>
+<h2 id="12-docker-with-auth">12. Docker with auth<a class="headerlink" href="#12-docker-with-auth" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">BB_API_KEYS</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.prod.yml<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>-d
+</code></pre></div>
+<p>Then send <code>X-API-Key</code> from the CLI/console/agent.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
