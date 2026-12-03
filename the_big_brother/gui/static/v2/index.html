@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Big Brother VX.2</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">BB</div>
+        <div>
+          <strong>THE BIG BROTHER</strong>
+          <span>VX.2 ALPHA</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-item active" data-view="overview"><span>◈</span> Overview</button>
+        <button class="nav-item" data-view="tools"><span>⌘</span> Tools</button>
+        <button class="nav-item" data-view="cases"><span>▣</span> Cases</button>
+        <button class="nav-item" data-view="watchlists"><span>◉</span> Watchlists</button>
+        <button class="nav-item" data-view="sources"><span>⇄</span> Sources</button>
+        <a class="nav-item" href="/v3/" target="_self"><span>✦</span> React VX.3</a>
+        <a class="nav-item" href="/" target="_self"><span>↩</span> Legacy console</a>
+      </nav>
+
+      <div class="rail-footer">
+        <div id="health-pill" class="pill">checking…</div>
+        <label class="key-label" for="api-key">API key (optional)</label>
+        <input id="api-key" class="input input-sm" type="password" placeholder="X-API-Key" autocomplete="off">
+        <div class="rail-note">Keyless by default · local-first</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Overview</h1>
+          <p id="view-subtitle">Keyless OSINT platform · CLI · MCP · cases · watchlists · reports</p>
+        </div>
+        <div class="top-actions">
+          <button id="refresh" class="btn btn-ghost" type="button">Refresh</button>
+          <a class="btn btn-accent" href="https://github.com/chadi0x/the-big-brother/blob/main/docs/VX2_ALPHA.md" target="_blank" rel="noreferrer">Alpha notes</a>
+        </div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

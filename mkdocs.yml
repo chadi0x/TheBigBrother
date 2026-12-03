@@ -1,0 +1,51 @@
+site_name: The Big Brother
+site_description: Keyless OSINT platform with CLI, MCP, cases, watchlists and reports.
+site_url: https://chadi0x.github.io/the-big-brother/
+repo_url: https://github.com/chadi0x/the-big-brother
+repo_name: chadi0x/the-big-brother
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: black
+      accent: teal
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - VX.2 Alpha: VX2_ALPHA.md
+  - CLI: CLI.md
+  - API v2: API.md
+  - MCP: MCP.md
+  - Recipes: RECIPES.md
+  - Comparisons: COMPARISONS.md
+  - FAQ: FAQ.md
+  - Benchmarks: BENCHMARKS.md
+  - Roadmap: ROADMAP_VX2.md
+  - Tool Catalog: TOOL_CATALOG_VX2.md
+  - Architecture: ARCHITECTURE_VX2.md
+  - Launch Playbook: LAUNCH_PLAYBOOK.md
+  - Upgrade Plan: UPGRADE_PLAN.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search

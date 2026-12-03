@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master", "vx2-*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Byte-compile the package
+        run: python -m compileall -q the_big_brother
+
+      - name: Lint the VX.2 core
+        run: |
+          python -m ruff check \
+            the_big_brother/core \
+            the_big_brother/cli \
+            the_big_brother/mcp \
+            the_big_brother/api \
+            the_big_brother/tools \
+            tests/test_core.py
+
+      - name: Check the VX.2 console JavaScript
+        run: node --check the_big_brother/gui/static/v2/app.js
+
+      - name: Run tests
+        run: python -m pytest -q
+
+  frontend:
+    name: React console build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: test -f dist/index.html
+
+  api:
+    name: API v2 smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Import the VX.2 router
+        run: |
+          python - <<'PY'
+          from the_big_brother.api.v2 import router
+          routes = sorted({route.path for route in router.routes})
+          assert "/api/v2/health" in routes
+          assert "/api/v2/tools" in routes
+          assert "/api/v2/tools/{tool_id}/run" in routes
+          assert "/api/v2/cases" in routes
+          assert "/api/v2/cases/{case_id}/graph" in routes
+          print(f"VX.2 router ready with {len(routes)} routes")
+          PY

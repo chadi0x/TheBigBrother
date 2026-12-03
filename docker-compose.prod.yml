@@ -1,0 +1,30 @@
+services:
+  the-big-brother:
+    build: .
+    image: ghcr.io/chadi0x/the-big-brother:vx2-alpha
+    container_name: bigbrother_vx2
+    ports:
+      - "8000:8000"
+    environment:
+      BB_ENV: production
+      BB_DATABASE_PATH: /app/data/bb.db
+      BB_REQUIRE_AUTH: "true"
+      BB_API_KEYS: ${BB_API_KEYS:?Set BB_API_KEYS to a comma-separated list of keys}
+      BB_RATE_LIMIT: "120"
+      BB_CORS_ORIGINS: ${BB_CORS_ORIGINS:-*}
+    volumes:
+      - bb-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v2/health', timeout=4)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
+
+volumes:
+  bb-data:

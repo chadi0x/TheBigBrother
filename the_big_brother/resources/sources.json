@@ -1,0 +1,397 @@
+{
+  "version": "11.0.0a1",
+  "updated": "2026-12-02",
+  "note": "Keyless-first source registry. Optional BYOK sources are additive, never required for a baseline run.",
+  "sources": [
+    {
+      "id": "cloudflare_doh",
+      "name": "Cloudflare DNS-over-HTTPS",
+      "url": "https://cloudflare-dns.com/dns-query",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["dns_intel", "cert_transparency", "typosquat_radar", "attack_surface"],
+      "rate_limit": "polite use",
+      "notes": "Primary DNS resolver fallback."
+    },
+    {
+      "id": "google_doh",
+      "name": "Google Public DNS",
+      "url": "https://dns.google/resolve",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["dns_intel", "attack_surface"],
+      "rate_limit": "polite use",
+      "notes": "Secondary DNS resolver."
+    },
+    {
+      "id": "crt_sh",
+      "name": "crt.sh Certificate Transparency",
+      "url": "https://crt.sh/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["cert_transparency", "origin_unmasker", "attack_surface"],
+      "rate_limit": "polite use; slow under load",
+      "notes": "Can return large result sets; bounded response handling required."
+    },
+    {
+      "id": "cert_spotter",
+      "name": "Cert Spotter",
+      "url": "https://api.certspotter.com/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["cert_transparency"],
+      "rate_limit": "free tier",
+      "notes": "Fallback when crt.sh is unavailable."
+    },
+    {
+      "id": "rdap",
+      "name": "RDAP",
+      "url": "https://rdap.org/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["dns_intel", "ip_intel", "domain_oracle"],
+      "rate_limit": "polite use",
+      "notes": "Successor to WHOIS; supports domains, IPs and ASNs."
+    },
+    {
+      "id": "ip_api",
+      "name": "ip-api.com",
+      "url": "http://ip-api.com/json/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["ip_intel", "ioc_enrich", "network_mapper"],
+      "rate_limit": "45/min",
+      "notes": "HTTP only on the free tier."
+    },
+    {
+      "id": "ipinfo",
+      "name": "ipinfo.io",
+      "url": "https://ipinfo.io/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["ip_intel"],
+      "rate_limit": "50k/month free",
+      "notes": "Basic lookup is keyless."
+    },
+    {
+      "id": "shodan_internetdb",
+      "name": "Shodan InternetDB",
+      "url": "https://internetdb.shodan.io/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["ip_intel", "ioc_enrich"],
+      "rate_limit": "polite use",
+      "notes": "Keyless subset of Shodan; no API key required."
+    },
+    {
+      "id": "otx",
+      "name": "AlienVault OTX",
+      "url": "https://otx.alienvault.com/api/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["ioc_enrich", "origin_unmasker", "cert_transparency"],
+      "rate_limit": "polite use",
+      "notes": "Pulses, passive DNS and related indicators."
+    },
+    {
+      "id": "urlhaus",
+      "name": "URLhaus (abuse.ch)",
+      "url": "https://urlhaus-api.abuse.ch/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["ioc_enrich"],
+      "rate_limit": "polite use",
+      "notes": "Malware URL records."
+    },
+    {
+      "id": "nvd",
+      "name": "NIST NVD API 2.0",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["cve_intel"],
+      "rate_limit": "rate limited without key",
+      "notes": "CVSS, CWE and references."
+    },
+    {
+      "id": "cisa_kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["cve_intel"],
+      "rate_limit": "daily feed",
+      "notes": "Authoritative exploited-in-the-wild signal."
+    },
+    {
+      "id": "first_epss",
+      "name": "FIRST EPSS",
+      "url": "https://api.first.org/data/v1/epss",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["cve_intel"],
+      "rate_limit": "polite use",
+      "notes": "Exploit prediction scoring."
+    },
+    {
+      "id": "hibp_pwned_passwords",
+      "name": "HIBP Pwned Passwords",
+      "url": "https://api.pwnedpasswords.com/range/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["password_pwned", "password_audit"],
+      "rate_limit": "polite use",
+      "notes": "k-anonymity range API; plaintext never leaves the process."
+    },
+    {
+      "id": "xposedornot",
+      "name": "XposedOrNot",
+      "url": "https://api.xposedornot.com/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["breach_vault"],
+      "rate_limit": "polite use",
+      "notes": "Keyless breach analytics; metadata only."
+    },
+    {
+      "id": "hacker_target",
+      "name": "HackerTarget",
+      "url": "https://api.hackertarget.com/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["cert_transparency", "origin_unmasker"],
+      "rate_limit": "50/day free",
+      "notes": "Host search and reverse IP fallback."
+    },
+    {
+      "id": "wayback_cdx",
+      "name": "Internet Archive Wayback CDX",
+      "url": "https://web.archive.org/cdx/search/cdx",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["wayback_spectre", "exposed_files"],
+      "rate_limit": "polite use; can be slow",
+      "notes": "Historical URL inventory."
+    },
+    {
+      "id": "npm_registry",
+      "name": "npm Registry",
+      "url": "https://registry.npmjs.org/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["supply_chain_audit"],
+      "rate_limit": "polite use",
+      "notes": "Package metadata and download counts."
+    },
+    {
+      "id": "pypi",
+      "name": "PyPI JSON API",
+      "url": "https://pypi.org/pypi/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["supply_chain_audit"],
+      "rate_limit": "polite use",
+      "notes": "Package metadata, releases and provenance."
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky AT Protocol",
+      "url": "https://public.api.bsky.app/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["bluesky_intel"],
+      "rate_limit": "polite use",
+      "notes": "Public profile and post data."
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit Public JSON",
+      "url": "https://www.reddit.com/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["reddit_intel"],
+      "rate_limit": "variable; datacenter IPs may be blocked",
+      "notes": "Arctic Shift fallback in the legacy engine."
+    },
+    {
+      "id": "discord",
+      "name": "Discord Invite API v10",
+      "url": "https://discord.com/api/v10/invites/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["discord_intel"],
+      "rate_limit": "polite use",
+      "notes": "Public invite metadata only."
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram Public Preview",
+      "url": "https://t.me/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["telegram_intel"],
+      "rate_limit": "polite use",
+      "notes": "Public channel/profile preview only."
+    },
+    {
+      "id": "nhtsa",
+      "name": "NHTSA vPIC",
+      "url": "https://vpic.nhtsa.dot.gov/api/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["vin_decoder"],
+      "rate_limit": "polite use",
+      "notes": "VIN decode and recall data."
+    },
+    {
+      "id": "binlist",
+      "name": "binlist.net",
+      "url": "https://lookup.binlist.net/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["bin_lookup"],
+      "rate_limit": "polite use",
+      "notes": "Only the first 8 digits are transmitted."
+    },
+    {
+      "id": "github",
+      "name": "GitHub REST API",
+      "url": "https://api.github.com/",
+      "auth": "optional",
+      "mode": "passive",
+      "used_by": ["code_hunter", "github_identity", "github_code_search"],
+      "rate_limit": "60/hour unauthenticated",
+      "notes": "A token raises limits for code search and repo analysis."
+    },
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "url": "https://www.virustotal.com/api/v3/",
+      "auth": "byok",
+      "mode": "passive",
+      "used_by": ["virustotal_lookup"],
+      "rate_limit": "4/min on free tier",
+      "notes": "Optional; keyless baseline still works."
+    },
+    {
+      "id": "censys",
+      "name": "Censys",
+      "url": "https://search.censys.io/api/",
+      "auth": "byok",
+      "mode": "passive",
+      "used_by": ["censys_lookup"],
+      "rate_limit": "free tier",
+      "notes": "Optional host and certificate search."
+    },
+    {
+      "id": "shodan",
+      "name": "Shodan API",
+      "url": "https://api.shodan.io/",
+      "auth": "byok",
+      "mode": "passive",
+      "used_by": ["shodan_lookup"],
+      "rate_limit": "plan dependent",
+      "notes": "Optional; InternetDB remains keyless."
+    },
+    {
+      "id": "abuseipdb",
+      "name": "AbuseIPDB",
+      "url": "https://api.abuseipdb.com/api/v2/",
+      "auth": "byok",
+      "mode": "passive",
+      "used_by": ["ip_reputation"],
+      "rate_limit": "1000/day free",
+      "notes": "Optional crowd-sourced abuse reports."
+    },
+    {
+      "id": "greynoise",
+      "name": "GreyNoise",
+      "url": "https://api.greynoise.io/",
+      "auth": "byok",
+      "mode": "passive",
+      "used_by": ["ip_reputation"],
+      "rate_limit": "community tier",
+      "notes": "Optional internet-background-noise classification."
+    },
+    {
+      "id": "bgpview",
+      "name": "BGPView",
+      "url": "https://api.bgpview.io/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["asn_intel"],
+      "rate_limit": "polite use",
+      "notes": "ASN, prefix and IP routing metadata."
+    },
+    {
+      "id": "openphish",
+      "name": "OpenPhish",
+      "url": "https://openphish.com/feed.txt",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["openphish_lookup", "phishtank_lookup"],
+      "rate_limit": "polite use",
+      "notes": "Public phishing URL feed; PhishTank link provided for verification."
+    },
+    {
+      "id": "gleif",
+      "name": "GLEIF LEI Records",
+      "url": "https://api.gleif.org/api/v1/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["public_records"],
+      "rate_limit": "polite use",
+      "notes": "Legal entity identifiers and registration status."
+    },
+    {
+      "id": "ensideas",
+      "name": "ENS Ideas",
+      "url": "https://api.ensideas.com/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["ens_lookup"],
+      "rate_limit": "polite use",
+      "notes": "Forward and reverse ENS resolution."
+    },
+    {
+      "id": "blockstream",
+      "name": "Blockstream Esplora",
+      "url": "https://blockstream.info/api/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["btc_trace"],
+      "rate_limit": "polite use",
+      "notes": "Bitcoin address and transaction data."
+    },
+    {
+      "id": "blockscout",
+      "name": "Blockscout",
+      "url": "https://eth.blockscout.com/api/v2/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["wallet_clustering"],
+      "rate_limit": "polite use",
+      "notes": "EVM address balances and transaction counterparties."
+    },
+    {
+      "id": "opensky",
+      "name": "OpenSky Network",
+      "url": "https://opensky-network.org/api/",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["flight_radar"],
+      "rate_limit": "anonymous quota",
+      "notes": "ADS-B state vectors inside a bounding box."
+    },
+    {
+      "id": "overpass",
+      "name": "OpenStreetMap Overpass",
+      "url": "https://overpass-api.de/api/interpreter",
+      "auth": "none",
+      "mode": "passive",
+      "used_by": ["overpass_poi"],
+      "rate_limit": "polite use",
+      "notes": "Nearby POIs and infrastructure."
+    }
+  ]
+}
