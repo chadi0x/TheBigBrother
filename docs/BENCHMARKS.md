@@ -68,7 +68,7 @@ fetch can increase it.
 
 Headless Chromium against `/` in the Docker image:
 
-- title: `The Big Brother VX.3`
+- title: `The Big Brother VX.2`
 - 101 tool cards rendered
 - search/filter works
 - `entity_extract` and `domain_investigation` run from the UI

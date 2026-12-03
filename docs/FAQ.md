@@ -56,11 +56,11 @@ platform itself; individual tools query the public sources listed in
 See [Comparisons](COMPARISONS.md). Short version: keyless-first, one contract
 across CLI/API/MCP/UI, cases + evidence graph, watchlists, and reports.
 
-## Why VX.2 and VX.3?
+## Why VX.2?
 
 - **VX.2** is the API/engine platform: typed tools, CLI, API v2, MCP, cases,
   watchlists, reports.
-- **VX.3** is the React console built on top of VX.2.
+- The React source remains in `web/`, but the single shipped dashboard is VX.2 at `/`; `/v2/` and `/v3/` redirect there.
 - The single unified dashboard is at `/`; the old `/v2/` and `/v3/` URLs redirect to it.
 
 ## How stable is it?

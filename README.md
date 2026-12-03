@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/dashboard.jpeg" alt="The Big Brother VX.3 dashboard" width="100%" />
+<img src="docs/assets/dashboard.jpeg" alt="The Big Brother VX.2 dashboard" width="100%" />
 
-# THE BIG BROTHER VX.3
+<br />
+
+# THE BIG BROTHER <sup>VX.2</sup>
 
 ### One dashboard. 158 engines. Zero required API keys.
 
@@ -12,12 +14,37 @@
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![MCP](https://img.shields.io/badge/MCP-native-5EEAD4)](https://modelcontextprotocol.io/)
+[![Tools](https://img.shields.io/badge/tools-158-0A84FF)](#tool-catalog)
+[![Keyless](https://img.shields.io/badge/keyless-157-30D158)](#tool-catalog)
 [![Tests](https://img.shields.io/badge/tests-176%20passing-5EEAD4)](#testing)
 [![License](https://img.shields.io/badge/license-MIT-E8C87A)](LICENSE)
 
-[Quickstart](#quickstart) · [Tool catalog](#tool-catalog) · [Architecture](#architecture) · [API](#rest-api-v2) · [MCP](#mcp-server) · [Security](#security-and-authorized-use) · [Docs](docs/)
+[Quickstart](#quickstart) · [Dashboard](#dashboard) · [Tool catalog](#tool-catalog) · [Architecture](#architecture) · [API](#rest-api-v2) · [MCP](#mcp-server) · [Security](#security-and-authorized-use) · [Docs](docs/)
 
 </div>
+
+---
+
+## At a glance
+
+<table>
+<tr>
+<td align="center" width="25%"><h2>158</h2><sub>TOOLS</sub></td>
+<td align="center" width="25%"><h2>16</h2><sub>PACKS</sub></td>
+<td align="center" width="25%"><h2>157</h2><sub>KEYLESS</sub></td>
+<td align="center" width="25%"><h2>0</h2><sub>REQUIRED API KEYS</sub></td>
+</tr>
+</table>
+
+| | |
+|---|---|
+| **Dashboard** | One Apple-inspired console at `/` with catalog tabs, search, sort, generated runners and result explorer |
+| **Tool registry** | 158 tools · 98 native plugins · 60 adapted modules · one `ResultEnvelope` contract |
+| **Surfaces** | Dashboard · CLI · REST API v2 · MCP (stdio + HTTP) |
+| **Evidence** | SQLite cases, runs, findings, IOCs, entities, edges, notes and a SHA-256 seal |
+| **Monitoring** | Watchlists, snapshots, structured diffs, webhooks and a scheduler |
+| **Reports** | Markdown · HTML · JSON · CSV · STIX 2.1 · MISP · PDF |
+| **Deployment** | Multi-stage Docker image, non-root user, healthcheck and persistent `data/` volume |
 
 ---
 
@@ -74,11 +101,11 @@ That same envelope is rendered by the dashboard, returned by the API, printed by
 
 The dashboard is the primary interface. Open **http://localhost:8000/** after starting the app.
 
-The VX.3 rebrand is intentionally restrained: pure black surfaces, SF-style system typography, glass navigation, electric-blue accents, segmented tabs and generous spacing. The aim is a product surface that feels calm and premium while still exposing a deep 158-tool catalog.
+The VX.2 rebrand is intentionally restrained: pure black surfaces, SF-style system typography, glass navigation, electric-blue accents, segmented tabs and generous spacing. The aim is a product surface that feels calm and premium while still exposing a deep 158-tool catalog.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  THE BIG BROTHER · VX.3 // COMMAND          Search · ⌘K · Operator          │
+│  THE BIG BROTHER · VX.2 // COMMAND          Search · ⌘K · Operator          │
 ├──────────────────────┬───────────────────────────────────────────────────────┤
 │  UNIFIED ENGINE      │  NEW VX.2 TOOLS                                      │
 │  CATALOG             │  ┌─────────────┬─────────────┬─────────────┐          │
@@ -104,6 +131,18 @@ The VX.3 rebrand is intentionally restrained: pure black surfaces, SF-style syst
 | **VX.1 ARSENAL** | 24 | Original VX.1 reference engines |
 
 Every tool card opens a generated runner. VX.2 tools support text, textarea, select, number, toggle and file inputs, including base64 file uploads and authorization gates.
+
+### Performance
+
+The VX.2 dashboard is optimized for a fast first impression:
+
+- The hidden WebGL backdrop animation was removed.
+- The 158-tool registry is pre-warmed at startup.
+- JSON responses are gzip-compressed (`/api/v2/tools`: ~110 KB → ~19 KB).
+- Catalog cards use `content-visibility` so off-screen cards do not block paint.
+- The dashboard loads the merged registry in one pass with no duplicate tool fetches.
+
+Warm local measurement: **FCP ~0.65s · DOMContentLoaded ~0.77s · `/api/v2/tools` ~64ms**.
 
 ---
 

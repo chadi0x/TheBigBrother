@@ -1,5 +1,5 @@
 /* ============================================================================
-   THE BIG BROTHER // VX.3 REBRAND
+   THE BIG BROTHER // VX.2 REBRAND
    Apple-inspired premium surface: pure black, soft glass, electric blue,
    generous spacing and restrained typography.
    Loaded after 3.css and sovereign.css.
@@ -645,6 +645,8 @@ h1, h2, h3, h4, .vx-tool-name, .vx-result-headline h2, .vx-brand-copy b {
     gap: 14px;
 }
 .vx-tool-card {
+    content-visibility: auto;
+    contain-intrinsic-size: 220px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: linear-gradient(180deg, #151516, #0e0e0f);
@@ -885,7 +887,7 @@ h1, h2, h3, h4, .vx-tool-name, .vx-result-headline h2, .vx-brand-copy b {
     }
 }
 
-/* ------------------------------------------------------------------ VX.3 topbar navigation */
+/* ------------------------------------------------------------------ VX.2 topbar navigation */
 .vx-topbar {
     display: grid;
     grid-template-columns: minmax(250px, auto) minmax(360px, 1fr) minmax(330px, auto);
@@ -1020,7 +1022,7 @@ h1, h2, h3, h4, .vx-tool-name, .vx-result-headline h2, .vx-brand-copy b {
 .vx-operator-chip small,
 .vx-operator-chip span span { font-size: 6.5px; }
 
-/* ------------------------------------------------------------------ VX.3 sidebar */
+/* ------------------------------------------------------------------ VX.2 sidebar */
 #nav-dock {
     background: linear-gradient(180deg, rgba(9, 9, 10, 0.96), rgba(4, 4, 5, 0.98));
 }

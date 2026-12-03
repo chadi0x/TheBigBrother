@@ -27,9 +27,8 @@ project uses semantic versioning with an alpha suffix for VX.2.
   Actuator, Prometheus, RabbitMQ, Kibana, Jupyter, MinIO).
 - **VX.2 console**: dependency-free UI at `/v2/` for tools, cases, graphs,
   watchlists and source health.
-- **VX.3 React console**: Vite + React + TypeScript UI at `/v3/`, built in CI
-  and in the Docker image. The final alpha ships a unified premium Command
-  Center: 158-tool catalog with pack filters, live search, a ⌘K command palette,
+- **React console source**: Vite + React + TypeScript source in `web/`, built
+  in CI and in the Docker image. The final VX.2 alpha ships a unified premium Command Center: 158-tool catalog with pack filters, live search, a ⌘K command palette,
   smart target routing, sticky tool inspector, cases, graphs and source health.
   The final unified build merges the full VX.2 catalog into the legacy dashboard
   at `/`, with a dedicated **NEW VX.2 TOOLS** tab for the 97 native VX.2 engines.

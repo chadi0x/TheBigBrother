@@ -1,6 +1,7 @@
 from fastapi import FastAPI, BackgroundTasks, Response, UploadFile, File, Form
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel
 from uuid import uuid4
 import os
@@ -246,6 +247,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+
+@app.on_event("startup")
+async def _warm_vx2_registry() -> None:
+    """Build the 158-tool registry before the first dashboard request."""
+    try:
+        from the_big_brother.core.bootstrap import bootstrap
+
+        bootstrap()
+    except Exception:
+        pass
+
 
 @app.options("/{full_path:path}")
 async def preflight_options_handler(full_path: str):

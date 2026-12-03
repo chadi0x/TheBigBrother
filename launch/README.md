@@ -1,4 +1,4 @@
-# Launch Assets — The Big Brother VX.2/VX.3
+# Launch Assets — The Big Brother VX.2
 
 Everything needed to launch the project without inventing copy on the day.
 Adjust numbers and screenshots to the release you are actually shipping.

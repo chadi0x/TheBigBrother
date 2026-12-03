@@ -96,7 +96,7 @@ Docs: https://chadi0x.github.io/the-big-brother/
 **"Is this a SaaS?"**
 > No. It is self-hosted. Docker is the recommended path. There is no cloud account or telemetry.
 
-**"Why is the UI called VX.3 if the release is VX.2?"**
+**"Why VX.2?"**
 > VX.2 is the API/engine platform. The unified dashboard at `/` merges all 158 tools into the legacy shell; old `/v2/` and `/v3/` URLs redirect there.
 
 **"What is the license?"**
