@@ -34,10 +34,10 @@
              ============================================================ -->
         <header class="vx-topbar">
             <div class="vx-topbar-left">
-                <button id="btn-vx-mobile-nav" class="vx-top-icon-btn vx-mobile-nav-btn" onclick="window.vxToggleMobileNav()" aria-label="Open modules">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <button id="btn-vx-mobile-nav" class="vx-icon-btn vx-mobile-nav-btn" onclick="window.vxToggleMobileNav()" aria-label="Open navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
-                <button class="vx-brand" onclick="switchTab('tab-home', 'COMMAND CENTER')" aria-label="The Big Brother home">
+                <button class="vx-brand" onclick="window.vxPrimary('home'); switchTab('tab-home', 'COMMAND CENTER')" aria-label="The Big Brother home">
                     <span class="vx-brand-mark">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 22 8 22 16 12 22 2 16 2 8 12 2"/><path d="M12 22V12M2 8l10 4 10-4"/></svg>
                     </span>
@@ -47,43 +47,43 @@
                     </span>
                 </button>
                 <span class="vx-version-chip">VX.3</span>
-                <span class="vx-engine-live">
-                    <span class="vx-pulse-dot"></span>
-                    <canvas id="hud-pulse-canvas" width="42" height="16"></canvas>
-                    <span id="hud-engine-status">OPERATIONAL</span>
-                </span>
             </div>
 
-            <button class="vx-command-search" onclick="window.cmdPalette.toggle()" aria-label="Open command palette">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
-                <span>Search modules, tools, targets…</span>
-                <kbd>⌘ K</kbd>
-            </button>
+            <nav class="vx-primary-tabs" aria-label="Primary navigation">
+                <button class="vx-primary-tab active" data-primary="home" onclick="window.vxPrimary('home'); switchTab('tab-home', 'COMMAND CENTER')">Overview</button>
+                <button class="vx-primary-tab" data-primary="tools" onclick="window.vxOpenAllTools()">Tools <em>158</em></button>
+                <button class="vx-primary-tab" data-primary="new" onclick="window.vxOpenNewTools()">New <em>97</em></button>
+                <button class="vx-primary-tab" data-primary="analyst" onclick="window.vxPrimary('analyst'); switchTab('tab-analyst', 'AI ANALYST')">AI Analyst</button>
+                <button class="vx-primary-tab" data-primary="modules" onclick="window.vxOpenModules()">Modules</button>
+            </nav>
 
             <div class="vx-topbar-right">
-                <div class="vx-live-chips">
-                    <span class="vx-live-chip">CPU <b id="meter-cpu">--</b></span>
-                    <span class="vx-live-chip">MEM <b id="meter-mem">--</b></span>
-                    <span class="vx-live-chip">LAT <b id="meter-latency">--</b></span>
-                    <span class="hide" id="meter-workers">8</span>
-                    <span class="hide" id="meter-redis">ONLINE</span>
-                </div>
-                <button class="vx-top-icon-btn" onclick="switchTab('tab-arsenal', 'VX ARSENAL')" title="Open the unified tool catalog">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
-                    <span id="topbar-tool-count">158 TOOLS</span>
+                <button class="vx-command-search vx-command-compact" onclick="window.cmdPalette.toggle()" aria-label="Open command palette">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+                    <span>Search</span>
+                    <kbd>⌘ K</kbd>
                 </button>
-                <button id="btn-vx-inspector" class="vx-top-icon-btn" onclick="window.vxToggleInspector()" title="Open intelligence inspector">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M7 8h4M7 12h4M7 16h4"/></svg>
-                    <span>Inspector</span>
+                <span class="vx-engine-live">
+                    <span class="vx-pulse-dot"></span>
+                    <span id="hud-engine-status">LIVE</span>
+                    <span class="vx-live-count">158</span>
+                </span>
+                <button id="btn-vx-inspector" class="vx-icon-btn" onclick="window.vxToggleInspector()" title="Open intelligence inspector" aria-label="Open inspector">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M7 8h4M7 12h4M7 16h4"/></svg>
                 </button>
-                <button id="btn-audio-toggle" class="vx-top-icon-btn" title="Toggle tactical audio">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19 4.9a10 10 0 0 1 0 14.2M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-                    <span class="audio-text">Audio</span>
+                <button id="btn-audio-toggle" class="vx-icon-btn" title="Toggle audio" aria-label="Toggle audio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19 4.9a10 10 0 0 1 0 14.2M15.5 8.5a5 5 0 0 1 0 7"/></svg>
                 </button>
                 <div class="vx-operator-chip">
                     <span class="vx-operator-dot"></span>
-                    <div><b>OPERATOR</b><span>CLEARANCE // VX</span></div>
+                    <div><b>OPERATOR</b><span>LOCAL SESSION</span></div>
                 </div>
+                <span class="hide" id="meter-cpu">--</span>
+                <span class="hide" id="meter-mem">--</span>
+                <span class="hide" id="meter-latency">--</span>
+                <span class="hide" id="meter-workers">8</span>
+                <span class="hide" id="meter-redis">ONLINE</span>
+                <canvas class="hide" id="hud-pulse-canvas" width="42" height="16"></canvas>
             </div>
         </header>
 
@@ -96,7 +96,7 @@
             <!-- LEFT NAVIGATION RAIL (COLLAPSIBLE TACTICAL DOCK) -->
             <aside id="nav-dock" class="bb-col-nav tactical-nav-rail">
                 <div class="nav-dock-header">
-                    <span class="dock-label mono small-text dim">INTELLIGENCE MODULES</span>
+                    <span class="dock-label">WORKSPACE</span>
                     <button class="dock-collapse-btn" onclick="toggleNavDock()" title="Toggle dock width">
                         <svg class="nav-icon-svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
@@ -142,6 +142,14 @@
                         </li>
                     </ul>
                 </div>
+
+                <details class="nav-modules">
+                    <summary class="nav-modules-summary">
+                        <span>ADVANCED MODULES</span>
+                        <em>28 MODULES</em>
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="nav-modules-body">
 
                 <!-- ADVANCED LABS -->
                 <div class="nav-category-block">
@@ -325,6 +333,8 @@
                         </li>
                     </ul>
                 </div>
+                    </div>
+                </details>
             </aside>
 
             <!-- CENTER STAGE (THE INVESTIGATION CANVAS) -->

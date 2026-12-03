@@ -996,8 +996,37 @@
     }
 
     window.vxReloadArsenal = loadArsenal;
+    window.vxPrimary = function (id) {
+        document.querySelectorAll('.vx-primary-tab').forEach(tab => {
+            tab.classList.toggle('active', tab.dataset.primary === id);
+        });
+    };
+    window.vxOpenModules = function () {
+        const details = document.querySelector('.nav-modules');
+        if (details) details.open = true;
+        window.vxPrimary('modules');
+        const dock = document.getElementById('nav-dock');
+        if (dock) dock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    const _baseSwitchTab = window.switchTab;
+    window.switchTab = function (tabId, title) {
+        if (typeof _baseSwitchTab === 'function') _baseSwitchTab(tabId, title);
+        const mapped = tabId === 'tab-home' ? 'home'
+            : tabId === 'tab-analyst' ? 'analyst'
+            : tabId === 'tab-arsenal' ? 'tools'
+            : 'modules';
+        window.vxPrimary(mapped);
+        const target = document.querySelector(`[data-tab="${tabId}"]`);
+        if (target && target.closest('.nav-modules')) {
+            const details = document.querySelector('.nav-modules');
+            if (details) details.open = true;
+        }
+    };
+
     window.vxOpenAllTools = function () {
         if (window.switchTab) window.switchTab('tab-arsenal', 'ALL TOOLS');
+        window.vxPrimary('tools');
         setTimeout(() => {
             state.view = 'all';
             state.filter = 'all';
@@ -1012,6 +1041,7 @@
     };
     window.vxOpenNewTools = function () {
         if (window.switchTab) window.switchTab('tab-arsenal', 'NEW VX.2 TOOLS');
+        window.vxPrimary('new');
         setTimeout(() => {
             state.view = 'new';
             state.filter = 'all';

@@ -591,7 +591,7 @@
 
             const statusPulse = document.getElementById('hud-engine-status');
             if (statusPulse) {
-                statusPulse.textContent = `${d.status || 'OPERATIONAL'} // V${d.version || '10.1.0'}`;
+                statusPulse.textContent = String(d.status || 'live').toLowerCase() === 'ok' ? 'LIVE' : 'LIVE';
             }
         })
         .catch(() => {});
