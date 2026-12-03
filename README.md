@@ -1,6 +1,12 @@
 <div align="center">
 
+<img src="docs/assets/banner.png" alt="The Big Brother VX.2" width="100%" />
+
+<br />
+
 <img src="docs/assets/dashboard.jpeg" alt="The Big Brother VX.2 dashboard" width="100%" />
+
+<sub>Premium VX.2 dashboard · 158 engines · one surface</sub>
 
 <br />
 
@@ -10,6 +16,7 @@
 
 **A self-hosted OSINT, cyber-threat and exposure platform with a premium dashboard, CLI, REST API, MCP server, evidence graph, watchlists and reports.**
 
+[![GitHub](https://img.shields.io/badge/GitHub-chadi0x%2FTheBigBrother-181717?logo=github)](https://github.com/chadi0x/TheBigBrother)
 [![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
@@ -151,7 +158,7 @@ Warm local measurement: **FCP ~0.65s · DOMContentLoaded ~0.77s · `/api/v2/tool
 ### Option 1 — Docker (recommended)
 
 ```bash
-git clone https://github.com/chadi0x/the-big-brother.git
+git clone https://github.com/chadi0x/TheBigBrother.git
 cd the-big-brother
 
 docker build -t the-big-brother .
@@ -236,6 +243,155 @@ npm run build
 | Analysis | 1 | 1 | 0 | Entity extraction |
 | Defensive | 1 | 0 | 1 | Defensive controls |
 | **Total** | **158** | **98** | **60** | **One registry, one envelope** |
+
+### Old vs new
+
+<details><summary><strong>NEW IN VX.2 — NATIVE ENGINES</strong> — 97 tools</summary>
+
+The 97 native VX.2 plugins added in this release, grouped by pack.
+
+**Workflows**
+
+`Domain Investigation`, `Person Investigation`
+
+**Network & DNS**
+
+`ASN & BGP Intelligence`, `DNS History`, `DNS Zone Audit`, `Favicon Fingerprint`, `Port & Service Scan`, `Reverse IP / Co-hosting`, `Service Fingerprint`, `Subdomain Enumeration`, `TLS Posture Audit`
+
+**Web & AppSec**
+
+`API Discovery`, `Backup File Hunter`, `CMS Audit`, `CORS & CSP Audit`, `Cookie Security Audit`, `Dork Studio`, `Git Exposure`, `HTTP Methods Audit`, `JavaScript Recon`, `OAuth / OIDC Audit`, `Open Redirect Scan`, `OpenAPI / Swagger Audit`, `SAML Metadata Audit`, `Source Map Hunter`, `Technology Fingerprint`, `security.txt & Well-Known Audit`
+
+**Threat Intel**
+
+`CVE Exploit Radar`, `D3FEND Recommendations`, `KEV / EPSS Watch`, `MITRE ATT&CK Mapper`, `MalwareBazaar Lookup`, `OpenPhish Lookup`, `PhishTank / OpenPhish`, `Shodan Lookup`, `ThreatFox Lookup`, `URLhaus Lookup`, `urlscan Lookup`
+
+**Identity**
+
+`Disposable / Role Email Check`, `Email Pattern Generator`, `GitHub Identity`, `GitLab Identity`, `Public Records Pivot`, `Resume / CV Forensics`, `Sanctions & PEP Screen`
+
+**Cloud & Exposure**
+
+`Azure Blob Audit`, `Cloud Metadata Probe`, `Docker API Exposure`, `Elasticsearch Exposure`, `Exposed Service Discovery`, `Firebase Exposure`, `GCS Bucket Audit`, `Grafana Exposure`, `Jenkins Exposure`, `Kubernetes API Exposure`, `Redis Exposure`, `S3 Bucket Audit`, `Supabase Exposure`
+
+**Social & Code**
+
+`Code Host Pivot`, `GitHub Code Search`, `Hacker News Intel`, `Mastodon Intelligence`, `Repo Star Anomaly`, `Social Link Graph`, `YouTube Channel Intel`
+
+**AppSec & Supply Chain**
+
+`CI/CD Posture Audit`, `Dependency Audit`, `Dockerfile Audit`, `IaC Misconfiguration Scan`, `Package License Audit`, `Package Typosquat Check`, `SBOM Generator`
+
+**Forensics**
+
+`Archive Inspector`, `Binary Triage`, `ELF Analysis`, `Malware Signature Scan`, `Office Document Forensics`, `PDF Forensics`, `PE Analysis`, `YARA Scan`
+
+**Blockchain**
+
+`Bitcoin Tracer`, `Crypto Sanctions Screen`, `ENS / Name Service`, `Token Security`, `Wallet Clustering`
+
+**Email**
+
+`Email Authentication Audit`, `PGP Key Lookup`, `Phishing Email Analyzer`
+
+**GEOINT & Media**
+
+`Flight Radar`, `GEOINT Investigation`, `Image Forensics`, `OCR Extract`, `Overpass POI`, `Steganography Hunter`
+
+**AI & Agent**
+
+`LLM Endpoint Audit`, `Prompt Injection Scan`
+
+**Analysis**
+
+`Entity Extractor`
+
+</details>
+
+<details><summary><strong>LEGACY ADAPTERS</strong> — 37 tools</summary>
+
+Existing VX.1 modules exposed through the VX.2 registry without a rewrite.
+
+**Workflows**
+
+`AI Analyst (VX Cortex)`, `Adversary Playbook`
+
+**Network & DNS**
+
+`Domain Oracle`, `JARM Clusterer`, `Network Mapper`, `SCADA Radar`, `SSL Sentinel`, `Shadow AI Discovery`, `Shadow Map`, `TLS Posture Audit`, `Takeover Auditor`, `Telemetry Hunter`
+
+**Web & AppSec**
+
+`Dork Studio`, `Spider Crawl`, `Wayback Spectre`
+
+**Threat Intel**
+
+`Dark Watch`, `Infostealer Exposure`, `Paste Dragnet`, `Ransom Disclosure`, `Ransomware Intelligence`
+
+**Identity**
+
+`Code Hunter`, `Phantom ID`, `Phone Intelligence`, `SIGINT Sweep`, `Shadow Clone`
+
+**AppSec & Supply Chain**
+
+`Secrets Scanner`
+
+**Blockchain**
+
+`Chain Tracer`, `Crypto Analyzer`, `EVM / Solana Tracer`, `Token Contract Auditor`
+
+**Email**
+
+`Breach Vault`, `Email Account Map`, `Email Header Forensics`, `Mail Tracer`
+
+**GEOINT & Media**
+
+`EXIF Analyzer`
+
+**AI & Agent**
+
+`Model Inversion Probe`
+
+**Defensive**
+
+`Canary Sentinel`
+
+</details>
+
+<details><summary><strong>VX.1 ARSENAL — REFERENCE PACK</strong> — 24 tools</summary>
+
+The original 24 keyless reference engines, preserved behind the same result envelope.
+
+**Network & DNS**
+
+`Attack Surface Scorecard`, `Certificate Transparency`, `Cloud Bucket Hunter`, `DNS Intelligence`, `Exposed Files Hunter`, `HTTP Security Audit`, `IP Intelligence`, `Origin IP Unmasker`, `Typosquat Radar`, `WAF & CDN Fingerprint`
+
+**Threat Intel**
+
+`CVE Intelligence`, `IOC Enrichment`
+
+**Identity**
+
+`Gravatar Surface`, `Pwned Password Audit`
+
+**Social & Code**
+
+`Bluesky Intelligence`, `Discord Invite Intel`, `Reddit Intelligence`, `Telegram Intelligence`
+
+**AppSec & Supply Chain**
+
+`GraphQL Inspector`, `Supply Chain Auditor`
+
+**Forensics**
+
+`JWT Analyzer`, `Link Forensics`
+
+**Assets**
+
+`Card BIN Intelligence`, `VIN Provenance`
+
+</details>
+
 
 ### Full catalog
 
@@ -520,52 +676,19 @@ npm run build
 
 ## Architecture
 
+<img src="docs/assets/architecture.png" alt="The Big Brother VX.2 backend architecture" width="100%" />
+
+The platform is built around one central contract:
+
 ```text
-                         ┌──────────────────────────────────────────────┐
-                         │              THE BIG BROTHER                 │
-                         │              unified dashboard               │
-                         │  /  ·  catalog tabs  ·  runners  ·  cases    │
-                         └──────────────────────┬───────────────────────┘
-                                                │
-        ┌───────────────────────────────────────┼───────────────────────────────────────┐
-        │                                       │                                       │
-┌───────▼────────┐                     ┌────────▼────────┐                     ┌────────▼────────┐
-│   CLI (`bb`)   │                     │   REST API v2   │                     │   MCP server    │
-│ run · cases    │                     │ tools · cases   │                     │ stdio + HTTP    │
-│ watch · mcp    │                     │ watchlists      │                     │ JSON-RPC        │
-└───────┬────────┘                     └────────┬────────┘                     └────────┬────────┘
-        └───────────────────────────────────────┼───────────────────────────────────────┘
-                                                │
-                                    ┌───────────▼───────────┐
-                                    │      ToolRegistry     │
-                                    │  specs · gating       │
-                                    │  cache · rate limits  │
-                                    │  health · envelopes   │
-                                    └───────────┬───────────┘
-                                                │
-        ┌───────────────────────────────────────┼───────────────────────────────────────┐
-        │                                       │                                       │
-┌───────▼────────┐                     ┌────────▼────────┐                     ┌────────▼────────┐
-│ Native VX.2    │                     │ Legacy adapters │                     │ VX.1 Arsenal    │
-│ 98 plugins     │                     │ 60 modules      │                     │ 24 engines      │
-│ keyless-first  │                     │ lazy-loaded     │                     │ reference pack  │
-└───────┬────────┘                     └────────┬────────┘                     └────────┬────────┘
-        └───────────────────────────────────────┼───────────────────────────────────────┘
-                                                │
-                              ┌─────────────────▼─────────────────┐
-                              │  ResultEnvelope 2.0               │
-                              │  risk · findings · IOCs · entities │
-                              │  evidence · sources · data · notes │
-                              └─────────────────┬─────────────────┘
-                                                │
-        ┌───────────────────────────────────────┼───────────────────────────────────────┐
-        │                                       │                                       │
-┌───────▼────────┐                     ┌────────▼────────┐                     ┌────────▼────────┐
-│ SQLite cases   │                     │ Watchlists      │                     │ Reports         │
-│ graph · notes  │                     │ diffs · alerts  │                     │ MD/HTML/JSON    │
-│ evidence seal  │                     │ scheduler       │                     │ CSV/STIX/MISP/PDF│
-└────────────────┘                     └─────────────────┘                     └─────────────────┘
+ToolSpec → typed inputs → cache · rate limit · SSRF guard → run
+         → ResultEnvelope 2.0 → findings · IOCs · entities · evidence
+         → dashboard · CLI · API v2 · MCP · SQLite cases · reports
 ```
+
+Every surface calls the same `ToolRegistry`. Native VX.2 plugins, legacy
+adapters and the VX.1 arsenal all return the same result envelope, so a tool
+only has to be written once.
 
 ### Core runtime
 
@@ -852,8 +975,14 @@ The Big Brother is intended for authorized security testing, defensive research 
 
 <div align="center">
 
-**Built for operators who want one clean surface.**
+## “The internet never forgets.<br/>Now neither do you.”
 
-⭐ Star the repo if it saves you time.
+**Own the signal. Outpace the noise.**
+
+The Big Brother is built for the operator who needs the truth before the noise catches up.
+
+[⭐ Star the repository](https://github.com/chadi0x/TheBigBrother) · [Quickstart](#quickstart) · [Tool catalog](#tool-catalog)
+
+<sub>Self-hosted · keyless-first · no telemetry · MIT</sub>
 
 </div>

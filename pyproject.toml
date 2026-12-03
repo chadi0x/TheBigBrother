@@ -51,9 +51,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/chadi0x/the-big-brother"
-Repository = "https://github.com/chadi0x/the-big-brother"
-Issues = "https://github.com/chadi0x/the-big-brother/issues"
+Homepage = "https://github.com/chadi0x/TheBigBrother"
+Repository = "https://github.com/chadi0x/TheBigBrother"
+Issues = "https://github.com/chadi0x/TheBigBrother/issues"
 
 [project.scripts]
 the-big-brother = "the_big_brother.__main__:main"

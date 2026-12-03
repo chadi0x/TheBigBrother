@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="The Big Brother VX.2 backend architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="55%" stop-color="#080b10"/>
+      <stop offset="100%" stop-color="#030405"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#30D158" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#30D158" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0A84FF" fill-opacity="0.7"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#30D158" fill-opacity="0.7"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -1.6px; fill: #F5F5F7; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; font-size: 13px; fill: #6E6E73; letter-spacing: 0.2px; }
+      .nodeTitle { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.2px; fill: #F5F5F7; }
+      .nodeSub { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; letter-spacing: 0.6px; fill: #6E6E73; }
+      .nodeValue { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.8px; fill: #64D2FF; }
+      .label { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; letter-spacing: 1.2px; fill: #6E6E73; }
+      .flow { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8px; letter-spacing: 0.8px; fill: #48484A; }
+      .chip { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 8px; letter-spacing: 0.7px; fill: #A1A1A6; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <circle cx="800" cy="390" r="360" fill="url(#glowBlue)" filter="url(#soft)"/>
+  <circle cx="1200" cy="720" r="280" fill="url(#glowTeal)" filter="url(#soft)"/>
+
+  <text x="60" y="62" class="title">System Architecture</text>
+  <text x="60" y="86" class="subtitle">One registry · one result envelope · dashboard, CLI, API and MCP on the same contract.</text>
+  <text x="1540" y="62" text-anchor="end" class="chip">THE BIG BROTHER · VX.2</text>
+
+  <!-- Column labels -->
+  <text x="80" y="142" class="label">SURFACES</text>
+  <text x="452" y="142" class="label">TRANSPORT</text>
+  <text x="862" y="142" class="label">CORE</text>
+  <text x="1268" y="142" class="label">OUTPUT</text>
+
+  <!-- Client nodes -->
+  <g>
+    <rect x="60" y="174" width="280" height="92" rx="16" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <rect x="76" y="190" width="30" height="30" rx="9" fill="#0A84FF" fill-opacity="0.14" stroke="#0A84FF" stroke-opacity="0.30"/>
+    <text x="91" y="211" text-anchor="middle" fill="#64D2FF" style="font-family:'SF Mono',monospace;font-size:13px;">▦</text>
+    <text x="120" y="204" class="nodeTitle">Premium Dashboard</text>
+    <text x="120" y="222" class="nodeSub">CATALOG · RUNNERS · CASES</text>
+    <text x="76" y="254" class="nodeSub">ALL 158 TOOLS · 97 NEW VX.2</text>
+
+    <rect x="60" y="292" width="280" height="82" rx="16" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="80" y="322" class="nodeTitle">CLI · bb</text>
+    <text x="80" y="342" class="nodeSub">RUN · CASES · WATCH · MCP · SERVE</text>
+    <text x="80" y="360" class="nodeSub">AUTOMATION-FIRST</text>
+
+    <rect x="60" y="400" width="280" height="82" rx="16" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="80" y="430" class="nodeTitle">MCP Clients</text>
+    <text x="80" y="450" class="nodeSub">CLAUDE · CURSOR · CODEX · OLLAMA</text>
+    <text x="80" y="468" class="nodeSub">STDIO + HTTP JSON-RPC</text>
+  </g>
+
+  <!-- Transport nodes -->
+  <g>
+    <rect x="432" y="174" width="280" height="92" rx="16" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="452" y="204" class="nodeTitle">REST API v2</text>
+    <text x="452" y="224" class="nodeSub">TOOLS · CASES · WATCHLISTS</text>
+    <text x="452" y="242" class="nodeSub">AUTH · RATE LIMITS · REPORTS</text>
+    <text x="688" y="204" text-anchor="end" class="nodeValue">v2</text>
+
+    <rect x="432" y="292" width="280" height="82" rx="16" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="452" y="322" class="nodeTitle">MCP Server</text>
+    <text x="452" y="342" class="nodeSub">TYPED TOOLS · JSON SCHEMA</text>
+    <text x="452" y="360" class="nodeSub">AUTHORIZATION GATES</text>
+
+    <rect x="432" y="400" width="280" height="82" rx="16" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="452" y="430" class="nodeTitle">Auth &amp; Egress</text>
+    <text x="452" y="450" class="nodeSub">API KEYS · SSRF GUARD</text>
+    <text x="452" y="468" class="nodeSub">TOKEN BUCKET · TIMEOUTS</text>
+  </g>
+
+  <!-- Core registry -->
+  <g>
+    <rect x="772" y="220" width="336" height="190" rx="22" fill="#0D1015" stroke="#0A84FF" stroke-opacity="0.42"/>
+    <rect x="772" y="220" width="336" height="4" rx="2" fill="#0A84FF"/>
+    <text x="796" y="260" class="label" fill="#64D2FF">CENTRAL CONTRACT</text>
+    <text x="796" y="296" class="nodeTitle" style="font-size:24px;font-weight:700;letter-spacing:-0.8px;">ToolRegistry</text>
+    <text x="796" y="320" class="nodeSub">SPECS · INPUT SCHEMA · CACHE</text>
+    <text x="796" y="340" class="nodeSub">RATE LIMITS · HEALTH · GATING</text>
+    <text x="796" y="360" class="nodeSub">158 TOOLS · 16 PACKS</text>
+    <rect x="796" y="376" width="74" height="22" rx="11" fill="#30D158" fill-opacity="0.10" stroke="#30D158" stroke-opacity="0.28"/>
+    <text x="810" y="391" class="chip" fill="#30D158">KEYLESS 157</text>
+    <rect x="880" y="376" width="80" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="894" y="391" class="chip">NATIVE 98</text>
+    <rect x="970" y="376" width="84" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="984" y="391" class="chip">ADAPTED 60</text>
+  </g>
+
+  <!-- Output -->
+  <g>
+    <rect x="1268" y="174" width="272" height="120" rx="18" fill="#0D1015" stroke="#30D158" stroke-opacity="0.34"/>
+    <text x="1290" y="206" class="label" fill="#30D158">RESULT ENVELOPE 2.0</text>
+    <text x="1290" y="234" class="nodeTitle">Findings + evidence</text>
+    <text x="1290" y="254" class="nodeSub">RISK · IOCs · ENTITIES · SOURCES</text>
+    <text x="1290" y="272" class="nodeSub">DATA · NOTES · JSON-SAFE</text>
+
+    <rect x="1268" y="330" width="272" height="70" rx="14" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="1290" y="358" class="nodeTitle">SQLite Cases</text>
+    <text x="1290" y="378" class="nodeSub">RUNS · GRAPH · NOTES · SEAL</text>
+
+    <rect x="1268" y="420" width="272" height="70" rx="14" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="1290" y="448" class="nodeTitle">Watchlists</text>
+    <text x="1290" y="468" class="nodeSub">SNAPSHOTS · DIFFS · WEBHOOKS</text>
+
+    <rect x="1268" y="510" width="272" height="70" rx="14" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="1290" y="538" class="nodeTitle">Reports</text>
+    <text x="1290" y="558" class="nodeSub">MD · HTML · JSON · CSV · STIX · MISP · PDF</text>
+  </g>
+
+  <!-- Tool pools -->
+  <g>
+    <rect x="772" y="574" width="104" height="80" rx="14" fill="#101114" stroke="#64D2FF" stroke-opacity="0.26"/>
+    <text x="824" y="606" text-anchor="middle" class="nodeValue">97</text>
+    <text x="824" y="626" text-anchor="middle" class="nodeSub">NEW VX.2</text>
+    <text x="824" y="642" text-anchor="middle" class="nodeSub">NATIVE</text>
+
+    <rect x="888" y="574" width="104" height="80" rx="14" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="940" y="606" text-anchor="middle" class="nodeValue" fill="#A1A1A6">37</text>
+    <text x="940" y="626" text-anchor="middle" class="nodeSub">LEGACY</text>
+    <text x="940" y="642" text-anchor="middle" class="nodeSub">ADAPTERS</text>
+
+    <rect x="1004" y="574" width="104" height="80" rx="14" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.10"/>
+    <text x="1056" y="606" text-anchor="middle" class="nodeValue" fill="#A1A1A6">24</text>
+    <text x="1056" y="626" text-anchor="middle" class="nodeSub">VX.1</text>
+    <text x="1056" y="642" text-anchor="middle" class="nodeSub">ARSENAL</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="340" y1="220" x2="424" y2="220" stroke="#0A84FF" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="333" x2="424" y2="333" stroke="#0A84FF" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="441" x2="424" y2="441" stroke="#0A84FF" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="712" y1="220" x2="764" y2="220" stroke="#0A84FF" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="712" y1="333" x2="764" y2="333" stroke="#0A84FF" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1108" y1="252" x2="1260" y2="234" stroke="#30D158" stroke-opacity="0.60" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="1404" y1="294" x2="1404" y2="322" stroke="#30D158" stroke-opacity="0.45" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+  <line x1="1404" y1="400" x2="1404" y2="412" stroke="#30D158" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrowTeal)"/>
+  <line x1="1404" y1="490" x2="1404" y2="502" stroke="#30D158" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrowTeal)"/>
+  <line x1="940" y1="410" x2="824" y2="566" stroke="#64D2FF" stroke-opacity="0.30" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="940" y1="410" x2="940" y2="566" stroke="#64D2FF" stroke-opacity="0.30" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="940" y1="410" x2="1056" y2="566" stroke="#64D2FF" stroke-opacity="0.30" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <text x="354" y="210" class="flow">HTTP</text>
+  <text x="354" y="323" class="flow">HTTP</text>
+  <text x="354" y="431" class="flow">JSON-RPC</text>
+  <text x="724" y="210" class="flow">RUN</text>
+  <text x="724" y="323" class="flow">LIST/CALL</text>
+  <text x="1140" y="222" class="flow">ENVELOPE</text>
+
+  <!-- Footer -->
+  <line x1="60" y1="720" x2="1540" y2="720" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="60" y="754" class="label">DESIGN PRINCIPLES</text>
+  <text x="60" y="782" class="nodeSub">TYPED CONTRACTS · KEYLESS-FIRST · LOCAL-FIRST · AUTHORIZATION GATES · NO TELEMETRY</text>
+  <text x="1540" y="782" text-anchor="end" class="nodeSub">ONE TOOL · ONE CONTRACT · EVERY SURFACE</text>
+</svg>
