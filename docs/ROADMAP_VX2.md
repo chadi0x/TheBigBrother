@@ -1,6 +1,12 @@
 # The Big Brother VX.2 — Master Upgrade Plan
 
-> **Status:** Proposal · **Owner:** CHADI0X · **Horizon:** 18 weeks to VX.2, 36 weeks to VX.3
+> **Status:** VX.2 shipped · **Owner:** CHADI0X · **Next:** VX.3 research
+>
+> [!NOTE]
+> This document preserves the original VX.2 engineering plan. The shipped release
+> now contains **158 tools, 16 packs, 98 native plugins, 60 legacy adapters, 157
+> keyless tools, a unified dashboard, CLI, API v2, MCP, cases, watchlists and reports**.
+> Sections below are kept as roadmap history; future-looking items remain proposals.
 > **Codename:** `NEXUS` (platform) → `ORACLE` (agent) → `CONSTELLATION` (cloud/community)
 > **Companion docs:** [`TOOL_CATALOG_VX2.md`](./TOOL_CATALOG_VX2.md) · [`ARCHITECTURE_VX2.md`](./ARCHITECTURE_VX2.md) · [`LAUNCH_PLAYBOOK.md`](./LAUNCH_PLAYBOOK.md)
 

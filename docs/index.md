@@ -55,13 +55,12 @@ the same tools.
 - [VX.2 Roadmap](ROADMAP_VX2.md)
 - [Tool Catalog](TOOL_CATALOG_VX2.md)
 - [Architecture](ARCHITECTURE_VX2.md)
-- [Launch Playbook](LAUNCH_PLAYBOOK.md)
 
 ## Responsible use
 
 Use The Big Brother only on assets you own or have explicit written permission
 to assess. Active and person-targeting tools require `authorized=true`. Findings
-are leads, not proof. See [SECURITY.md](https://github.com/chadi0x/the-big-brother/blob/main/SECURITY.md)
+are leads, not proof. See [SECURITY.md](https://github.com/chadi0x/TheBigBrother/blob/main/SECURITY.md)
 and the disclaimer in the repository.
 
 ---

@@ -737,7 +737,7 @@ the-big-brother/
 │   └── resources/sources.json    # source registry
 ├── web/                          # React/Vite source (optional)
 ├── tests/test_core.py            # 176 tests
-├── docs/                         # architecture, API, catalog, recipes, launch
+├── docs/                         # architecture, API, catalog, recipes, assets
 ├── Dockerfile
 ├── docker-compose.yml
 ├── pyproject.toml
@@ -934,7 +934,6 @@ The tests use mocked HTTP fixtures, so no live network is required.
 | [FAQ](docs/FAQ.md) | Common questions |
 | [Benchmarks](docs/BENCHMARKS.md) | Reproducible numbers |
 | [Roadmap](docs/ROADMAP_VX2.md) | Next phases |
-| [Launch kit](launch/) | Show HN, Reddit, X and Product Hunt copy |
 
 ---
 
