@@ -3140,32 +3140,39 @@ class APITests(unittest.TestCase):
 
 
 class StaticUITests(unittest.TestCase):
-    def test_vx2_console_assets(self) -> None:
+    def test_unified_dashboard_assets(self) -> None:
         import pathlib
 
-        root = pathlib.Path(__file__).resolve().parent.parent / "the_big_brother" / "gui" / "static" / "v2"
-        index = (root / "index.html").read_text(encoding="utf-8")
-        app_js = (root / "app.js").read_text(encoding="utf-8")
-        style = (root / "style.css").read_text(encoding="utf-8")
-        self.assertIn("data-view=\"tools\"", index)
-        self.assertIn("/api/v2/tools", app_js)
-        self.assertIn("/api/v2/cases", app_js)
-        self.assertIn("/api/v2/watchlists", app_js)
-        self.assertIn(".risk-ring", style)
-        self.assertGreater(len(app_js), 10000)
+        project = pathlib.Path(__file__).resolve().parent.parent
+        static = project / "the_big_brother" / "gui" / "static"
+        index = (static / "index.html").read_text(encoding="utf-8")
+        rebrand = (static / "rebrand.css").read_text(encoding="utf-8")
+        sovereign = (static / "js" / "sovereign.js").read_text(encoding="utf-8")
+        self.assertIn("rebrand.css", index)
+        self.assertIn("vx-primary-tabs", index)
+        self.assertIn("NEW VX.2 TOOLS", index)
+        self.assertIn("/api/v2/tools", sovereign)
+        self.assertIn("vx-view-tabs", sovereign)
+        self.assertIn("--accent-gold: #0a84ff", rebrand)
+        self.assertGreater(len(rebrand), 10000)
 
-    def test_vx3_react_console_assets(self) -> None:
+    def test_dashboard_redirects_legacy_consoles(self) -> None:
         import pathlib
 
-        root = pathlib.Path(__file__).resolve().parent.parent / "the_big_brother" / "gui" / "static"
-        index = (root / "v3" / "index.html").read_text(encoding="utf-8")
-        assets = list((root / "v3" / "assets").glob("*.js"))
-        styles = list((root / "v3" / "assets").glob("*.css"))
-        self.assertIn("/v3/assets/", index)
-        self.assertTrue(assets)
-        self.assertTrue(styles)
-        self.assertGreater(assets[0].stat().st_size, 10000)
-        self.assertTrue((pathlib.Path(__file__).resolve().parent.parent / "web" / "package.json").exists())
+        project = pathlib.Path(__file__).resolve().parent.parent
+        main = (project / "the_big_brother" / "gui" / "main.py").read_text(encoding="utf-8")
+        self.assertIn('@app.get("/v2"', main)
+        self.assertIn('@app.get("/v3"', main)
+        self.assertIn('RedirectResponse(url="/")', main)
+
+    def test_react_source_assets(self) -> None:
+        import pathlib
+
+        root = pathlib.Path(__file__).resolve().parent.parent / "web"
+        self.assertTrue((root / "package.json").exists())
+        self.assertTrue((root / "src" / "App.tsx").exists())
+        self.assertTrue((root / "src" / "lib" / "packs.ts").exists())
+        self.assertIn("CommandPalette", (root / "src" / "App.tsx").read_text(encoding="utf-8"))
 
 
 class CLITests(unittest.TestCase):
