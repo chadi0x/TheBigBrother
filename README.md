@@ -56,7 +56,7 @@ That same envelope is rendered by the dashboard, returned by the API, printed by
 
 | Area | What you get |
 |---|---|
-| **Dashboard** | One premium console at `/` with all 158 tools, catalog tabs, pack filters, search, sort, generated runners and result explorer |
+| **Dashboard** | One Apple-inspired premium console at `/`: pure black surface, glass navigation, segmented catalog tabs, pack filters, search, sort, generated runners and result explorer |
 | **Catalog tabs** | `ALL TOOLS` (158), `NEW VX.2` (97 native engines), `LEGACY ADAPTERS` (37), `VX.1 ARSENAL` (24) |
 | **Tool registry** | 158 tools · 16 packs · 98 native plugins · 60 adapted modules · 157 keyless |
 | **CLI** | `bb tools`, `bb run`, `bb cases`, `bb watch`, `bb mcp`, `bb serve` |
@@ -73,6 +73,8 @@ That same envelope is rendered by the dashboard, returned by the API, printed by
 ## Dashboard
 
 The dashboard is the primary interface. Open **http://localhost:8000/** after starting the app.
+
+The VX.3 rebrand is intentionally restrained: pure black surfaces, SF-style system typography, glass navigation, electric-blue accents, segmented tabs and generous spacing. The aim is a product surface that feels calm and premium while still exposing a deep 158-tool catalog.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐

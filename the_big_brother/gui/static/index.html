@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE BIG BROTHER · VX.1 // SOVEREIGN INTELLIGENCE</title>
-    <meta name="description" content="The Big Brother VX Sovereign — one premium OSINT dashboard with all 158 VX.2 engines, legacy modules and a unified intelligence result surface.">
-    <meta name="theme-color" content="#050607">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090B0D'/%3E%3Cpath d='M32 10 52 22v20L32 54 12 42V22z' fill='none' stroke='%23E8C87A' stroke-width='2.5'/%3E%3Cpath d='M32 54V32M12 22l20 10 20-10' fill='none' stroke='%235EEAD4' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23E8C87A'/%3E%3C/svg%3E">
+    <title>THE BIG BROTHER · VX.3 // INTELLIGENCE PLATFORM</title>
+    <meta name="description" content="The Big Brother VX.3 — a premium OSINT and threat-intelligence dashboard with all 158 engines in one beautifully structured workspace.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Cpath d='M32 10 52 22v20L32 54 12 42V22z' fill='none' stroke='%230A84FF' stroke-width='2.5'/%3E%3Cpath d='M32 54V32M12 22l20 10 20-10' fill='none' stroke='%2364D2FF' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%230A84FF'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="3.css">
     <link rel="stylesheet" href="sovereign.css">
+    <link rel="stylesheet" href="rebrand.css">
 
     <!-- External Core Visualizer Engines (Async Loaded) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -42,10 +43,10 @@
                     </span>
                     <span class="vx-brand-copy">
                         <b>BIG BROTHER</b>
-                        <em>VX // SOVEREIGN</em>
+                        <em>INTELLIGENCE PLATFORM</em>
                     </span>
                 </button>
-                <span class="vx-version-chip">VX.1</span>
+                <span class="vx-version-chip">VX.3</span>
                 <span class="vx-engine-live">
                     <span class="vx-pulse-dot"></span>
                     <canvas id="hud-pulse-canvas" width="42" height="16"></canvas>
@@ -376,8 +377,8 @@
                                                 <span id="cc-status-text">STATUS: NOMINAL</span>
                                                 <span class="vx-clock" id="vx-live-clock">--:--:-- UTC</span>
                                             </div>
-                                            <h1>Global intelligence.<br><em>One clean surface.</em></h1>
-                                            <p>158 engines, live telemetry, and the full VX.2 catalog orchestrated from a single command deck.</p>
+                                            <h1>Every signal.<br><em>One clear view.</em></h1>
+                                            <p>158 engines, one beautifully organized workspace. Passive recon, threat intelligence, exposure checks and investigations — without the noise.</p>
                                             <div class="vx-hero-actions">
                                                 <button class="vx-btn-primary" onclick="switchTab('tab-arsenal', 'VX ARSENAL')">
                                                     <span>OPEN ALL 158 TOOLS</span>
