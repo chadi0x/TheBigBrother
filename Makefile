@@ -11,7 +11,7 @@ help:
 	@echo "  make cli       Show the CLI help"
 	@echo "  make mcp       Serve MCP over stdio"
 	@echo "  make web       Run the VX.3 React console dev server"
-	@echo "  make web-build Build the React console into static/v3"
+	@echo "  make web-build Build the optional React source"
 	@echo "  make docs      Build the MkDocs site"
 
 test:
@@ -44,8 +44,6 @@ web:
 
 web-build:
 	cd web && npm ci --no-audit --no-fund && npm run typecheck && npm run build
-	rm -rf the_big_brother/gui/static/v3
-	cp -R web/dist the_big_brother/gui/static/v3
 
 docs:
 	python3 -m mkdocs serve
